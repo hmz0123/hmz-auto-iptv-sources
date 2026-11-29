@@ -2174,7 +2174,3 @@ def main():
 if __name__ == "__main__":
     main()
 
-### 提交与测试建议
-1. 将上方 `core/builder.py` 完整代码覆盖写入仓库的 `core/builder.py`（`update_sources.py` 可直接保持不变或同步覆盖）。
-2. 提交到 `main` 分支后，前往 [Actions](https://github.com/hmz0123/hmz-auto-iptv-sources/actions) 手动运行一次 **Daily IPTV Source Update & Speedtest**。
-3. 完成后分别检查 `tvbox.json`、`tvbox_lite.json` 和 [tvbox_pan.json](https://github.com/hmz0123/hmz-auto-iptv-sources/tree/main) 的 `sites[1]`，确认三个版本第二屏均已正常生成。
