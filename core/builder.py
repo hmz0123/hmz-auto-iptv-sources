@@ -1473,13 +1473,7 @@ def write_actions_summary(
             f.write(md)
     except Exception as e:
         print(f"写入 Summary 失败: {e}")
-```[cite: 1]
 
----
-
-### 2. `update_sources.py` 完整代码
-
-```python
 from datetime import datetime, timedelta, timezone
 import json
 import os
