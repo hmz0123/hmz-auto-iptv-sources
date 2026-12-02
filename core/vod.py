@@ -46,10 +46,13 @@ def _initial_cms_health_score(name, api, cms_keywords, origin="discovered"):
 
 
 def _cleanup_alias_cache_files(cache_dir, canonical_ids):
-    """清理历史重复别名缓存文件，仅保留规范 canonical_id 快照"""
+    """清理历史重复别名缓存文件，仅保留规范 canonical_id 快照与 dead_assets.json"""
     if not os.path.isdir(cache_dir):
         return
-    keep_names = {f"{canonical_cache_id(k)}.json" for k in canonical_ids} | {"ziyuanzu_cms.json"}
+    keep_names = {f"{canonical_cache_id(k)}.json" for k in canonical_ids} | {
+        "ziyuanzu_cms.json",
+        "dead_assets.json",
+    }
     try:
         for fn in os.listdir(cache_dir):
             if fn.endswith(".json") and fn not in keep_names:
@@ -228,9 +231,9 @@ def save_source_registry(registry, tag, settings):
             kept.append(it)
         kept.sort(
             key=lambda x: (
+                x.get("origin") != "seed",
                 int(x.get("fail_streak", 0)) >= max_seed_suspend,
                 int(x.get("fail_streak", 0)),
-                x.get("origin") != "seed",
                 -float(x.get("yield_rate", 1.0)),
                 int(x.get("latency", 999)),
                 -int(x.get("valid_items", 0)),
@@ -251,8 +254,8 @@ def save_source_registry(registry, tag, settings):
             kept.append(cleaned_it)
         kept.sort(
             key=lambda x: (
-                int(x.get("fail_streak", 0)),
                 x.get("origin") != "seed",
+                int(x.get("fail_streak", 0)),
                 -float(x.get("health_score", 60.0)),
                 int(x.get("latency", 999)),
             )
