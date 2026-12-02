@@ -336,24 +336,35 @@ def sanitize_sites_unified(sites, rules, mode="full"):
 
 
 def rewrite_github_raw_with_proxy(val, proxy_prefix, repo_owner_path="", repo_branch="main"):
-    """将 GitHub Raw 链接统一规范化为指定加速代理前缀"""
-    if not isinstance(val, str) or not proxy_prefix:
+    """将 GitHub Raw 链接规范化为指定加速代理前缀（自动剥离旧代理前缀避免双重叠加）"""
+    if not isinstance(val, str):
         return val
     s = val.strip()
     if not s or not s.startswith("http"):
         return val
-    if s.startswith(proxy_prefix):
-        return s
 
-    if "raw.githubusercontent.com/" in s:
+    # 统一将 github.com/owner/repo/raw/branch/... 转为 raw.githubusercontent.com
+    gh_raw_web = re.search(
+        r"https?://github\.com/([^/]+/[^/]+)/raw/(?:refs/heads/)?(.+)$",
+        s,
+        flags=re.IGNORECASE,
+    )
+    if gh_raw_web:
+        s = f"https://raw.githubusercontent.com/{gh_raw_web.group(1)}/{gh_raw_web.group(2)}"
+
+    idx = s.find("raw.githubusercontent.com/")
+    if idx != -1:
+        raw_path = s[idx:].replace("refs/heads/", "")
         if repo_owner_path:
             prefix_marker = f"raw.githubusercontent.com/{repo_owner_path}/"
             branch_marker = f"raw.githubusercontent.com/{repo_owner_path}/{repo_branch}/"
-            if prefix_marker in s and branch_marker not in s:
-                s = s.replace(prefix_marker, branch_marker, 1)
-        idx = s.find("raw.githubusercontent.com/")
-        if idx != -1:
-            return f"{proxy_prefix}https://{s[idx:]}"
+            if prefix_marker in raw_path and branch_marker not in raw_path:
+                raw_path = raw_path.replace(prefix_marker, branch_marker, 1)
+        clean_raw_url = f"https://{raw_path}"
+        if not proxy_prefix:
+            return clean_raw_url
+        norm_prefix = proxy_prefix if proxy_prefix.endswith("/") else f"{proxy_prefix}/"
+        return f"{norm_prefix}{clean_raw_url}"
     return s
 
 
