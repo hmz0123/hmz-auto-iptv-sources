@@ -337,6 +337,7 @@ def _snapshot_prev_counts(settings, pan_keywords, invalid_keywords):
 
 
 def main():
+    t_start = time.time()
     settings, seeds, rules = load_configs()
     th = settings.get("thresholds", {})
     dead_hosts = tuple(rules.get("dead_proxy_hosts", []))
@@ -347,6 +348,7 @@ def main():
 
     repo_owner_path = settings.get("repo_owner_path", "hmz0123/hmz-auto-iptv-sources").strip("/")
     repo_branch = settings.get("repo_branch", "main").strip("/")
+    raw_repo_base = f"{GH_RAW}/{repo_owner_path}/{repo_branch}"
 
     now_cst = datetime.now(CST_TZ)
     tag = now_cst.strftime("%Y-%m-%d %H:%M:%S 北京时间")
@@ -578,7 +580,6 @@ def main():
     for c in cf_sorted:
         if c["ok"]:
             healthy_idx += 1
-            # 多仓节点组顺序：精简第一 -> 全量第二 -> 网盘第三
             trio = [
                 {"url": append_cache_buster(f"{c['base']}/tvbox_lite.json", version_tag), "name": f"⚡CF精简{healthy_idx} ({c['lat']}ms)"},
                 {"url": append_cache_buster(f"{c['base']}/tvbox.json", version_tag), "name": f"👑CF全量{healthy_idx} ({c['lat']}ms)"},
@@ -597,12 +598,6 @@ def main():
         registry.get("discovery_pages", []), settings, seeds, dead_hosts=dead_hosts
     )
 
-    for px_list in (full_px, lite_px):
-        for p in px_list:
-            for k in ("url", "lite_url", "pan_url"):
-                if p.get(k):
-                    p[k] = rewrite_github_raw_with_proxy(p[k], "", repo_owner_path, repo_branch)
-
     preferred_gh_proxy = _resolve_preferred_gh_proxy_prefix(full_px, lite_px)
     for cfg_obj in (final_tv, lite_tv, pan_tv):
         apply_preferred_github_proxy(cfg_obj, preferred_gh_proxy, repo_owner_path, repo_branch)
@@ -615,10 +610,52 @@ def main():
         with open("tvbox_pan.json", "w", encoding="utf-8") as f:
             json.dump(pan_tv, f, ensure_ascii=False, indent=2)
 
+    # 构建双代理绝对路径应急单仓（tvbox_proxy_abs.json 与 tvbox_proxy_abs2.json）
+    proxy_candidates_for_abs = []
+    seen_abs_px = set()
+    for p in list(lite_px or []) + list(full_px or []):
+        pref = str(p.get("prefix") or "").strip()
+        if pref.startswith("http"):
+            norm_pref = pref if pref.endswith("/") else f"{pref}/"
+            if norm_pref not in seen_abs_px:
+                seen_abs_px.add(norm_pref)
+                proxy_candidates_for_abs.append((norm_pref, p))
+        if len(proxy_candidates_for_abs) >= 2:
+            break
+
+    if not proxy_candidates_for_abs:
+        fallback_pref = preferred_gh_proxy if preferred_gh_proxy.endswith("/") else f"{preferred_gh_proxy}/"
+        proxy_candidates_for_abs.append((fallback_pref, {"latency": 500}))
+    if len(proxy_candidates_for_abs) == 1:
+        proxy_candidates_for_abs.append(proxy_candidates_for_abs[0])
+
+    proxy_abs_entries = []
+    abs_filenames = ("tvbox_proxy_abs.json", "tvbox_proxy_abs2.json")
+    for idx_abs, (px_pref, px_meta) in enumerate(proxy_candidates_for_abs[:2]):
+        fname = abs_filenames[idx_abs]
+        abs_base = f"{px_pref}{raw_repo_base}"
+        abs_cfg = build_absolute_fallback_config(
+            lite_tv,
+            tag,
+            abs_base,
+            settings,
+            spider_md5=spider_md5,
+            version_tag=version_tag,
+            proxy_prefix=px_pref,
+        )
+        with open(fname, "w", encoding="utf-8") as f:
+            json.dump(abs_cfg, f, ensure_ascii=False, indent=2)
+        lat_val = px_meta.get("latency", 500)
+        proxy_abs_entries.append(
+            {
+                "url": append_cache_buster(f"{abs_base}/{fname}", version_tag),
+                "name": f"🚀代理应急{idx_abs + 1} ({lat_val}ms)",
+            }
+        )
+
     proxy_top_entries, proxy_rest_entries = [], []
     if lite_px:
         top1 = lite_px[0]
-        # 最快代理同样按：精简第一 -> 全量第二 -> 网盘第三
         if top1.get("lite_url"):
             proxy_top_entries.append({"url": append_cache_buster(top1["lite_url"], version_tag), "name": top1["lite_name"]})
         if top1.get("url"):
@@ -654,6 +691,7 @@ def main():
                 "name": f"🛡️CF应急线路 ({fastest_cf['lat']}ms)",
             }
         )
+    fallback_entries.extend(proxy_abs_entries)
 
     dc_urls = (
         cf_primary_entries
@@ -686,8 +724,9 @@ def main():
         prev_counts=prev_counts,
         home_cnt=home_cnt,
     )
+    elapsed_sec = round(time.time() - t_start, 1)
     print(
-        f"完成！首页 {home_cnt} 部 / 全量 {len(final_tv['sites'])} 站 / "
+        f"完成（耗时 {elapsed_sec}s）！首页 {home_cnt} 部 / 全量 {len(final_tv['sites'])} 站 / "
         f"精简 {len(lite_tv['sites'])} 站 / 网盘 {len(pan_tv['sites'])} 站 / 直播 {live_cnt} 条"
     )
 
