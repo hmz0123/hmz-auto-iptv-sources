@@ -1,64 +1,64 @@
 {
   "urls": [
     {
-      "url": "https://tv.wlglb.dpdns.org/tvbox_lite.json?v=20261202",
-      "name": "⚡CF精简1 (496ms)"
+      "url": "https://tv.xzgd.cc.cd/tvbox_lite.json?v=20261203",
+      "name": "⚡CF精简1 (453ms)"
     },
     {
-      "url": "https://tv.wlglb.dpdns.org/tvbox.json?v=20261202",
-      "name": "👑CF全量1 (496ms)"
+      "url": "https://tv.xzgd.cc.cd/tvbox.json?v=20261203",
+      "name": "👑CF全量1 (453ms)"
     },
     {
-      "url": "https://tv.wlglb.dpdns.org/tvbox_pan.json?v=20261202",
-      "name": "💎CF网盘1 (496ms)"
+      "url": "https://tv.xzgd.cc.cd/tvbox_pan.json?v=20261203",
+      "name": "💎CF网盘1 (453ms)"
     },
     {
-      "url": "https://cdn.gh-proxy.org/https://raw.githubusercontent.com/hmz0123/hmz-auto-iptv-sources/main/tvbox_lite.json?v=20261202",
-      "name": "⚡代理精简2 ✅486ms·1033KB/s"
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/hmz0123/hmz-auto-iptv-sources/main/tvbox_lite.json?v=20261203",
+      "name": "⚡代理精简1 ✅373ms·967KB/s"
     },
     {
-      "url": "https://cdn.gh-proxy.org/https://raw.githubusercontent.com/hmz0123/hmz-auto-iptv-sources/main/tvbox.json?v=20261202",
-      "name": "🚀代理全量2 ✅486ms·1033KB/s"
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/hmz0123/hmz-auto-iptv-sources/main/tvbox.json?v=20261203",
+      "name": "🚀代理全量1 ✅373ms·967KB/s"
     },
     {
-      "url": "https://cdn.gh-proxy.org/https://raw.githubusercontent.com/hmz0123/hmz-auto-iptv-sources/main/tvbox_pan.json?v=20261202",
-      "name": "💎代理网盘2 ✅486ms·1033KB/s"
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/hmz0123/hmz-auto-iptv-sources/main/tvbox_pan.json?v=20261203",
+      "name": "💎代理网盘1 ✅373ms·967KB/s"
     },
     {
-      "url": "https://tv.wlglb.dpdns.org/tvbox_cf_abs.json?v=20261202",
-      "name": "🛡️CF应急线路 (496ms)"
+      "url": "https://tv.xzgd.cc.cd/tvbox_cf_abs.json?v=20261203",
+      "name": "🛡️CF应急线路 (453ms)"
     },
     {
-      "url": "https://cdn.gh-proxy.org/https://raw.githubusercontent.com/hmz0123/hmz-auto-iptv-sources/main/tvbox_proxy_abs.json?v=20261202",
-      "name": "🚀代理应急1 (486ms)"
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/hmz0123/hmz-auto-iptv-sources/main/tvbox_proxy_abs.json?v=20261203",
+      "name": "🚀代理应急1 (373ms)"
     },
     {
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/hmz0123/hmz-auto-iptv-sources/main/tvbox_proxy_abs2.json?v=20261202",
-      "name": "🚀代理应急2 (489ms)"
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/hmz0123/hmz-auto-iptv-sources/main/tvbox_proxy_abs2.json?v=20261203",
+      "name": "🚀代理应急2 (504ms)"
     },
     {
-      "url": "https://tv.hmz0123.eu.cc/tvbox_lite.json?v=20261202",
-      "name": "⚡CF精简2 (506ms)"
+      "url": "https://tv.hmz0123.eu.cc/tvbox_lite.json?v=20261203",
+      "name": "⚡CF精简2 (458ms)"
     },
     {
-      "url": "https://tv.hmz0123.eu.cc/tvbox.json?v=20261202",
-      "name": "👑CF全量2 (506ms)"
+      "url": "https://tv.hmz0123.eu.cc/tvbox.json?v=20261203",
+      "name": "👑CF全量2 (458ms)"
     },
     {
-      "url": "https://tv.hmz0123.eu.cc/tvbox_pan.json?v=20261202",
-      "name": "💎CF网盘2 (506ms)"
+      "url": "https://tv.hmz0123.eu.cc/tvbox_pan.json?v=20261203",
+      "name": "💎CF网盘2 (458ms)"
     },
     {
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/hmz0123/hmz-auto-iptv-sources/main/tvbox_lite.json?v=20261202",
-      "name": "⚡代理精简1 ✅489ms·1012KB/s"
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/hmz0123/hmz-auto-iptv-sources/main/tvbox_lite.json?v=20261203",
+      "name": "⚡代理精简5 ✅504ms·537KB/s"
     },
     {
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/hmz0123/hmz-auto-iptv-sources/main/tvbox.json?v=20261202",
-      "name": "🚀代理全量1 ✅489ms·1012KB/s"
+      "url": "https://cdn.gh-proxy.org/https://raw.githubusercontent.com/hmz0123/hmz-auto-iptv-sources/main/tvbox.json?v=20261203",
+      "name": "🚀代理全量2 ✅506ms·1511KB/s"
     },
     {
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/hmz0123/hmz-auto-iptv-sources/main/tvbox_pan.json?v=20261202",
-      "name": "💎代理网盘1 ✅489ms·1012KB/s"
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/hmz0123/hmz-auto-iptv-sources/main/tvbox_pan.json?v=20261203",
+      "name": "💎代理网盘5 ✅504ms·537KB/s"
     }
   ]
 }
