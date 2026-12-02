@@ -53,10 +53,11 @@ jobs:
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
 
-          # 清理缓存和临时文件追踪
-          git rm -rf --cached --ignore-unmatch __pycache__ core/__pycache__ cache tvbox_proxy_abs.json tvbox_proxy_abs2.json || true
+          # 确保历史遗留的 cache 或 pycache 不再被 Git 追踪（实际文件保留在本地）
+          git rm -rf --cached --ignore-unmatch __pycache__ core/__pycache__ cache || true
+
+          # 仅暂存受版本控制的配置文件、产物与镜像 JAR
           git add -A
-          git reset -- cache/ || true
 
           if ! git diff --staged --quiet; then
             CURRENT_TIME=$(TZ='Asia/Shanghai' date +'%Y-%m-%d %H:%M:%S')
@@ -73,15 +74,14 @@ jobs:
           if { [ "$REPO_SIZE_MB" -gt 35 ] || [ "$DAY_OF_MONTH" = "01" ] || [ "$FORCE_COMPACT" = "true" ]; } && [ "$TOTAL_COMMITS" -gt 20 ]; then
             echo "触发历史瘦身：保留最近 15 次提交并清理旧 JAR 对象..."
 
-            # 1. 备份 cache 目录到 /tmp，防止工作区脏文件干扰分支切换，同时保留 actions/cache 快照
+            # 1. 备份忽略目录 cache 到 /tmp，供后续 actions/cache 保存最新快照
             rm -rf /tmp/vod_cache_backup
             if [ -d "cache" ]; then
-              mv cache /tmp/vod_cache_backup
+              cp -r cache /tmp/vod_cache_backup
             fi
 
-            # 2. 重置工作区确保绝对干净
+            # 2. 确保工作区干净（保留被 .gitignore 忽略的 cache）
             git reset --hard HEAD
-            git clean -fd
 
             KEEP_BASE=$(git rev-parse HEAD~14)
             git checkout --orphan temp_branch "$KEEP_BASE"
@@ -97,8 +97,9 @@ jobs:
             git gc --prune=now --aggressive
             git push -f origin main
 
-            # 4. 还原 cache 目录供后续 Post Cache 步骤保存
+            # 4. 还原 cache 目录供 Post Cache 步骤保存
             if [ -d "/tmp/vod_cache_backup" ]; then
+              rm -rf cache
               mv /tmp/vod_cache_backup cache
             fi
 
