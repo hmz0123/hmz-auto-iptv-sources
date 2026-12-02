@@ -52,9 +52,12 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
+
+          # 清理缓存和临时文件追踪
           git rm -rf --cached --ignore-unmatch __pycache__ core/__pycache__ cache tvbox_proxy_abs.json tvbox_proxy_abs2.json || true
           git add -A
           git reset -- cache/ || true
+
           if ! git diff --staged --quiet; then
             CURRENT_TIME=$(TZ='Asia/Shanghai' date +'%Y-%m-%d %H:%M:%S')
             git commit -m "chore: 自动更新测速视频源 ${CURRENT_TIME}"
@@ -69,14 +72,36 @@ jobs:
 
           if { [ "$REPO_SIZE_MB" -gt 35 ] || [ "$DAY_OF_MONTH" = "01" ] || [ "$FORCE_COMPACT" = "true" ]; } && [ "$TOTAL_COMMITS" -gt 20 ]; then
             echo "触发历史瘦身：保留最近 15 次提交并清理旧 JAR 对象..."
+
+            # 1. 备份 cache 目录到 /tmp，防止工作区脏文件干扰分支切换，同时保留 actions/cache 快照
+            rm -rf /tmp/vod_cache_backup
+            if [ -d "cache" ]; then
+              mv cache /tmp/vod_cache_backup
+            fi
+
+            # 2. 重置工作区确保绝对干净
+            git reset --hard HEAD
+            git clean -fd
+
             KEEP_BASE=$(git rev-parse HEAD~14)
             git checkout --orphan temp_branch "$KEEP_BASE"
             git commit -m "chore: 保留近15次提交并压缩仓库历史 ${CURRENT_TIME:-$(TZ='Asia/Shanghai' date +'%Y-%m-%d %H:%M:%S')}"
-            git cherry-pick "${KEEP_BASE}..main"
+
+            # 3. 逐条应用近14次提交，遇到空提交或重复补丁自动跳过，防止中断
+            for COMMIT_HASH in $(git rev-list --reverse "${KEEP_BASE}..main"); do
+              git cherry-pick --allow-empty --keep-redundant-commits "$COMMIT_HASH" || git cherry-pick --skip
+            done
+
             git branch -M temp_branch main
             git reflog expire --expire=now --all
             git gc --prune=now --aggressive
             git push -f origin main
+
+            # 4. 还原 cache 目录供后续 Post Cache 步骤保存
+            if [ -d "/tmp/vod_cache_backup" ]; then
+              mv /tmp/vod_cache_backup cache
+            fi
+
             echo "历史压缩完成，当前 .git 体积: $(du -sm .git | cut -f1)MB，提交数: $(git rev-list --count HEAD)"
           else
             git push origin main
