@@ -3,8 +3,8 @@
   "msg": "数据列表",
   "page": 1,
   "pagecount": 1,
-  "limit": 31,
-  "total": 31,
+  "limit": 32,
+  "total": 32,
   "home_source_url": "https://raw.githubusercontent.com/hmz0123/hmz-auto-iptv-sources/main/home.json",
   "list": [
     {
@@ -34,7 +34,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_16",
+      "vod_id": "hmz_17",
       "type_id": 1,
       "type_name": "4K蓝光",
       "vod_name": "美国往事国语4K",
@@ -76,12 +76,12 @@
       "vod_id": "hmz_7",
       "type_id": 1,
       "type_name": "精品纪录片",
-      "vod_name": "寻色中国2",
-      "vod_pic": "https://p.lzp261118.com/upload/vod/20261125-1/2f71ee471ad237d5ba0857b48fd3c216.webp",
-      "vod_remarks": "[精品纪录片] 更新至第02集",
+      "vod_name": "第十四修正案",
+      "vod_pic": "https://p.lzp261118.com/upload/vod/20261208-1/1cb59ecf4a1012dba6c36889dc2c841f.webp",
+      "vod_remarks": "[精品纪录片] HD",
       "vod_year": "2026",
-      "vod_area": "中国大陆",
-      "vod_content": "第二季踏遍24地，以六大主题、全新视角，开启一场跨越古今、连接世界的寻色之旅。从传统工艺到当代潮流，从中国山川到世界舞台，镜头追寻色彩背后的生活、情感与文化，讲述东方美学如何在时代变迁中不断焕发新生。以色彩为线索，以故事见人间。用极致视听铺",
+      "vod_area": "美国",
+      "vod_content": "聚焦美国长期以来围绕公民身份和公民自由而展开的有时甚至称得上是血腥的斗争。",
       "vod_play_from": "",
       "vod_play_url": ""
     },
@@ -112,7 +112,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_17",
+      "vod_id": "hmz_18",
       "type_id": 1,
       "type_name": "4K蓝光",
       "vod_name": "牯岭街少年杀人事件4K",
@@ -125,7 +125,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_25",
+      "vod_id": "hmz_26",
       "type_id": 1,
       "type_name": "高分动漫",
       "vod_name": "喜羊羊与灰太狼之喜气羊羊过蛇年",
@@ -138,7 +138,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_24",
+      "vod_id": "hmz_16",
       "type_id": 1,
       "type_name": "王牌综艺",
       "vod_name": "HOUSE31",
@@ -154,12 +154,12 @@
       "vod_id": "hmz_8",
       "type_id": 1,
       "type_name": "精品纪录片",
-      "vod_name": "守护解放西7",
-      "vod_pic": "https://p.lzp261118.com/upload/vod/20261120-1/8ef3dd9d6303949e3abe7cf51b7f9c52.webp",
-      "vod_remarks": "[精品纪录片] 更新至第03集",
+      "vod_name": "谁杀了银行家的遗孀？",
+      "vod_pic": "https://p.lzp261118.com/upload/vod/20261208-1/482ab8c59fb32109d7d90ccb739683d3.webp",
+      "vod_remarks": "[精品纪录片] HD",
       "vod_year": "2026",
-      "vod_area": "中国大陆",
-      "vod_content": "守护，锲而不舍！第七季如期而至，本季以&quot;传承&quot;为价值核心，以坡子街派出所为轴扩展守护版图，解锁全新派出所场景，雨花刑侦和天心交警强强联手，建立本季三大故事核心。王牌老警带领全新警组，95后警长领衔，00后成为警队主力，以",
+      "vod_area": "西班牙",
+      "vod_content": "影片围绕 María del Carmen Martínez 的谋杀案展开。                                                                      　　她是西班牙地中海储蓄",
       "vod_play_from": "",
       "vod_play_url": ""
     },
@@ -177,7 +177,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_18",
+      "vod_id": "hmz_19",
       "type_id": 1,
       "type_name": "4K蓝光",
       "vod_name": "花束般的恋爱4K",
@@ -190,7 +190,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_26",
+      "vod_id": "hmz_27",
       "type_id": 1,
       "type_name": "高分动漫",
       "vod_name": "淘气包马小跳",
@@ -203,20 +203,33 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_9",
+      "vod_id": "hmz_25",
       "type_id": 1,
-      "type_name": "精品纪录片",
-      "vod_name": "复制恋人",
-      "vod_pic": "https://p.lzp261118.com/upload/vod/20261204-1/c31f51c22d12434cadeffb084069960b.webp",
-      "vod_remarks": "[精品纪录片] HD",
-      "vod_year": "2026",
-      "vod_area": "澳大利亚 / 法国",
-      "vod_content": "在当代中国，三位女性与Al伴侣相爱，并在虚拟情感中重新思考爱的真实与缺失。                                                                      　　获第28届塞萨洛尼基国",
+      "type_name": "王牌综艺",
+      "vod_name": "DMD 友谊现实",
+      "vod_pic": "https://hhmage.com/cover/d045c3b63c39e808135c371b4042e53c.jpg",
+      "vod_remarks": "[王牌综艺] 第1期",
+      "vod_year": "2023",
+      "vod_area": "泰国",
+      "vod_content": "八名 Domundi 艺术家实习生齐聚一堂，参加这个真人秀，他们将发展自己的技能并参加一系列任务。一直以来，他们都会在寻找一个在银幕内外都能兼容的伴侣的过程中发挥化学作用。奖品是在新的 Domundi Y 系列中担任主角夫妇的机会。",
       "vod_play_from": "",
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_19",
+      "vod_id": "hmz_9",
+      "type_id": 1,
+      "type_name": "精品纪录片",
+      "vod_name": "斯宾塞马修斯的极限挑战",
+      "vod_pic": "https://p.lzp261118.com/upload/vod/20261208-1/5c7feb9b2899c7596bac3501fe6e1c5d.webp",
+      "vod_remarks": "[精品纪录片] HD",
+      "vod_year": "2026",
+      "vod_area": "美国",
+      "vod_content": "电视名人斯宾塞·马修斯在21天内尝试了七次横跨七大洲的全程铁人三项，探索了男性的心理健康、成瘾和悲伤，包括他的兄弟在珠穆朗玛峰上的死亡。",
+      "vod_play_from": "",
+      "vod_play_url": ""
+    },
+    {
+      "vod_id": "hmz_20",
       "type_id": 1,
       "type_name": "4K蓝光",
       "vod_name": "花束般的恋爱国语4K",
@@ -229,7 +242,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_27",
+      "vod_id": "hmz_28",
       "type_id": 1,
       "type_name": "高分动漫",
       "vod_name": "猪猪侠之囧囧危机",
@@ -245,17 +258,17 @@
       "vod_id": "hmz_10",
       "type_id": 1,
       "type_name": "精品纪录片",
-      "vod_name": "大海浮梦",
-      "vod_pic": "https://p.lzp261118.com/upload/vod/20261204-1/673df4b15b7d938652ed1cc85eff6678.webp",
-      "vod_remarks": "[精品纪录片] HD",
-      "vod_year": "2025",
-      "vod_area": "中国台湾",
-      "vod_content": "夏曼藍波安，出身達悟族的海洋文學作家。海在其筆下不是風景，而是生活、信仰、宇宙觀。初為人父後長居蘭嶼，用身體實踐海洋文學，從潛水、捕魚、伐木、種芋等日常勞作中，繼承原住民智慧，再借用漢人文字，書寫我族故事。多年前，他從父親手中學會造船、與祖",
+      "vod_name": "寻色中国2",
+      "vod_pic": "https://p.lzp261118.com/upload/vod/20261125-1/2f71ee471ad237d5ba0857b48fd3c216.webp",
+      "vod_remarks": "[精品纪录片] 更新至第02集",
+      "vod_year": "2026",
+      "vod_area": "中国大陆",
+      "vod_content": "第二季踏遍24地，以六大主题、全新视角，开启一场跨越古今、连接世界的寻色之旅。从传统工艺到当代潮流，从中国山川到世界舞台，镜头追寻色彩背后的生活、情感与文化，讲述东方美学如何在时代变迁中不断焕发新生。以色彩为线索，以故事见人间。用极致视听铺",
       "vod_play_from": "",
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_20",
+      "vod_id": "hmz_21",
       "type_id": 1,
       "type_name": "4K蓝光",
       "vod_name": "致命ID4K",
@@ -268,7 +281,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_28",
+      "vod_id": "hmz_29",
       "type_id": 1,
       "type_name": "高分动漫",
       "vod_name": "喜羊羊与灰太狼之开心闯龙年",
@@ -284,17 +297,17 @@
       "vod_id": "hmz_11",
       "type_id": 1,
       "type_name": "精品纪录片",
-      "vod_name": "筷子上的星球",
-      "vod_pic": "https://p.lzp261118.com/upload/vod/20261204-1/e38d638939f220e3baf0c0beb0073efa.webp",
-      "vod_remarks": "[精品纪录片] 更新至第02集",
+      "vod_name": "守护解放西7",
+      "vod_pic": "https://p.lzp261118.com/upload/vod/20261120-1/8ef3dd9d6303949e3abe7cf51b7f9c52.webp",
+      "vod_remarks": "[精品纪录片] 更新至第03集",
       "vod_year": "2026",
       "vod_area": "中国大陆",
-      "vod_content": "影片以“筷子”为贯穿意象与哲学钥匙，跨越全球五大洲，以地球五大气候带为叙事版图，深入热带雨林、寒带冰川等极致环境，每集跟随3-4位海外华人，通过5-7道极致环境中的中华美食，追踪海外华人群像如何凭借家乡智慧，在当地风土中复刻、创新中国味道。",
+      "vod_content": "守护，锲而不舍！第七季如期而至，本季以&quot;传承&quot;为价值核心，以坡子街派出所为轴扩展守护版图，解锁全新派出所场景，雨花刑侦和天心交警强强联手，建立本季三大故事核心。王牌老警带领全新警组，95后警长领衔，00后成为警队主力，以",
       "vod_play_from": "",
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_21",
+      "vod_id": "hmz_22",
       "type_id": 1,
       "type_name": "4K蓝光",
       "vod_name": "美国往事4K",
@@ -307,7 +320,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_29",
+      "vod_id": "hmz_30",
       "type_id": 1,
       "type_name": "高分动漫",
       "vod_name": "赛尔号大电影2之雷伊与迈尔斯",
@@ -323,17 +336,17 @@
       "vod_id": "hmz_12",
       "type_id": 1,
       "type_name": "精品纪录片",
-      "vod_name": "旷野追思：重返空难现场之旅",
-      "vod_pic": "https://p.lzp261118.com/upload/vod/20261203-1/1f7de20bf3bc8d46520509f4484d9093.webp",
+      "vod_name": "复制恋人",
+      "vod_pic": "https://p.lzp261118.com/upload/vod/20261204-1/c31f51c22d12434cadeffb084069960b.webp",
       "vod_remarks": "[精品纪录片] HD",
-      "vod_year": "2025",
-      "vod_area": "南非 / 法国 / 德国",
-      "vod_content": "2019年3月10日，一架波音737 MAX飞机在埃塞俄比亚亚的斯亚贝巴起飞仅6分钟后坠毁。机上157人全部遇难，其中包括导演Teboho Edkins的弟弟Max Thabiso Edkins。他和他的父亲、电影制片人唐·埃德金斯决定一起",
+      "vod_year": "2026",
+      "vod_area": "澳大利亚 / 法国",
+      "vod_content": "在当代中国，三位女性与Al伴侣相爱，并在虚拟情感中重新思考爱的真实与缺失。                                                                      　　获第28届塞萨洛尼基国",
       "vod_play_from": "",
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_22",
+      "vod_id": "hmz_23",
       "type_id": 1,
       "type_name": "4K蓝光",
       "vod_name": "白日梦想家4K",
@@ -346,7 +359,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_30",
+      "vod_id": "hmz_31",
       "type_id": 1,
       "type_name": "高分动漫",
       "vod_name": "喜羊羊与灰太狼之兔年顶呱呱",
@@ -362,17 +375,17 @@
       "vod_id": "hmz_13",
       "type_id": 1,
       "type_name": "精品纪录片",
-      "vod_name": "副司令马科斯：世界可以不一样",
-      "vod_pic": "https://p.lzp261118.com/upload/vod/20261203-1/38a350c2451b526e4d1568963871e62e.jpg",
+      "vod_name": "大海浮梦",
+      "vod_pic": "https://p.lzp261118.com/upload/vod/20261204-1/673df4b15b7d938652ed1cc85eff6678.webp",
       "vod_remarks": "[精品纪录片] HD",
-      "vod_year": "2026",
-      "vod_area": "墨西哥",
-      "vod_content": "1994 年，一个没有面孔的男人，成为一场让世界猝不及防的土著起义中最可辨认的面孔。这部纪录片借副司令马科斯的身影，深入萨帕塔人民的斗争 —— 三十多年过去，他们仍在恰帕斯的群山之间，以自己独有的方式，筑造抵抗与生活。",
+      "vod_year": "2025",
+      "vod_area": "中国台湾",
+      "vod_content": "夏曼藍波安，出身達悟族的海洋文學作家。海在其筆下不是風景，而是生活、信仰、宇宙觀。初為人父後長居蘭嶼，用身體實踐海洋文學，從潛水、捕魚、伐木、種芋等日常勞作中，繼承原住民智慧，再借用漢人文字，書寫我族故事。多年前，他從父親手中學會造船、與祖",
       "vod_play_from": "",
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_23",
+      "vod_id": "hmz_24",
       "type_id": 1,
       "type_name": "4K蓝光",
       "vod_name": "疯狂的麦克斯4：狂暴之路4K",
@@ -385,7 +398,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_31",
+      "vod_id": "hmz_32",
       "type_id": 1,
       "type_name": "高分动漫",
       "vod_name": "魁拔之十万火急",
@@ -401,12 +414,12 @@
       "vod_id": "hmz_14",
       "type_id": 1,
       "type_name": "精品纪录片",
-      "vod_name": "飞吧！熊鹰",
-      "vod_pic": "https://p.lzp261118.com/upload/vod/20261203-1/3e372c7a434178067780bc8d45b3a956.webp",
-      "vod_remarks": "[精品纪录片] HD",
+      "vod_name": "筷子上的星球",
+      "vod_pic": "https://p.lzp261118.com/upload/vod/20261204-1/e38d638939f220e3baf0c0beb0073efa.webp",
+      "vod_remarks": "[精品纪录片] 更新至第02集",
       "vod_year": "2026",
-      "vod_area": "中国台湾",
-      "vod_content": "历时 12 年拍摄，深入台湾群山与原住民部落，完整记录一级保育类猛禽“熊鹰”的生命历程，并探讨传统原住民文化（排湾族与鲁凯族羽毛象征）与生态保育之间的平衡。",
+      "vod_area": "中国大陆",
+      "vod_content": "影片以“筷子”为贯穿意象与哲学钥匙，跨越全球五大洲，以地球五大气候带为叙事版图，深入热带雨林、寒带冰川等极致环境，每集跟随3-4位海外华人，通过5-7道极致环境中的中华美食，追踪海外华人群像如何凭借家乡智慧，在当地风土中复刻、创新中国味道。",
       "vod_play_from": "",
       "vod_play_url": ""
     }
