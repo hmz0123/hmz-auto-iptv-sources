@@ -78,7 +78,12 @@ jobs:
           TOTAL_COMMITS=$(git rev-list --count HEAD)
           echo "当前 .git 体积: ${REPO_SIZE_MB}MB，总提交数: ${TOTAL_COMMITS}，今日日期: ${DAY_OF_MONTH} 号"
 
-          if { [ "$REPO_SIZE_MB" -gt 35 ] || [ "$DAY_OF_MONTH" = "01" ] || [ "$FORCE_COMPACT" = "true" ]; } && [ "$TOTAL_COMMITS" -gt 20 ]; then
+          COMPACT_BY_POLICY=false
+          if [ "$FORCE_COMPACT" != "false" ] && { [ "$REPO_SIZE_MB" -gt 35 ] || [ "$DAY_OF_MONTH" = "01" ]; }; then
+            COMPACT_BY_POLICY=true
+          fi
+
+          if { [ "$FORCE_COMPACT" = "true" ] || [ "$COMPACT_BY_POLICY" = "true" ]; } && [ "$TOTAL_COMMITS" -gt 20 ]; then
             echo "触发历史瘦身：保留最近 15 次提交并清理旧 JAR 对象..."
 
             # 1. 备份忽略目录 cache 到 /tmp，供后续 actions/cache 保存最新快照
