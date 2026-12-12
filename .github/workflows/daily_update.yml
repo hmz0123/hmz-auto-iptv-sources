@@ -113,8 +113,9 @@ jobs:
 
             git branch -M temp_branch main
             git reflog expire --expire=now --all
-            git gc --prune=now --aggressive
             git push --force-with-lease=refs/heads/main origin main
+            git update-ref refs/remotes/origin/main main
+            git gc --prune=now --aggressive
 
             # 4. 还原 cache 目录供 Post Cache 步骤保存
             if [ -d "/tmp/vod_cache_backup" ]; then
