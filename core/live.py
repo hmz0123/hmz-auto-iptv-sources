@@ -199,7 +199,15 @@ def process_live_sources_and_build(registry, new_live_urls, tag, settings):
     for u in new_live_urls:
         clean_u = str(u or "").strip()
         if clean_u and " " not in clean_u and clean_u not in purged_set and clean_u not in existing_urls:
-            live_items.append({"url": clean_u, "origin": "discovered", "fail_streak": 0, "latency": 999, "valid_items": 0, "last_ok_at": ""})
+            live_items.append({
+                "url": clean_u,
+                "origin": "discovered",
+                "discovery_provider": urllib.parse.urlsplit(clean_u).netloc.lower(),
+                "fail_streak": 0,
+                "latency": 999,
+                "valid_items": 0,
+                "last_ok_at": "",
+            })
 
     candidates_to_fetch = [
         (idx, src)

@@ -37,6 +37,15 @@ def _github_api_get_json(api_url, timeout=10, extra_accept=None):
         return parse_json_lenient(raw)
 
 
+def _gitlab_api_get_json(api_url, timeout=8):
+    """Fetch public GitLab API data without forwarding the GitHub token."""
+    hdrs = dict(HEADERS)
+    hdrs["Accept"] = "application/json"
+    req = urllib.request.Request(api_url, headers=hdrs)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return parse_json_lenient(resp.read().decode("utf-8", errors="ignore"))
+
+
 def _initial_cms_health_score(name, api, cms_keywords, origin="discovered"):
     """命中主力关键词（索尼/非凡/量子/暴风等）的新域名给予高初始健康分以快速接管漂移"""
     base = 82.0 if origin == "seed" else 60.0
@@ -75,6 +84,7 @@ def load_or_init_source_registry(settings, seeds, dead_hosts):
         "vod_sources": [],
         "cms_apis": [],
         "discovery_pages": list(seeds.get("discovery_pages", [])),
+        "discovery_page_cursor": 0,
         "dynamic_vod_groups": {},
     }
     if os.path.exists(reg_file):
@@ -418,6 +428,140 @@ def _discover_github_active_repos(purged_set, existing_pages, existing_live, dea
     return list(dict.fromkeys(found_pages))[:3], deep_live_urls[:6]
 
 
+def _discover_gitlab_active_repos(
+    purged_set, existing_pages, existing_live, existing_vod, project_cursor=0
+):
+    """Find recent public GitLab IPTV/TVBox projects and bounded manifest candidates."""
+    now = datetime.now(timezone.utc)
+    projects = {}
+    found_pages, found_live, found_vod = [], [], []
+
+    for term in ("iptv", "tvbox"):
+        params = urllib.parse.urlencode({
+            "search": term,
+            "order_by": "last_activity_at",
+            "sort": "desc",
+            "simple": "true",
+            "per_page": 10,
+        })
+        try:
+            results = _gitlab_api_get_json(
+                f"https://gitlab.com/api/v4/projects?{params}", timeout=8
+            )
+        except Exception as exc:
+            print(f"GitLab {term} 项目发现跳过: {exc}")
+            continue
+        if not isinstance(results, list):
+            continue
+
+        for project in results:
+            if not isinstance(project, dict) or project.get("archived") or project.get("forked_from_project"):
+                continue
+            full_name = str(project.get("path_with_namespace", "")).strip("/")
+            branch = str(project.get("default_branch") or "").strip()
+            parts = full_name.split("/")
+            if not full_name or not branch or any(part in ("", ".", "..") for part in parts):
+                continue
+            try:
+                updated_at = datetime.fromisoformat(
+                    str(project.get("last_activity_at", "")).replace("Z", "+00:00")
+                )
+                if updated_at.tzinfo is None:
+                    updated_at = updated_at.replace(tzinfo=timezone.utc)
+                age = now - updated_at.astimezone(timezone.utc)
+                if age < timedelta(0) or age > timedelta(days=45):
+                    continue
+            except (TypeError, ValueError):
+                continue
+            projects[full_name] = {
+                "path": full_name,
+                "branch": branch,
+                "updated_at": updated_at,
+                "stars": int(project.get("star_count", 0) or 0),
+            }
+
+    ordered_projects = sorted(
+        projects.values(), key=lambda item: (item["updated_at"], item["stars"]), reverse=True
+    )
+    for project in ordered_projects:
+        project_path = urllib.parse.quote(project["path"], safe="/")
+        page_url = f"https://gitlab.com/{project_path}"
+        if page_url not in purged_set and page_url not in existing_pages and page_url not in found_pages:
+            found_pages.append(page_url)
+
+    if ordered_projects:
+        cursor = int(project_cursor or 0) % len(ordered_projects)
+        scan_count = min(3, len(ordered_projects))
+        scan_projects = (
+            ordered_projects[cursor:] + ordered_projects[:cursor]
+        )[:scan_count]
+        next_cursor = (cursor + scan_count) % len(ordered_projects)
+    else:
+        scan_projects, next_cursor = [], 0
+
+    for project in scan_projects:
+        project_path = urllib.parse.quote(project["path"], safe="/")
+        encoded_project = urllib.parse.quote(project["path"], safe="")
+        tree_url = (
+            f"https://gitlab.com/api/v4/projects/{encoded_project}/repository/tree?"
+            + urllib.parse.urlencode({
+                "ref": project["branch"],
+                "recursive": "true",
+                "per_page": 100,
+                "page": 1,
+            })
+        )
+        try:
+            tree = _gitlab_api_get_json(tree_url, timeout=8)
+        except Exception as exc:
+            print(f"GitLab 仓库目录读取跳过: {project['path']} -> {exc}")
+            continue
+        if not isinstance(tree, list):
+            continue
+
+        encoded_branch = urllib.parse.quote(project["branch"], safe="")
+        repo_live, repo_vod = [], []
+        for node in tree:
+            if not isinstance(node, dict) or node.get("type") != "blob":
+                continue
+            path = str(node.get("path", "")).strip()
+            lower_path = path.lower()
+            if not path or any(
+                marker in lower_path
+                for marker in ("readme", "license", "changelog", "notice", "requirements", "/test", "/sample", "/demo")
+            ):
+                continue
+
+            is_live_file = lower_path.endswith((".m3u", ".m3u8")) or (
+                lower_path.endswith(".txt")
+                and any(marker in lower_path for marker in ("iptv", "live", "channel", "zhibo"))
+            )
+            is_vod_file = lower_path.endswith(".json") and any(
+                marker in lower_path for marker in ("tvbox", "config", "source", "api")
+            ) and not any(marker in lower_path for marker in ("package", "token", "proxy", "dc.json"))
+            if not is_live_file and not is_vod_file:
+                continue
+
+            encoded_path = urllib.parse.quote(path, safe="/")
+            raw_url = (
+                f"https://gitlab.com/{project_path}/-/raw/{encoded_branch}/{encoded_path}"
+            )
+            clean_url = sanitize_discovered_url(raw_url)
+            if not clean_url or clean_url in purged_set:
+                continue
+            if is_live_file and clean_url not in existing_live and clean_url not in found_live:
+                repo_live.append(clean_url)
+            elif is_vod_file and clean_url not in existing_vod and clean_url not in found_vod:
+                repo_vod.append(clean_url)
+
+        found_live.extend(repo_live[:2])
+        found_vod.extend(repo_vod[:2])
+        if len(found_live) >= 6 and len(found_vod) >= 6:
+            break
+
+    return found_pages[:6], found_live[:6], found_vod[:6], next_cursor
+
+
 def _discover_cms_apis_from_github_code(purged_set, existing_cms, dead_hosts):
     """全网代码搜索最新提交中的苹果 CMS (/api.php/provide/vod) 采集接口地址"""
     if not os.environ.get("GITHUB_TOKEN", "").strip():
@@ -466,8 +610,37 @@ def _discover_cms_apis_from_github_code(purged_set, existing_cms, dead_hosts):
     return found_apis
 
 
+def _valid_vod_source_sites(data):
+    if not isinstance(data, dict) or not isinstance(data.get("sites"), list):
+        return []
+    valid, seen = [], set()
+    for site in data["sites"]:
+        if not isinstance(site, dict):
+            continue
+        key = str(site.get("key", "")).strip()
+        name = str(site.get("name", "")).strip()
+        api = str(site.get("api", "")).strip()
+        if not key or not name or not api or "type" not in site:
+            continue
+        ext = site.get("ext", "")
+        if is_invalid_site_url(api) or is_invalid_site_url(ext):
+            continue
+        signature = (key.lower(), api.rstrip("/").lower(), str(ext).strip().lower())
+        if signature in seen:
+            continue
+        seen.add(signature)
+        valid.append(site)
+    return valid
+
+
 def discover_new_upstream_sources(registry, seeds, settings, dead_hosts, extra_texts=None):
-    max_disc = int(settings.get("registry", {}).get("max_new_discoveries_per_run", 15))
+    registry_cfg = settings.get("registry", {})
+    max_disc = int(registry_cfg.get("max_new_discoveries_per_run", 15))
+    max_pages = max(
+        len(set(seeds.get("discovery_pages", []))),
+        int(registry_cfg.get("max_discovery_pages", 60)),
+    )
+    max_pages_per_run = max(1, int(registry_cfg.get("max_discovery_pages_per_run", 24)))
     purged_set = set(registry.get("purged_seeds", []))
     existing_live = {x["url"] for x in registry.get("live_sources", [])}
     existing_vod = {x["url"] for x in registry.get("vod_sources", [])}
@@ -477,21 +650,56 @@ def discover_new_upstream_sources(registry, seeds, settings, dead_hosts, extra_t
     pages = list(dict.fromkeys(registry.get("discovery_pages", [])))
 
     if extra_texts is None:
-        if len(pages) < 25:
-            gh_new, deep_lives = _discover_github_active_repos(
-                purged_set, set(pages), existing_live, dead_hosts
-            )
-            if gh_new:
-                pages.extend(gh_new)
-                registry["discovery_pages"] = list(dict.fromkeys(pages))
-                print(f"GitHub 活跃仓库自动巡检新增 {len(gh_new)} 个发现源: {', '.join(gh_new)}")
-            for lu in deep_lives:
-                if lu not in existing_live and lu not in purged_set:
-                    existing_live.add(lu)
-                    new_live.append(lu)
-            if deep_lives:
-                print(f"GitHub 仓库树深度扫描新增 {len(deep_lives)} 条直播源候选")
+        gh_new, deep_lives = _discover_github_active_repos(
+            purged_set, set(pages), existing_live, dead_hosts
+        )
+        available_slots = max(0, max_pages - len(pages))
+        accepted_gh_pages = [page for page in gh_new if page not in pages][:available_slots]
+        if accepted_gh_pages:
+            pages.extend(accepted_gh_pages)
+            print(f"GitHub 活跃仓库自动巡检新增 {len(accepted_gh_pages)} 个发现源")
+        for lu in deep_lives:
+            if lu not in existing_live and lu not in purged_set:
+                existing_live.add(lu)
+                new_live.append(lu)
+        if deep_lives:
+            print(f"GitHub 仓库树深度扫描新增 {len(deep_lives)} 条直播源候选")
 
+        gitlab_pages, gitlab_live, gitlab_vod, gitlab_cursor = _discover_gitlab_active_repos(
+            purged_set,
+            set(pages),
+            existing_live,
+            existing_vod,
+            registry.get("gitlab_project_cursor", 0),
+        )
+        registry["gitlab_project_cursor"] = gitlab_cursor
+        available_slots = max(0, max_pages - len(pages))
+        accepted_gitlab_pages = [
+            page for page in gitlab_pages if page not in pages
+        ][:available_slots]
+        if accepted_gitlab_pages:
+            pages.extend(accepted_gitlab_pages)
+            print(f"GitLab 活跃仓库自动巡检新增 {len(accepted_gitlab_pages)} 个发现源")
+        for source_url in gitlab_live:
+            if source_url not in existing_live and source_url not in purged_set:
+                existing_live.add(source_url)
+                new_live.append(source_url)
+        for source_url in gitlab_vod:
+            if source_url not in existing_vod and source_url not in purged_set:
+                existing_vod.add(source_url)
+                new_vod.append(source_url)
+
+        seed_pages = list(dict.fromkeys(
+            page for page in seeds.get("discovery_pages", []) if page not in purged_set
+        ))
+        registry["discovery_pages"] = list(dict.fromkeys(
+            seed_pages
+            + [
+                page for page in pages
+                if page not in seed_pages and page not in purged_set
+            ]
+        ))[:max_pages]
+        pages = registry["discovery_pages"]
         code_cms = _discover_cms_apis_from_github_code(purged_set, existing_cms, dead_hosts)
         for cu in code_cms:
             if cu.rstrip("/") not in existing_cms and cu.rstrip("/") not in purged_set:
@@ -500,8 +708,6 @@ def discover_new_upstream_sources(registry, seeds, settings, dead_hosts, extra_t
         if code_cms:
             print(f"全网代码搜寻新增 {len(code_cms)} 个 CMS 采集接口候选")
 
-    pages = pages[:18]
-
     def _safe_fetch_discovery_page(page_u):
         try:
             return fetch_url_text(page_u, timeout=7)
@@ -509,7 +715,13 @@ def discover_new_upstream_sources(registry, seeds, settings, dead_hosts, extra_t
             print(f"发现页抓取跳过: {page_u} -> {e}")
             return ""
 
-    fetched_pages = run_parallel(_safe_fetch_discovery_page, pages, workers=10)
+    fetched_pages = []
+    if extra_texts is None and pages:
+        cursor = int(registry.get("discovery_page_cursor", 0) or 0) % len(pages)
+        scan_count = min(max_pages_per_run, len(pages))
+        scan_pages = (pages[cursor:] + pages[:cursor])[:scan_count]
+        registry["discovery_page_cursor"] = (cursor + scan_count) % len(pages)
+        fetched_pages = run_parallel(_safe_fetch_discovery_page, scan_pages, workers=10)
     corpus_texts = list(extra_texts or []) + [txt for txt in fetched_pages if txt]
 
     url_pattern = re.compile(
@@ -536,8 +748,8 @@ def discover_new_upstream_sources(registry, seeds, settings, dead_hosts, extra_t
             elif (
                 lower_u.endswith(".json")
                 and any(
-                    h in lower_u
-                    for h in ("raw.githubusercontent.com", "gitee.com", "kstore.", "jihulab.com", "gitea.com")
+                h in lower_u
+                for h in ("raw.githubusercontent.com", "gitlab.com", "gitee.com", "kstore.", "jihulab.com", "gitea.com")
                 )
                 and u not in existing_vod
             ):
@@ -670,6 +882,7 @@ def collect_vod_and_update_registry(
                 {
                     "url": u,
                     "origin": "discovered",
+                    "discovery_provider": urllib.parse.urlsplit(u).netloc.lower(),
                     "fail_streak": 0,
                     "latency": 999,
                     "valid_items": 0,
@@ -774,11 +987,9 @@ def collect_vod_and_update_registry(
                 )
                 lat = round((time.time() - t0) * 1000)
                 data = parse_json_lenient(raw_txt)
-                if (
-                    isinstance(data, dict)
-                    and isinstance(data.get("sites"), list)
-                    and len(data["sites"]) >= 3
-                ):
+                valid_sites = _valid_vod_source_sites(data)
+                if len(valid_sites) >= 3:
+                    data["sites"] = valid_sites
                     if is_prio:
                         os.makedirs(cache_dir, exist_ok=True)
                         with open(
@@ -807,8 +1018,11 @@ def collect_vod_and_update_registry(
                 try:
                     with open(snap_path, "r", encoding="utf-8") as f:
                         snap = json.load(f)
-                        if isinstance(snap.get("data", {}).get("sites"), list):
-                            fetched = (snap.get("used_url", url), 650, "", snap["data"], True)
+                        snap_data = snap.get("data", {})
+                        valid_sites = _valid_vod_source_sites(snap_data)
+                        if len(valid_sites) >= 3:
+                            snap_data["sites"] = valid_sites
+                            fetched = (snap.get("used_url", url), 650, "", snap_data, True)
                 except Exception:
                     pass
 

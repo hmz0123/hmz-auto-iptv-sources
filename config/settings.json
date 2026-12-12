@@ -54,6 +54,8 @@
   "registry": {
     "file": "source_registry.json",
     "max_new_discoveries_per_run": 15,
+    "max_discovery_pages": 60,
+    "max_discovery_pages_per_run": 24,
     "max_discovered_fail_streak": 3,
     "max_seed_suspend_streak": 6,
     "purge_seed_fail_streak": 15,
