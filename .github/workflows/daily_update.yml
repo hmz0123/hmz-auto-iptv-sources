@@ -1,0 +1,109 @@
+name: Daily IPTV Source Update & Speedtest
+
+on:
+  schedule:
+    - cron: '17 20 * * *'
+  workflow_dispatch:
+    inputs:
+      compact_history:
+        description: '立即压缩 Git 历史体积（保留最近 15 次提交）'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  update-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Restore upstream snapshot cache
+        uses: actions/cache@v4
+        with:
+          path: cache
+          key: vod-snapshot-cache-${{ github.run_id }}
+          restore-keys: |
+            vod-snapshot-cache-
+
+      - name: Syntax check
+        run: python -m py_compile update_sources.py core/*.py
+
+      - name: Run source aggregation and speedtest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -u update_sources.py
+
+      - name: Commit and push updated sources
+        env:
+          FORCE_COMPACT: ${{ github.event.inputs.compact_history }}
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+
+          # 确保历史遗留的 cache 或 pycache 不再被 Git 追踪（实际文件保留在本地）
+          git rm -rf --cached --ignore-unmatch __pycache__ core/__pycache__ cache || true
+
+          # 仅暂存受版本控制的配置文件、产物与镜像 JAR
+          git add -A
+
+          if ! git diff --staged --quiet; then
+            CURRENT_TIME=$(TZ='Asia/Shanghai' date +'%Y-%m-%d %H:%M:%S')
+            git commit -m "chore: 自动更新测速视频源 ${CURRENT_TIME}"
+          else
+            echo "源与配置无实质变化，跳过提交。"
+          fi
+
+          REPO_SIZE_MB=$(du -sm .git | cut -f1)
+          DAY_OF_MONTH=$(TZ='Asia/Shanghai' date +'%d')
+          TOTAL_COMMITS=$(git rev-list --count HEAD)
+          echo "当前 .git 体积: ${REPO_SIZE_MB}MB，总提交数: ${TOTAL_COMMITS}，今日日期: ${DAY_OF_MONTH} 号"
+
+          if { [ "$REPO_SIZE_MB" -gt 35 ] || [ "$DAY_OF_MONTH" = "01" ] || [ "$FORCE_COMPACT" = "true" ]; } && [ "$TOTAL_COMMITS" -gt 20 ]; then
+            echo "触发历史瘦身：保留最近 15 次提交并清理旧 JAR 对象..."
+
+            # 1. 备份忽略目录 cache 到 /tmp，供后续 actions/cache 保存最新快照
+            rm -rf /tmp/vod_cache_backup
+            if [ -d "cache" ]; then
+              cp -r cache /tmp/vod_cache_backup
+            fi
+
+            # 2. 确保工作区干净（保留被 .gitignore 忽略的 cache）
+            git reset --hard HEAD
+
+            KEEP_BASE=$(git rev-parse HEAD~14)
+            git checkout --orphan temp_branch "$KEEP_BASE"
+            git commit -m "chore: 保留近15次提交并压缩仓库历史 ${CURRENT_TIME:-$(TZ='Asia/Shanghai' date +'%Y-%m-%d %H:%M:%S')}"
+
+            # 3. 逐条应用近14次提交，遇到空提交或重复补丁自动跳过，防止中断
+            for COMMIT_HASH in $(git rev-list --reverse "${KEEP_BASE}..main"); do
+              git cherry-pick --allow-empty --keep-redundant-commits "$COMMIT_HASH" || git cherry-pick --skip
+            done
+
+            git branch -M temp_branch main
+            git reflog expire --expire=now --all
+            git gc --prune=now --aggressive
+            git push -f origin main
+
+            # 4. 还原 cache 目录供 Post Cache 步骤保存
+            if [ -d "/tmp/vod_cache_backup" ]; then
+              rm -rf cache
+              mv /tmp/vod_cache_backup cache
+            fi
+
+            echo "历史压缩完成，当前 .git 体积: $(du -sm .git | cut -f1)MB，提交数: $(git rev-list --count HEAD)"
+          else
+            git push origin main
+          fi
