@@ -20,6 +20,7 @@ from core.utils import (
     run_parallel,
     sanitize_sites_unified,
 )
+from core.artifacts import atomic_write_batch, atomic_write_json
 
 GH_RAW = "https://raw.githubusercontent.com"
 
@@ -197,7 +198,7 @@ def _select_second_screen_cms(cms_candidates, home_kws, cms_kws, prefix="🔍片
     return chosen
 
 
-def generate_static_home_feed(ordered_sites, settings, output_path="home.json"):
+def generate_static_home_feed(ordered_sites, settings, output_path="home.json", defer_write=False):
     repo_owner_path = settings.get("repo_owner_path", "hmz0123/hmz-auto-iptv-sources").strip("/")
     repo_branch = settings.get("repo_branch", "main").strip("/")
     candidates = [
@@ -308,7 +309,7 @@ def generate_static_home_feed(ordered_sites, settings, output_path="home.json"):
                 existing = json.load(f)
                 if isinstance(existing, dict) and existing.get("list"):
                     print(f"首页聚合未拉到新数据，沿用历史 {output_path}（{len(existing['list'])} 条）")
-                    return len(existing["list"])
+                    return existing if defer_write else len(existing["list"])
         except Exception:
             pass
 
@@ -341,16 +342,16 @@ def generate_static_home_feed(ordered_sites, settings, output_path="home.json"):
     }
 
     try:
-        with open(output_path, "w", encoding="utf-8") as f:
-            json.dump(home_payload, f, ensure_ascii=False, indent=2)
+        if not defer_write:
+            atomic_write_json(output_path, home_payload, "home")
         print(f"自建纯净聚搜首页生成完成：{output_path} 共 {len(home_payload['list'])} 部精选影视（已绑定前排聚搜源）")
     except Exception as e:
         print(f"写入 {output_path} 失败: {e}")
 
-    return len(home_payload["list"])
+    return home_payload if defer_write else len(home_payload["list"])
 
 
-def write_pan_token_template(filepath="token_template.json"):
+def write_pan_token_template(filepath="token_template.json", defer_write=False):
     template = {
         "_说明": [
             "1. 适用播放器：OK影视PRO、影视仓、NEWBOX、TVBox（FongMi/Takagen99 版）。",
@@ -369,11 +370,9 @@ def write_pan_token_template(filepath="token_template.json"):
         "chunk_size": 512,
         "danmu": True
     }
-    try:
-        with open(filepath, "w", encoding="utf-8") as f:
-            json.dump(template, f, ensure_ascii=False, indent=2)
-    except Exception as e:
-        print(f"写入网盘 Token 模板失败: {e}")
+    if not defer_write:
+        atomic_write_json(filepath, template, "token_template")
+    return template
 
 
 def _normalize_pan_site_ext(site):
@@ -1063,8 +1062,11 @@ def build_lite_config(full_tv_with_meta, tag, settings, rules, spider_md5="", ve
     )
 
 
-def build_pan_only_config(full_tv_with_meta, tag, settings, rules, spider_md5="", version_tag=""):
-    write_pan_token_template("token_template.json")
+def build_pan_only_config(
+    full_tv_with_meta, tag, settings, rules, spider_md5="", version_tag="", defer_token_template=False
+):
+    if not defer_token_template:
+        write_pan_token_template("token_template.json")
     ed = settings.get("editions", {})
     pinned_cfg = settings.get("pinned", {})
     home_kws = pinned_cfg.get("home_prefer_cms_keywords", [])
@@ -1336,24 +1338,14 @@ def build_and_save_proxy_pools(discovery_pages, settings, seeds, dead_hosts=()):
     ranked = sorted(
         run_parallel(check_proxy, list(enumerate(ordered, 1)), workers=16),
         key=lambda x: (
-            x["degraded"],
             not x["ok"],
-            x["discovery_order"],
+            x["degraded"],
             x["latency"],
             -x["speed_kbs"],
+            x["discovery_order"],
         ),
     )
-    selected = (
-        [x for x in ranked if x["ok"] and not x["degraded"]]
-        + [x for x in ranked if x["ok"] and x["degraded"]]
-    )[:target_count]
-    if len(selected) < target_count:
-        used = {x["prefix"] for x in selected}
-        selected.extend(
-            [x for x in ranked if x["prefix"] not in used and not x["degraded"]][
-                : target_count - len(selected)
-            ]
-        )
+    selected = ranked[:target_count]
 
     full_records = []
     for idx, it in enumerate(selected, 1):
@@ -1379,17 +1371,14 @@ def build_and_save_proxy_pools(discovery_pages, settings, seeds, dead_hosts=()):
             }
         )
 
-    lite_records = (
-        sorted(
-            [r for r in full_records if r["verified"]],
-            key=lambda x: (int(x.get("fail_streak", 0)) * 120 + x["latency"], -x["speed_kbs"]),
-        )
-        or full_records
+    lite_records = sorted(
+        [r for r in full_records if r["verified"]],
+        key=lambda x: (x["latency"], -x["speed_kbs"], x["discovery_order"]),
     )[:lite_count]
-    with open(list_file, "w", encoding="utf-8") as f:
-        json.dump(full_records, f, ensure_ascii=False, indent=2)
-    with open(lite_file, "w", encoding="utf-8") as f:
-        json.dump(lite_records, f, ensure_ascii=False, indent=2)
+    atomic_write_batch([
+        (list_file, full_records, "proxy"),
+        (lite_file, lite_records, "proxy"),
+    ])
     return full_records, lite_records
 
 

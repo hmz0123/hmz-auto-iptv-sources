@@ -23,9 +23,11 @@ from core.builder import (
     rank_pan_spider_sites,
     speedtest_cms_segments,
     strip_internal_meta,
+    write_pan_token_template,
     write_actions_summary,
 )
 from core.live import process_live_sources_and_build
+from core.artifacts import atomic_write_batch
 from core.utils import (
     DEFAULT_DEAD_OR_JUNK_WORDS,
     HEADERS,
@@ -504,7 +506,6 @@ def main():
         )
 
         # 绑定已排定 quickSearch == 1 的前排高速站点生成聚搜首页
-        home_cnt = generate_static_home_feed(merged, settings, output_path="home.json")
 
         pan_cnt = sum(1 for s in merged if is_pan_site(s, pan_kws, invalid_kws))
         if (len(merged) < min_full_sites or pan_cnt < min_pan_sites) and os.path.exists("tvbox.json"):
@@ -548,10 +549,18 @@ def main():
         with open("tvbox_lite.json", "r", encoding="utf-8") as f:
             lite_tv = json.load(f)
 
+    token_template = None
     if not quality_gate_triggered or not os.path.exists("tvbox_pan.json"):
         pan_tv = build_pan_only_config(
-            final_tv_meta, tag, settings, rules, spider_md5, version_tag=version_tag
+            final_tv_meta,
+            tag,
+            settings,
+            rules,
+            spider_md5,
+            version_tag=version_tag,
+            defer_token_template=True,
         )
+        token_template = write_pan_token_template(defer_write=True)
     else:
         with open("tvbox_pan.json", "r", encoding="utf-8") as f:
             pan_tv = json.load(f)
@@ -602,13 +611,14 @@ def main():
     for cfg_obj in (final_tv, lite_tv, pan_tv):
         apply_preferred_github_proxy(cfg_obj, preferred_gh_proxy, repo_owner_path, repo_branch)
 
+    artifact_outputs = []
     if not quality_gate_triggered:
-        with open("tvbox.json", "w", encoding="utf-8") as f:
-            json.dump(final_tv, f, ensure_ascii=False, indent=2)
-        with open("tvbox_lite.json", "w", encoding="utf-8") as f:
-            json.dump(lite_tv, f, ensure_ascii=False, indent=2)
-        with open("tvbox_pan.json", "w", encoding="utf-8") as f:
-            json.dump(pan_tv, f, ensure_ascii=False, indent=2)
+        artifact_outputs.extend([
+            ("tvbox.json", final_tv, "tvbox"),
+            ("tvbox_lite.json", lite_tv, "tvbox"),
+            ("tvbox_pan.json", pan_tv, "tvbox"),
+            ("token_template.json", token_template, "token_template"),
+        ])
 
     # 构建双代理绝对路径应急单仓（tvbox_proxy_abs.json 与 tvbox_proxy_abs2.json）
     proxy_candidates_for_abs = []
@@ -643,8 +653,8 @@ def main():
             version_tag=version_tag,
             proxy_prefix=px_pref,
         )
-        with open(fname, "w", encoding="utf-8") as f:
-            json.dump(abs_cfg, f, ensure_ascii=False, indent=2)
+        if not quality_gate_triggered:
+            artifact_outputs.append((fname, abs_cfg, "tvbox"))
         lat_val = px_meta.get("latency", 500)
         proxy_abs_entries.append(
             {
@@ -676,15 +686,14 @@ def main():
     fallback_entries = []
     if cf_sorted and cf_sorted[0]["ok"]:
         fastest_cf = cf_sorted[0]
-        with open("tvbox_cf_abs.json", "w", encoding="utf-8") as f:
-            json.dump(
+        if not quality_gate_triggered:
+            artifact_outputs.append((
+                "tvbox_cf_abs.json",
                 build_absolute_fallback_config(
                     lite_tv, tag, fastest_cf["base"], settings, spider_md5, version_tag
                 ),
-                f,
-                ensure_ascii=False,
-                indent=2,
-            )
+                "tvbox",
+            ))
         fallback_entries.append(
             {
                 "url": append_cache_buster(f"{fastest_cf['base']}/tvbox_cf_abs.json", version_tag),
@@ -702,9 +711,16 @@ def main():
         + cf_failed_entries[:1]
     )
 
-    if dc_urls:
-        with open("dc.json", "w", encoding="utf-8") as f:
-            json.dump({"urls": dc_urls}, f, ensure_ascii=False, indent=2)
+    if not quality_gate_triggered:
+        home_payload = generate_static_home_feed(
+            merged, settings, output_path="home.json", defer_write=True
+        )
+        if isinstance(home_payload, dict):
+            home_cnt = len(home_payload.get("list", []))
+            artifact_outputs.append(("home.json", home_payload, "home"))
+        if dc_urls:
+            artifact_outputs.append(("dc.json", {"urls": dc_urls}, "dc"))
+        atomic_write_batch(artifact_outputs)
 
     pan_total = sum(1 for s in final_tv.get("sites", []) if is_pan_site(s, pan_kws, invalid_kws))
     write_actions_summary(

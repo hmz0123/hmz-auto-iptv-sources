@@ -2,14 +2,11 @@ import hashlib
 import json
 import os
 import re
-import ssl
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-
-ssl._create_default_https_context = ssl._create_unverified_context
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"

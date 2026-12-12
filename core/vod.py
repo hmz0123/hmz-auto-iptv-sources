@@ -21,6 +21,7 @@ from core.utils import (
     run_parallel,
     sanitize_discovered_url,
 )
+from core.artifacts import atomic_write_json
 
 
 def _github_api_get_json(api_url, timeout=10, extra_accept=None):
@@ -268,8 +269,7 @@ def save_source_registry(registry, tag, settings):
     registry["vod_sources"] = prune_urls(registry.get("vod_sources", []), max_vod_cap, check_yield=True)
     registry["cms_apis"] = prune_cms(registry.get("cms_apis", []), max_cms_cap)
 
-    with open(reg_file, "w", encoding="utf-8") as f:
-        json.dump(registry, f, ensure_ascii=False, indent=2)
+    atomic_write_json(reg_file, registry, "registry")
     print(
         f"已更新源仓 {reg_file}：直播源 {len(registry['live_sources'])} / "
         f"点播源 {len(registry['vod_sources'])} / CMS {len(registry['cms_apis'])}"

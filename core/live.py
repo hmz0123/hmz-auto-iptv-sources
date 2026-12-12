@@ -5,6 +5,7 @@ import time
 import urllib.parse
 import urllib.request
 from core.utils import fetch_url_text, idn_encode, run_parallel
+from core.artifacts import atomic_write_text
 
 LIVE_JUNK_CHANNEL_EXACT = {"支持作者", "公众号", "关注公众号"}
 LIVE_JUNK_CHANNEL_SUBSTRINGS = ("Kunnamkulam",)
@@ -147,7 +148,7 @@ def _live_quality_bonus(channel):
     return bonus
 
 
-def _probe_m3u8_slice_speed(m3u8_text: str, m3u8_url: str, timeout: int = 3) -> float:
+def _probe_m3u8_slice_speed(m3u8_text: str, m3u8_url: str, timeout: float = 3) -> float:
     lines = [ln.strip() for ln in m3u8_text.splitlines() if ln.strip() and not ln.strip().startswith("#")]
     if not lines:
         return -1.0
@@ -178,7 +179,8 @@ def _probe_m3u8_slice_speed(m3u8_text: str, m3u8_url: str, timeout: int = 3) -> 
 def process_live_sources_and_build(registry, new_live_urls, tag, settings):
     """并发抓取、真实切片测速直播源并一步生成标准 tvbox_live.txt"""
     th = settings.get("thresholds", {})
-    req_timeout = int(th.get("stream_timeout", th.get("live_timeout", th.get("timeout", 6))))
+    live_timeout = float(th.get("live_timeout", th.get("timeout", 6)))
+    req_timeout = float(th.get("stream_timeout", live_timeout))
     min_slice_kbs = float(th.get("min_live_slice_speed_kbs", 220))
     drop_slow = bool(th.get("drop_slow_live_streams", True))
     min_valid_ch = int(th.get("min_valid_live_channels", 20))
@@ -210,7 +212,7 @@ def process_live_sources_and_build(registry, new_live_urls, tag, settings):
         u = src["url"]
         t0 = time.time()
         try:
-            txt = fetch_url_text(u, timeout=10)
+            txt = fetch_url_text(u, timeout=live_timeout)
             lat = round((time.time() - t0) * 1000)
             items = parse_live_content(txt)
             return (u, True, lat, items, "")
@@ -257,7 +259,9 @@ def process_live_sources_and_build(registry, new_live_urls, tag, settings):
                         lat = round((time.time() - t0) * 1000)
                         penalty, slice_kbs = 0, -1.0
                         if b"#extm3u" in chunk.lower():
-                            slice_kbs = _probe_m3u8_slice_speed(chunk.decode("utf-8", errors="ignore"), url, timeout=3)
+                            slice_kbs = _probe_m3u8_slice_speed(
+                                chunk.decode("utf-8", errors="ignore"), url, timeout=req_timeout
+                            )
                             if slice_kbs <= 0:
                                 return None
                             required_spd = min_slice_kbs if is_hd else max(120.0, min_slice_kbs * 0.65)
@@ -308,9 +312,9 @@ def process_live_sources_and_build(registry, new_live_urls, tag, settings):
             trimmed_groups[g] = kept
             total_channels += len(kept)
 
-    with open("tvbox_live.txt", "w", encoding="utf-8") as f:
-        f.write(
-            f"更新时间: {tag},#genre#\n\n"
-            + "".join(f"{g},#genre#\n" + "".join(f"{c['name']},{c['url']}\n" for c in cl) + "\n" for g, cl in trimmed_groups.items())
-        )
+    live_text = (
+        f"更新时间: {tag},#genre#\n\n"
+        + "".join(f"{g},#genre#\n" + "".join(f"{c['name']},{c['url']}\n" for c in cl) + "\n" for g, cl in trimmed_groups.items())
+    )
+    atomic_write_text("tvbox_live.txt", live_text, "live")
     return total_channels
