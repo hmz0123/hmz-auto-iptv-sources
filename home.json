@@ -34,7 +34,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_17",
+      "vod_id": "hmz_16",
       "type_id": 1,
       "type_name": "4K蓝光",
       "vod_name": "美国往事国语4K",
@@ -90,7 +90,7 @@
       "type_id": 1,
       "type_name": "热门电影",
       "vod_name": "童年阴影",
-      "vod_pic": "https://img.jisuimage.com/cover/8001a03ea29b5577d0ec91a93f2f8e5a.jpg",
+      "vod_pic": "https://img.guangsuimage.com/cover/8001a03ea29b5577d0ec91a93f2f8e5a.jpg",
       "vod_remarks": "[热门电影] 正片",
       "vod_year": "2025",
       "vod_area": "美国",
@@ -112,7 +112,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_18",
+      "vod_id": "hmz_17",
       "type_id": 1,
       "type_name": "4K蓝光",
       "vod_name": "牯岭街少年杀人事件4K",
@@ -138,7 +138,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_16",
+      "vod_id": "hmz_24",
       "type_id": 1,
       "type_name": "王牌综艺",
       "vod_name": "HOUSE31",
@@ -177,7 +177,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_19",
+      "vod_id": "hmz_18",
       "type_id": 1,
       "type_name": "4K蓝光",
       "vod_name": "花束般的恋爱4K",
@@ -229,7 +229,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_20",
+      "vod_id": "hmz_19",
       "type_id": 1,
       "type_name": "4K蓝光",
       "vod_name": "花束般的恋爱国语4K",
@@ -268,7 +268,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_21",
+      "vod_id": "hmz_20",
       "type_id": 1,
       "type_name": "4K蓝光",
       "vod_name": "致命ID4K",
@@ -307,7 +307,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_22",
+      "vod_id": "hmz_21",
       "type_id": 1,
       "type_name": "4K蓝光",
       "vod_name": "美国往事4K",
@@ -346,7 +346,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_23",
+      "vod_id": "hmz_22",
       "type_id": 1,
       "type_name": "4K蓝光",
       "vod_name": "白日梦想家4K",
@@ -385,7 +385,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_24",
+      "vod_id": "hmz_23",
       "type_id": 1,
       "type_name": "4K蓝光",
       "vod_name": "疯狂的麦克斯4：狂暴之路4K",
