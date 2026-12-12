@@ -60,6 +60,12 @@
     "max_seed_suspend_streak": 6,
     "purge_seed_fail_streak": 15,
     "purge_seed_fail_days": 15,
+    "max_retired_sources": 300,
+    "provider_health_history_limit": 30,
+    "provider_health_min_sources_for_alert": 5,
+    "provider_health_min_active_rate": 0.25,
+    "provider_active_drop_alert_min": 3,
+    "provider_active_drop_threshold": 0.5,
     "max_live_sources_cap": 60,
     "max_vod_sources_cap": 80,
     "max_cms_apis_cap": 180

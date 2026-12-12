@@ -35,10 +35,290 @@ PRIVATE_IP_PORT_RE = re.compile(
 
 WOGG_LIKE_KEYWORDS = ("玩偶", "wogg", "mogg", "木偶")
 
+SOURCE_ERROR_LABELS = {
+    "access_denied": "访问被拒绝",
+    "duplicate_config": "与已有配置重复",
+    "invalid_config": "配置结构无效",
+    "invalid_playlist": "播放列表无效",
+    "invalid_response": "响应结构无效",
+    "not_found": "资源不存在",
+    "rate_limited": "触发访问限流",
+    "request_error": "网络请求异常",
+    "server_error": "上游服务器错误",
+    "timeout": "请求超时",
+    "tls_certificate": "TLS 证书校验失败",
+}
+
 
 def canonical_cache_id(sid: str) -> str:
     clean = re.sub(r"[^a-zA-Z0-9_-]", "", str(sid or "").strip()).lower()
     return CACHE_ALIAS_MAP.get(clean, clean or "src")
+
+
+def source_host(url):
+    """提取来源地址的主机名，去掉协议、端口和路径。"""
+    raw = str(url or "").strip()
+    if "://" not in raw:
+        raw = "//" + raw
+    try:
+        return (urllib.parse.urlsplit(raw).hostname or "").lower()
+    except ValueError:
+        return ""
+
+
+def source_provider(value):
+    """根据主机名或来源地址返回稳定的平台标签。"""
+    raw = str(value or "").strip()
+    host = source_host(raw)
+    aliases = {
+        "github": "GitHub",
+        "github.com": "GitHub",
+        "raw.githubusercontent.com": "GitHub",
+        "gitlab": "GitLab",
+        "gitlab.com": "GitLab",
+        "gitee": "Gitee",
+        "gitee.com": "Gitee",
+        "gitea": "Gitea",
+        "gitea.com": "Gitea",
+        "jihulab": "JiHuLab",
+        "jihulab.com": "JiHuLab",
+        "cms api 域名": "CMS API 域名",
+    }
+    return aliases.get(host, aliases.get(raw.lower(), host or raw or "未知来源"))
+
+
+def source_tracking_metadata(url, discovered_at="", provider=""):
+    """为新来源建立可持续更新的生命周期字段。"""
+    return {
+        "discovery_provider": provider or source_host(url),
+        "discovered_at": discovered_at,
+        "last_checked_at": "",
+        "last_result": "unverified",
+        "last_error_category": "",
+        "lifecycle_state": "candidate",
+        "check_count": 0,
+        "success_streak": 0,
+    }
+
+
+def ensure_source_tracking(source, source_type=""):
+    """为旧注册表记录补充生命周期默认值，不伪造其历史发现时间。"""
+    url = source.get("url") or source.get("api") or ""
+    if source.get("origin") == "discovered" and not source.get("discovery_provider"):
+        source["discovery_provider"] = (
+            "CMS API 域名" if source_type == "cms_apis" else source_host(url)
+        )
+    last_ok = str(source.get("last_ok_at") or "")
+    try:
+        failures = max(0, int(source.get("fail_streak", 0) or 0))
+    except (TypeError, ValueError):
+        failures = 0
+    source["fail_streak"] = failures
+    if not source.get("last_checked_at"):
+        source["last_checked_at"] = last_ok
+    try:
+        source["check_count"] = max(0, int(source.get("check_count", 1 if last_ok else 0) or 0))
+        source["success_streak"] = max(
+            0, int(source.get("success_streak", 1 if last_ok and failures == 0 else 0) or 0)
+        )
+    except (TypeError, ValueError):
+        source["check_count"] = 1 if last_ok else 0
+        source["success_streak"] = 1 if last_ok and failures == 0 else 0
+    if source.get("last_result") not in ("valid", "cached", "invalid", "unavailable", "unverified"):
+        source["last_result"] = (
+            "valid" if last_ok and failures == 0 else ("unavailable" if failures else "unverified")
+        )
+    if source.get("lifecycle_state") not in ("active", "degraded", "stale", "candidate", "retired"):
+        source["lifecycle_state"] = (
+            "active" if last_ok and failures == 0 else ("degraded" if last_ok else "candidate")
+        )
+    if not isinstance(source.get("last_error_category"), str):
+        source["last_error_category"] = ""
+    return source
+
+
+def classify_source_error(error):
+    """把网络异常归类为稳定代码，避免将原始异常内容写入注册表。"""
+    code = getattr(error, "code", None)
+    if code in (401, 403):
+        return "access_denied"
+    if code == 404 or code == 410:
+        return "not_found"
+    if code == 429:
+        return "rate_limited"
+    if isinstance(code, int) and code >= 500:
+        return "server_error"
+    message = str(error or "").lower()
+    if "certificate_verify_failed" in message or "certificate" in message and "verify" in message:
+        return "tls_certificate"
+    if "timed out" in message or "timeout" in message:
+        return "timeout"
+    if "429" in message or "too many requests" in message:
+        return "rate_limited"
+    if "404" in message or "410" in message:
+        return "not_found"
+    return "request_error"
+
+
+def record_source_check(source, checked_at, result, error_category="", valid_items=None):
+    """更新来源检查计数、最近结果及生命周期状态。"""
+    ensure_source_tracking(source)
+    source["check_count"] = int(source.get("check_count", 0) or 0) + 1
+    source["last_checked_at"] = checked_at
+    source["last_result"] = result
+    if valid_items is not None:
+        source["valid_items"] = int(valid_items)
+
+    if result == "valid":
+        source["last_ok_at"] = checked_at
+        source["success_streak"] = int(source.get("success_streak", 0) or 0) + 1
+        source["last_error_category"] = ""
+        source["lifecycle_state"] = "active"
+    elif result == "cached":
+        source["success_streak"] = 0
+        source["last_error_category"] = error_category or source.get("last_error_category", "")
+        source["lifecycle_state"] = "stale" if source.get("last_ok_at") else "candidate"
+    else:
+        source["success_streak"] = 0
+        source["last_error_category"] = error_category
+        source["lifecycle_state"] = "degraded" if source.get("last_ok_at") else "candidate"
+    return source
+
+
+def archive_source_record(registry, source_type, source, retired_at, reason, max_entries=300):
+    """将退役来源写入有上限的审计历史，并避免重复记录同一来源。"""
+    history = registry.get("retired_sources")
+    if not isinstance(history, list):
+        history = []
+    history = [item for item in history if isinstance(item, dict)]
+    identity = str(source.get("url") or source.get("api") or "").rstrip("/")
+    if not identity:
+        return
+    history = [
+        item
+        for item in history
+        if not (
+            item.get("source_type") == source_type
+            and str(item.get("url") or item.get("api") or "").rstrip("/") == identity
+        )
+    ]
+    archived = dict(source)
+    archived.update(
+        {
+            "source_type": source_type,
+            "lifecycle_state": "retired",
+            "retired_at": retired_at,
+            "retirement_reason": reason,
+        }
+    )
+    limit = max(0, int(max_entries))
+    registry["retired_sources"] = (history + [archived])[-limit:] if limit else []
+
+
+def summarize_provider_health(registry):
+    """汇总当前及近期退役的自动发现来源健康度。"""
+    stats = {}
+
+    def get_stats(provider):
+        return stats.setdefault(
+            provider,
+            {
+                "registered": 0,
+                "active": 0,
+                "degraded": 0,
+                "stale": 0,
+                "candidate": 0,
+                "retired": 0,
+                "live": 0,
+                "vod": 0,
+                "cms": 0,
+                "errors": {},
+            },
+        )
+
+    buckets = (
+        ("live_sources", "live"),
+        ("vod_sources", "vod"),
+        ("cms_apis", "cms"),
+    )
+    for bucket, kind in buckets:
+        for source in registry.get(bucket, []):
+            if not isinstance(source, dict):
+                continue
+            if source.get("origin") != "discovered":
+                continue
+            ensure_source_tracking(source, bucket)
+            provider = source_provider(source.get("discovery_provider") or source.get("url") or source.get("api"))
+            item = get_stats(provider)
+            item["registered"] += 1
+            item[kind] += 1
+            state = source.get("lifecycle_state")
+            if state not in ("active", "degraded", "stale", "candidate"):
+                ensure_source_tracking(source)
+                state = source["lifecycle_state"]
+            item[state] += 1
+            error = source.get("last_error_category")
+            if error:
+                item["errors"][error] = item["errors"].get(error, 0) + 1
+
+    for source in registry.get("retired_sources", []):
+        if not isinstance(source, dict):
+            continue
+        if source.get("origin") != "discovered":
+            continue
+        provider = source_provider(source.get("discovery_provider") or source.get("url") or source.get("api"))
+        get_stats(provider)["retired"] += 1
+
+    for item in stats.values():
+        item["seen"] = item["registered"] + item["retired"]
+        item["active_rate"] = (
+            round(item["active"] / item["registered"], 3) if item["registered"] else 0
+        )
+    return stats
+
+
+def record_provider_health_snapshot(registry, timestamp, settings):
+    """保存限长的平台健康快照，并在有效来源明显下降时返回告警。"""
+    reg_settings = settings.get("registry", {})
+    history = registry.get("provider_health_history")
+    if not isinstance(history, list):
+        history = []
+    history = [
+        item
+        for item in history
+        if isinstance(item, dict) and isinstance(item.get("providers"), dict)
+    ]
+    current = summarize_provider_health(registry)
+    previous = history[-1].get("providers", {}) if history else {}
+    alerts = []
+    min_drop_count = max(1, int(reg_settings.get("provider_active_drop_alert_min", 3)))
+    drop_ratio = min(1.0, max(0.0, float(reg_settings.get("provider_active_drop_threshold", 0.5))))
+    min_sources = max(1, int(reg_settings.get("provider_health_min_sources_for_alert", 5)))
+    min_rate = min(1.0, max(0.0, float(reg_settings.get("provider_health_min_active_rate", 0.25))))
+
+    for provider in sorted(set(previous) | set(current)):
+        old_stats = previous.get(provider, {})
+        if not isinstance(old_stats, dict):
+            old_stats = {}
+        try:
+            old_active = max(0, int(old_stats.get("active", 0) or 0))
+        except (TypeError, ValueError):
+            old_active = 0
+        item = current.get(provider, {})
+        active = int(item.get("active", 0))
+        registered = int(item.get("registered", 0))
+        if old_active >= min_drop_count and active <= old_active * drop_ratio:
+            alerts.append(f"{provider} 有效来源从 {old_active} 个降至 {active} 个。")
+        if registered >= min_sources and item.get("active_rate", 0) < min_rate:
+            alerts.append(
+                f"{provider} 有效率仅 {item['active_rate']:.0%}（{active}/{registered}）。"
+            )
+
+    limit = max(1, int(reg_settings.get("provider_health_history_limit", 30)))
+    registry["provider_health_history"] = (
+        history + [{"timestamp": timestamp, "providers": current}]
+    )[-limit:]
+    return alerts
 
 
 def load_configs():

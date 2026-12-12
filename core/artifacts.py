@@ -63,6 +63,11 @@ def validate_artifact(kind, value):
             isinstance(value.get(key), list) for key in ("live_sources", "vod_sources", "cms_apis")
         ):
             raise ValueError("source registry has an invalid shape")
+        elif any(
+            key in value and not isinstance(value[key], list)
+            for key in ("retired_sources", "provider_health_history")
+        ):
+            raise ValueError("来源注册表的历史字段必须是列表")
     elif kind == "live":
         if not isinstance(value, str) or any(
             line and "," not in line for line in value.splitlines()

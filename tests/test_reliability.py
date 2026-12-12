@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from core import artifacts, builder, live, vod
+from core import artifacts, builder, live, utils, vod
 
 
 class ReliabilityTests(unittest.TestCase):
@@ -83,7 +83,149 @@ class ReliabilityTests(unittest.TestCase):
         self.assertEqual(total, 5)
         self.assertEqual(registry["live_sources"][0]["valid_items"], 5)
         self.assertEqual(registry["live_sources"][0]["fail_streak"], 0)
+        self.assertEqual(registry["live_sources"][0]["lifecycle_state"], "active")
+        self.assertEqual(registry["live_sources"][0]["check_count"], 1)
         self.assertTrue(os.path.exists("tvbox_live.txt"))
+
+    def test_source_lifecycle_transitions_and_error_categories(self):
+        source = {
+            "url": "https://gitlab.com/group/list.m3u",
+            "origin": "discovered",
+            **utils.source_tracking_metadata(
+                "https://gitlab.com/group/list.m3u", "2026-12-12T00:00:00Z"
+            ),
+        }
+
+        utils.record_source_check(source, "2026-12-12T01:00:00Z", "valid", valid_items=12)
+        self.assertEqual(source["lifecycle_state"], "active")
+        self.assertEqual(source["success_streak"], 1)
+        self.assertEqual(source["last_ok_at"], "2026-12-12T01:00:00Z")
+
+        utils.record_source_check(
+            source, "2026-12-12T02:00:00Z", "unavailable", "timeout", valid_items=0
+        )
+        self.assertEqual(source["lifecycle_state"], "degraded")
+        self.assertEqual(source["last_error_category"], "timeout")
+        self.assertEqual(source["last_ok_at"], "2026-12-12T01:00:00Z")
+        self.assertEqual(utils.classify_source_error("CERTIFICATE_VERIFY_FAILED"), "tls_certificate")
+
+    def test_provider_health_snapshots_alert_on_sustained_source_drop(self):
+        sources = [
+            {
+                "url": "https://gitlab.com/group/{}.m3u".format(index),
+                "origin": "discovered",
+                "discovery_provider": "gitlab.com",
+                "lifecycle_state": "active",
+                "last_ok_at": "2026-12-12T00:00:00Z",
+                "fail_streak": 0,
+            }
+            for index in range(5)
+        ]
+        registry = {
+            "live_sources": sources,
+            "vod_sources": [],
+            "cms_apis": [],
+            "retired_sources": [],
+        }
+        settings = {"registry": {"provider_health_history_limit": 2}}
+
+        self.assertEqual(
+            utils.record_provider_health_snapshot(registry, "first", settings), []
+        )
+        for source in sources[1:]:
+            source.update({"lifecycle_state": "degraded", "fail_streak": 1})
+        alerts = utils.record_provider_health_snapshot(registry, "second", settings)
+
+        self.assertEqual(len(registry["provider_health_history"]), 2)
+        self.assertEqual(
+            alerts,
+            [
+                "GitLab 有效来源从 5 个降至 1 个。",
+                "GitLab 有效率仅 20%（1/5）。",
+            ],
+        )
+        stats = utils.summarize_provider_health(registry)["GitLab"]
+        self.assertEqual(stats["registered"], 5)
+        self.assertEqual(stats["active"], 1)
+        self.assertEqual(stats["degraded"], 4)
+        utils.record_provider_health_snapshot(registry, "third", settings)
+        self.assertEqual(len(registry["provider_health_history"]), 2)
+
+    def test_actions_summary_shows_provider_health_and_chinese_failure_reason(self):
+        registry = {
+            "live_sources": [
+                {
+                    "url": "https://gitlab.com/group/list.m3u",
+                    "origin": "discovered",
+                    "discovery_provider": "gitlab.com",
+                    "lifecycle_state": "degraded",
+                    "last_error_category": "timeout",
+                    "last_ok_at": "2026-12-11T00:00:00Z",
+                    "fail_streak": 1,
+                }
+            ],
+            "vod_sources": [],
+            "cms_apis": [],
+            "retired_sources": [],
+            "provider_health_history": [
+                {"timestamp": "first", "providers": {"GitLab": {"active": 2}}},
+                {"timestamp": "second", "providers": {"GitLab": {"active": 1}}},
+            ],
+        }
+
+        with mock.patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": "summary.md"}):
+            builder.write_actions_summary(
+                "tag", 0, 0, 0, 0, 0, 0, (0, 0, 0), [], [], [], registry, []
+            )
+
+        with open("summary.md", encoding="utf-8") as stream:
+            summary = stream.read()
+        self.assertIn("来源平台健康度", summary)
+        self.assertIn("GitLab", summary)
+        self.assertIn("请求超时", summary)
+
+    def test_registry_prunes_failed_discovery_into_bounded_retirement_history(self):
+        source = {
+            "url": "https://gitlab.com/group/dead.json",
+            "origin": "discovered",
+            "discovery_provider": "gitlab.com",
+            "fail_streak": 3,
+            "last_ok_at": "",
+            "last_error_category": "not_found",
+            "lifecycle_state": "candidate",
+        }
+        registry = {
+            "live_sources": [source],
+            "vod_sources": [],
+            "cms_apis": [],
+            "purged_seeds": [],
+            "retired_sources": [
+                {"source_type": "live_sources", "url": "https://old.test/one"},
+                {"source_type": "vod_sources", "url": "https://old.test/two"},
+            ],
+            "provider_health_history": [],
+        }
+
+        alerts = vod.save_source_registry(
+            registry,
+            "2026-12-12 20:00 北京时间",
+            {
+                "registry": {
+                    "file": "source_registry.json",
+                    "max_discovered_fail_streak": 3,
+                    "max_retired_sources": 1,
+                }
+            },
+        )
+
+        self.assertEqual(alerts, [])
+        self.assertEqual(registry["live_sources"], [])
+        self.assertEqual(len(registry["retired_sources"]), 1)
+        retired = registry["retired_sources"][0]
+        self.assertEqual(retired["url"], "https://gitlab.com/group/dead.json")
+        self.assertEqual(retired["lifecycle_state"], "retired")
+        self.assertEqual(retired["retirement_reason"], "repeated_failures")
+        self.assertEqual(retired["last_error_category"], "not_found")
 
     def test_gitlab_discovery_selects_recent_projects_and_manifest_files(self):
         now = datetime.now(timezone.utc)
@@ -196,8 +338,113 @@ class ReliabilityTests(unittest.TestCase):
         self.assertEqual(sources[good_url]["valid_items"], 3)
         self.assertEqual(sources[good_url]["fail_streak"], 0)
         self.assertEqual(sources[good_url]["discovery_provider"], "gitlab.com")
+        self.assertEqual(sources[good_url]["lifecycle_state"], "active")
+        self.assertEqual(sources[good_url]["check_count"], 1)
         self.assertEqual(sources[bad_url]["valid_items"], 0)
         self.assertEqual(sources[bad_url]["fail_streak"], 1)
+        self.assertEqual(sources[bad_url]["last_error_category"], "invalid_config")
+
+    def test_cms_probe_records_transient_timeout_without_marking_valid(self):
+        cms_map = {
+            "https://cms.test/api.php/provide/vod": {
+                "api": "https://cms.test/api.php/provide/vod/",
+                "origin": "discovered",
+                "fail_streak": 0,
+                "health_score": 60,
+            }
+        }
+        with mock.patch.object(vod, "fetch_url_text", side_effect=TimeoutError("timed out")):
+            results = vod.test_and_dedup_cms(
+                cms_map, {"thresholds": {"timeout": 1, "cms_workers": 1}}
+            )
+
+        self.assertEqual(results, [])
+        source = cms_map["https://cms.test/api.php/provide/vod"]
+        self.assertEqual(source["lifecycle_state"], "candidate")
+        self.assertEqual(source["last_error_category"], "timeout")
+        self.assertEqual(source["check_count"], 1)
+
+    def test_legacy_registry_gets_tracking_defaults_without_fake_discovery_time(self):
+        with open("source_registry.json", "w", encoding="utf-8") as stream:
+            json.dump(
+                {
+                    "live_sources": [{
+                        "url": "https://gitlab.com/group/list.m3u",
+                        "origin": "discovered",
+                        "fail_streak": 0,
+                        "last_ok_at": "2026-12-11T00:00:00Z",
+                    }],
+                    "vod_sources": [],
+                    "cms_apis": [],
+                },
+                stream,
+            )
+        seeds = {"discovery_pages": [], "tvbox_vod_groups": [], "live_source_urls": [], "cms_api_list": []}
+
+        registry = vod.load_or_init_source_registry(
+            {"registry": {"file": "source_registry.json"}}, seeds, ()
+        )
+        source = registry["live_sources"][0]
+
+        self.assertEqual(source["discovery_provider"], "gitlab.com")
+        self.assertEqual(source["lifecycle_state"], "active")
+        self.assertEqual(source["check_count"], 1)
+        self.assertNotIn("discovered_at", source)
+
+    def test_tracking_migration_and_health_snapshot_ignore_malformed_counters(self):
+        source = {"url": "https://gitlab.com/group/list.json", "fail_streak": "invalid"}
+        utils.ensure_source_tracking(source, "vod_sources")
+        self.assertEqual(source["fail_streak"], 0)
+        registry = {
+            "live_sources": [],
+            "vod_sources": [],
+            "cms_apis": [],
+            "provider_health_history": [
+                {"timestamp": "older", "providers": {"GitLab": {"active": "invalid"}}}
+            ],
+        }
+        self.assertEqual(
+            utils.record_provider_health_snapshot(
+                registry, "newer", {"registry": {}}
+            ),
+            [],
+        )
+
+    def test_cached_vod_fallback_is_stale_not_a_new_live_success(self):
+        os.makedirs(os.path.join("cache"), exist_ok=True)
+        url = "https://source.test/config.json"
+        sites = [
+            {"key": "site{}".format(i), "name": "Site {}".format(i), "type": 3, "api": "csp_{}".format(i)}
+            for i in range(3)
+        ]
+        with open(os.path.join("cache", "seed.json"), "w", encoding="utf-8") as stream:
+            json.dump({"used_url": url, "data": {"sites": sites, "parses": []}}, stream)
+        source = {
+            "url": url,
+            "origin": "seed",
+            "fail_streak": 0,
+            "last_ok_at": "2026-12-10T00:00:00Z",
+        }
+        registry = {"vod_sources": [source], "cms_apis": [], "dynamic_vod_groups": {}}
+        seeds = {
+            "tvbox_vod_groups": [{"id": "seed", "name": "Seed", "urls": [url]}],
+            "extra_vod_urls": [],
+        }
+
+        with mock.patch.object(vod, "fetch_url_text", side_effect=TimeoutError("timed out")):
+            vod.collect_vod_and_update_registry(
+                registry,
+                [],
+                [],
+                {"cache_dir": "cache", "registry": {}, "pinned": {}},
+                seeds,
+                {"junk_keywords": [], "pan_keywords": []},
+            )
+
+        self.assertEqual(source["last_result"], "cached")
+        self.assertEqual(source["lifecycle_state"], "stale")
+        self.assertEqual(source["last_error_category"], "timeout")
+        self.assertEqual(source["last_ok_at"], "2026-12-10T00:00:00Z")
 
     def test_discovery_pages_rotate_and_extra_pass_does_not_refetch_them(self):
         pages = ["https://source.test/one", "https://source.test/two", "https://source.test/three"]

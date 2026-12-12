@@ -31,6 +31,7 @@ from core.artifacts import atomic_write_batch
 from core.utils import (
     DEFAULT_DEAD_OR_JUNK_WORDS,
     HEADERS,
+    archive_source_record,
     append_cache_buster,
     idn_encode,
     is_pan_site,
@@ -41,6 +42,7 @@ from core.utils import (
     sanitize_sites_unified,
     sync_spider_jar,
     verify_and_mirror_assets,
+    source_tracking_metadata,
 )
 from core.vod import (
     _initial_cms_health_score,
@@ -220,6 +222,7 @@ def _purge_dead_seeds_and_update_tracker(registry, settings, now_iso):
     reg_cfg = settings.get("registry", {})
     max_streak = int(reg_cfg.get("purge_seed_fail_streak", 15))
     max_days = float(reg_cfg.get("purge_seed_fail_days", 15))
+    max_history = int(reg_cfg.get("max_retired_sources", 300))
     now_ts = time.time()
     purged_set = set(registry.get("purged_seeds", []))
     purged_items = []
@@ -249,6 +252,14 @@ def _purge_dead_seeds_and_update_tracker(registry, settings, now_iso):
             if streak >= max_streak and fail_days >= max_days:
                 purged_set.update((u, u.rstrip("/")))
                 purged_items.append(f"{bucket}: {u} (连续失败{streak}次/{fail_days:.1f}天)")
+                archive_source_record(
+                    registry,
+                    bucket,
+                    it,
+                    now_iso,
+                    "long_term_failure",
+                    max_entries=max_history,
+                )
                 continue
             kept.append(it)
         registry[bucket] = kept
@@ -398,6 +409,7 @@ def main():
                     "latency": 999,
                     "health_score": _initial_cms_health_score("", api_u, cms_kws),
                     "last_ok_at": "",
+                    **source_tracking_metadata(api_u, now_iso, provider="CMS API 域名"),
                 },
             )
     for zyz_item in fetch_ziyuanzu_cms_candidates(settings):
@@ -413,7 +425,7 @@ def main():
     purged_now = _purge_dead_seeds_and_update_tracker(registry, settings, now_iso)
     if purged_now:
         alerts.append(f"已自动彻底清除长期失效死链 {len(purged_now)} 条（连续失败≥15次且满15天）。")
-    save_source_registry(registry, tag, settings)
+    alerts.extend(save_source_registry(registry, tag, settings, snapshot_at=now_iso))
 
     min_valid_cms = int(th.get("min_valid_cms_sites", 5))
     min_full_sites = int(th.get("min_quality_gate_full_sites", 30))

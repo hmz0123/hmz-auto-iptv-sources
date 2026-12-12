@@ -10,16 +10,22 @@ import urllib.parse
 import urllib.request
 from core.utils import (
     HEADERS,
+    archive_source_record,
     canonical_cache_id,
+    classify_source_error,
+    ensure_source_tracking,
     fetch_url_text,
     is_invalid_site_url,
     is_junk_or_ad_site,
     is_pan_site,
     normalize_site_display_name,
     parse_json_lenient,
+    record_provider_health_snapshot,
+    record_source_check,
     resolve_relative_url,
     run_parallel,
     sanitize_discovered_url,
+    source_tracking_metadata,
 )
 from core.artifacts import atomic_write_json
 
@@ -86,6 +92,8 @@ def load_or_init_source_registry(settings, seeds, dead_hosts):
         "discovery_pages": list(seeds.get("discovery_pages", [])),
         "discovery_page_cursor": 0,
         "dynamic_vod_groups": {},
+        "retired_sources": [],
+        "provider_health_history": [],
     }
     if os.path.exists(reg_file):
         try:
@@ -105,6 +113,20 @@ def load_or_init_source_registry(settings, seeds, dead_hosts):
     registry["purged_seeds"] = sorted(purged_set)
     if not isinstance(registry.get("dynamic_vod_groups"), dict):
         registry["dynamic_vod_groups"] = {}
+    if not isinstance(registry.get("retired_sources"), list):
+        registry["retired_sources"] = []
+    else:
+        registry["retired_sources"] = [
+            item for item in registry["retired_sources"] if isinstance(item, dict)
+        ]
+    if not isinstance(registry.get("provider_health_history"), list):
+        registry["provider_health_history"] = []
+    else:
+        registry["provider_health_history"] = [
+            item
+            for item in registry["provider_health_history"]
+            if isinstance(item, dict) and isinstance(item.get("providers"), dict)
+        ]
 
     for grp in seeds.get("tvbox_vod_groups", []):
         gid = canonical_cache_id(grp.get("id") or grp.get("name") or "")
@@ -201,6 +223,12 @@ def load_or_init_source_registry(settings, seeds, dead_hosts):
     registry["live_sources"] = list(live_map.values())
     registry["vod_sources"] = list(vod_map.values())
     registry["cms_apis"] = list(cms_map.values())
+    for source in registry["live_sources"]:
+        ensure_source_tracking(source, "live_sources")
+    for source in registry["vod_sources"]:
+        ensure_source_tracking(source, "vod_sources")
+    for source in registry["cms_apis"]:
+        ensure_source_tracking(source, "cms_apis")
     registry["discovery_pages"] = list(
         dict.fromkeys(
             [
@@ -213,7 +241,7 @@ def load_or_init_source_registry(settings, seeds, dead_hosts):
     return registry
 
 
-def save_source_registry(registry, tag, settings):
+def save_source_registry(registry, tag, settings, snapshot_at=None):
     reg_cfg = settings.get("registry", {})
     reg_file = reg_cfg.get("file", "source_registry.json")
     max_disc_fail = int(reg_cfg.get("max_discovered_fail_streak", 3))
@@ -221,23 +249,34 @@ def save_source_registry(registry, tag, settings):
     max_live_cap = int(reg_cfg.get("max_live_sources_cap", 60))
     max_vod_cap = int(reg_cfg.get("max_vod_sources_cap", 80))
     max_cms_cap = int(reg_cfg.get("max_cms_apis_cap", 180))
+    max_history = int(reg_cfg.get("max_retired_sources", 300))
     purged_set = set(registry.get("purged_seeds", []))
+    recorded_at = snapshot_at or tag
 
-    def prune_urls(items, cap, check_yield=False):
+    def archive(source_type, source, reason):
+        if source.get("origin") == "discovered":
+            archive_source_record(
+                registry, source_type, source, recorded_at, reason, max_entries=max_history
+            )
+
+    def prune_urls(items, cap, source_type, check_yield=False):
         kept = []
         for it in items:
+            ensure_source_tracking(it, source_type)
             u = str(it.get("url") or it.get("api") or "").strip()
             if not u or " " in u or u in purged_set:
                 continue
             origin, streak = it.get("origin", "discovered"), int(it.get("fail_streak", 0))
             if origin == "discovered":
                 if streak >= max_disc_fail:
+                    archive(source_type, it, "repeated_failures")
                     continue
                 if (
                     check_yield
                     and float(it.get("yield_rate", 1.0)) < 0.15
                     and int(it.get("valid_items", 0)) > 15
                 ):
+                    archive(source_type, it, "low_yield")
                     continue
             kept.append(it)
         kept.sort(
@@ -250,16 +289,20 @@ def save_source_registry(registry, tag, settings):
                 -int(x.get("valid_items", 0)),
             )
         )
+        for it in kept[cap:]:
+            archive(source_type, it, "capacity_limit")
         return kept[:cap]
 
     def prune_cms(items, cap):
         kept = []
         for it in items:
+            ensure_source_tracking(it, "cms_apis")
             api = str(it.get("api", "")).strip()
             if not api or " " in api or api in purged_set or api.rstrip("/") in purged_set:
                 continue
             origin, streak = it.get("origin", "discovered"), int(it.get("fail_streak", 0))
             if origin == "discovered" and streak >= max_disc_fail:
+                archive("cms_apis", it, "repeated_failures")
                 continue
             cleaned_it = {k: v for k, v in it.items() if not k.startswith("_")}
             kept.append(cleaned_it)
@@ -271,19 +314,27 @@ def save_source_registry(registry, tag, settings):
                 int(x.get("latency", 999)),
             )
         )
+        for it in kept[cap:]:
+            archive("cms_apis", it, "capacity_limit")
         return kept[:cap]
 
     registry["updated_at"] = tag
     registry["purged_seeds"] = sorted(purged_set)
-    registry["live_sources"] = prune_urls(registry.get("live_sources", []), max_live_cap)
-    registry["vod_sources"] = prune_urls(registry.get("vod_sources", []), max_vod_cap, check_yield=True)
+    registry["live_sources"] = prune_urls(
+        registry.get("live_sources", []), max_live_cap, "live_sources"
+    )
+    registry["vod_sources"] = prune_urls(
+        registry.get("vod_sources", []), max_vod_cap, "vod_sources", check_yield=True
+    )
     registry["cms_apis"] = prune_cms(registry.get("cms_apis", []), max_cms_cap)
+    health_alerts = record_provider_health_snapshot(registry, recorded_at, settings)
 
     atomic_write_json(reg_file, registry, "registry")
     print(
         f"已更新源仓 {reg_file}：直播源 {len(registry['live_sources'])} / "
         f"点播源 {len(registry['vod_sources'])} / CMS {len(registry['cms_apis'])}"
     )
+    return health_alerts
 
 
 def _extract_multi_repo_entries(multi_urls, dead_hosts):
@@ -852,6 +903,11 @@ def fetch_ziyuanzu_cms_candidates(settings):
                 "latency": 999,
                 "health_score": max(65.0, _initial_cms_health_score(site_name, clean_api, cms_kws)),
                 "last_ok_at": "",
+                **source_tracking_metadata(
+                    clean_api,
+                    time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                    provider="CMS API 域名",
+                ),
             }
         )
     print(
@@ -882,12 +938,12 @@ def collect_vod_and_update_registry(
                 {
                     "url": u,
                     "origin": "discovered",
-                    "discovery_provider": urllib.parse.urlsplit(u).netloc.lower(),
                     "fail_streak": 0,
                     "latency": 999,
                     "valid_items": 0,
                     "yield_rate": 1.0,
                     "last_ok_at": "",
+                    **source_tracking_metadata(u, now_str),
                 }
             )
             existing_vod.add(u)
@@ -911,6 +967,7 @@ def collect_vod_and_update_registry(
                     "latency": 999,
                     "health_score": _initial_cms_health_score("", api_u, cms_kws),
                     "last_ok_at": "",
+                    **source_tracking_metadata(api_u, now_str, provider="CMS API 域名"),
                 },
             )
 
@@ -936,6 +993,7 @@ def collect_vod_and_update_registry(
                     "valid_items": 0,
                     "yield_rate": 1.0,
                     "last_ok_at": "",
+                    **source_tracking_metadata(primary_u, now_str),
                 }
             )
             existing_vod.add(primary_u)
@@ -977,6 +1035,7 @@ def collect_vod_and_update_registry(
             sname, candidates = url.split("/")[-1], [url]
 
         fetched = None
+        last_failure_category = "invalid_config"
         for c_idx, cand_u in enumerate(candidates):
             t0 = time.time()
             try:
@@ -985,6 +1044,7 @@ def collect_vod_and_update_registry(
                     timeout=9,
                     prefer_okhttp=("raw.githubusercontent.com" not in cand_u),
                 )
+                last_failure_category = "invalid_config"
                 lat = round((time.time() - t0) * 1000)
                 data = parse_json_lenient(raw_txt)
                 valid_sites = _valid_vod_source_sites(data)
@@ -1008,7 +1068,8 @@ def collect_vod_and_update_registry(
                         dyn_groups[sid] = merged_dyn[:6]
                     fetched = (cand_u, lat, raw_txt, data, False)
                     break
-            except Exception:
+            except Exception as exc:
+                last_failure_category = classify_source_error(exc)
                 if c_idx < len(candidates) - 1:
                     time.sleep(0.25)
 
@@ -1028,7 +1089,9 @@ def collect_vod_and_update_registry(
 
         if fetched is None:
             src["fail_streak"] = int(src.get("fail_streak", 0)) + 1
-            src["valid_items"] = 0
+            record_source_check(
+                src, now_str, "invalid", last_failure_category, valid_items=0
+            )
             if is_prio:
                 source_stats.append(
                     {
@@ -1058,20 +1121,33 @@ def collect_vod_and_update_registry(
                 len(cur_sigs & prev) / max(1, len(cur_sigs)) > 0.85 for prev in seen_repo_fps
             ):
                 src["fail_streak"] = max_disc_fail
+                record_source_check(
+                    src, now_str, "invalid", "duplicate_config", valid_items=len(sites)
+                )
                 continue
         if cur_sigs:
             seen_repo_fps.append(cur_sigs)
 
-        src.update(
-            {
-                "fail_streak": (
-                    int(src.get("fail_streak", 0)) + 1 if from_cache else 0
-                ),
-                "latency": lat,
-                "valid_items": len(sites),
-                "last_ok_at": now_str,
-            }
-        )
+        if from_cache:
+            src.update(
+                {
+                    "fail_streak": int(src.get("fail_streak", 0)) + 1,
+                    "latency": lat,
+                    "valid_items": len(sites),
+                }
+            )
+            record_source_check(
+                src,
+                now_str,
+                "cached",
+                last_failure_category,
+                valid_items=len(sites),
+            )
+        else:
+            src.update(
+                {"fail_streak": 0, "latency": lat, "valid_items": len(sites)}
+            )
+            record_source_check(src, now_str, "valid", valid_items=len(sites))
         if raw_text:
             raw_texts.append(raw_text)
         if not tvbox_base and data.get("wallpaper"):
@@ -1122,6 +1198,12 @@ def collect_vod_and_update_registry(
                     "latency": 999,
                     "health_score": _initial_cms_health_score(sc["name"], api, cms_kws),
                     "last_ok_at": "",
+                    **source_tracking_metadata(
+                        api,
+                        now_str,
+                        provider=src.get("discovery_provider")
+                        or source_tracking_metadata(used_url).get("discovery_provider"),
+                    ),
                 }
                 extracted_cnt += 1
             elif not api.startswith(".") and "./" not in str(sc.get("ext", "")):
@@ -1181,6 +1263,8 @@ def test_and_dedup_cms(cms_map, settings):
     now_dt = datetime.now(timezone.utc)
     now_str = now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
     now_ts = now_dt.timestamp()
+    for item in cms_map.values():
+        ensure_source_tracking(item, "cms_apis")
 
     def check_cms(site):
         sep = "&" if "?" in site["api"] else "?"
@@ -1188,11 +1272,13 @@ def test_and_dedup_cms(cms_map, settings):
         is_fast_probe = _is_recently_healthy_cms(site, now_ts)
         probe_timeout = min(timeout, 3.5) if is_fast_probe else timeout
         attempts = 1 if is_fast_probe else 2
+        error_category = "invalid_response"
 
         for attempt in range(attempts):
             t0 = time.time()
             try:
                 text = fetch_url_text(test_url, timeout=probe_timeout)
+                error_category = "invalid_response"
                 lat = round((time.time() - t0) * 1000)
                 stripped = text.strip()
                 if stripped.startswith("{"):
@@ -1238,20 +1324,29 @@ def test_and_dedup_cms(cms_map, settings):
                         site["fingerprint"] = hashlib.md5(
                             f"json|{cls_sig}|{titles}".encode("utf-8")
                         ).hexdigest()[:16]
-                        return site
+                        return site, "valid", ""
                 elif "<rss" in stripped and "<list" in stripped:
                     site["latency"] = lat
                     site["_has_valid_hub_content"] = False
                     site["fingerprint"] = hashlib.md5(
                         stripped[:2048].encode("utf-8")
                     ).hexdigest()[:16]
-                    return site
-            except Exception:
+                    return site, "valid", ""
+            except Exception as exc:
+                error_category = classify_source_error(exc)
                 if attempt < attempts - 1:
                     time.sleep(0.1)
-        return None
+                continue
+        return site, "unavailable", error_category
 
-    val_list = run_parallel(check_cms, [dict(x) for x in cms_map.values()], workers)
+    check_results = run_parallel(check_cms, [dict(x) for x in cms_map.values()], workers)
+    checks_by_api = {}
+    val_list = []
+    for checked_site, result, error_category in check_results:
+        norm_api = checked_site["api"].rstrip("/")
+        checks_by_api[norm_api] = (result, error_category)
+        if result == "valid":
+            val_list.append(checked_site)
     valid_map = {x["api"].rstrip("/"): x for x in val_list}
 
     for norm_api, item in cms_map.items():
@@ -1269,6 +1364,7 @@ def test_and_dedup_cms(cms_map, settings):
                     "last_ok_at": now_str,
                 }
             )
+            record_source_check(item, now_str, "valid")
             valid_map[norm_api]["_health_score"] = new_score
             if valid_map[norm_api].get("categories"):
                 item["categories"] = valid_map[norm_api]["categories"]
@@ -1276,6 +1372,15 @@ def test_and_dedup_cms(cms_map, settings):
             new_score = round(max(0.0, prev_score * 0.80 - 8.0), 1)
             item["fail_streak"] = int(item.get("fail_streak", 0)) + 1
             item["health_score"] = new_score
+            result, error_category = checks_by_api.get(
+                norm_api, ("unavailable", "request_error")
+            )
+            record_source_check(
+                item,
+                now_str,
+                "invalid" if error_category == "invalid_response" else "unavailable",
+                error_category,
+            )
 
     best_by_fp, passthrough = {}, []
     for s in val_list:

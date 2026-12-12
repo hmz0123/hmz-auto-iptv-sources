@@ -9,6 +9,7 @@ from core.utils import (
     DEFAULT_DEAD_OR_JUNK_WORDS,
     HEADERS,
     OKHTTP_HEADERS,
+    SOURCE_ERROR_LABELS,
     append_cache_buster,
     fetch_url_text,
     idn_encode,
@@ -19,6 +20,7 @@ from core.utils import (
     rewrite_github_raw_with_proxy,
     run_parallel,
     sanitize_sites_unified,
+    summarize_provider_health,
 )
 from core.artifacts import atomic_write_batch, atomic_write_json
 
@@ -1425,6 +1427,55 @@ def write_actions_summary(
             for s in source_stats
             if s.get("priority")
         )
+        provider_stats = summarize_provider_health(registry)
+        health_history = registry.get("provider_health_history", [])
+        previous_providers = (
+            health_history[-2].get("providers", {})
+            if isinstance(health_history, list) and len(health_history) > 1
+            else {}
+        )
+        provider_rows = []
+        ordered_providers = sorted(
+            provider_stats.items(),
+            key=lambda entry: (entry[1]["registered"] + entry[1]["retired"], entry[1]["active"]),
+            reverse=True,
+        )
+        for provider, stats in ordered_providers[:8]:
+            previous_active = previous_providers.get(provider, {}).get("active")
+            active_change = (
+                f"（有效数{_fmt_delta(stats['active'], previous_active)}）"
+                if previous_active is not None
+                else ""
+            )
+            failures = sorted(stats["errors"].items(), key=lambda entry: entry[1], reverse=True)[:2]
+            failure_text = "、".join(
+                f"{SOURCE_ERROR_LABELS.get(code, code)} {count}次"
+                for code, count in failures
+            ) or "无"
+            provider_rows.append(
+                f"| {provider} | {stats['registered']} | {stats['active']} {active_change} | "
+                f"{stats['active_rate']:.0%} | "
+                f"{stats['degraded'] + stats['stale']} | {stats['candidate']} | "
+                f"{stats['retired']} | {failure_text} |"
+            )
+        if len(ordered_providers) > 8:
+            rest = [stats for _, stats in ordered_providers[8:]]
+            rest_registered = sum(x["registered"] for x in rest)
+            rest_active = sum(x["active"] for x in rest)
+            rest_rate = rest_active / rest_registered if rest_registered else 0
+            provider_rows.append(
+                f"| 其他 {len(rest)} 个来源 | "
+                f"{rest_registered} | {rest_active} | {rest_rate:.0%} | "
+                f"{sum(x['degraded'] + x['stale'] for x in rest)} | "
+                f"{sum(x['candidate'] for x in rest)} | {sum(x['retired'] for x in rest)} | - |"
+            )
+        provider_md = (
+            "| 来源平台/域名 | 当前登记 | 有效 | 当前有效率 | 降级/缓存 | 待验证 | 退役留档 | 最近失败类别 |\n"
+            "| :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |\n"
+            + "\n".join(provider_rows)
+            if provider_rows
+            else "暂无自动发现来源记录。"
+        )
         alert_md = (
             "\n".join(f"- ⚠️ {a}" for a in alerts)
             if alerts
@@ -1443,6 +1494,7 @@ def write_actions_summary(
             f"| 源仓规模 (`source_registry.json`) | 直播 **{len(registry['live_sources'])}**{_fmt_delta(len(registry['live_sources']), prev.get('reg_live'))} / "
             f"点播 **{len(registry['vod_sources'])}**{_fmt_delta(len(registry['vod_sources']), prev.get('reg_vod'))} / "
             f"CMS **{len(registry['cms_apis'])}**{_fmt_delta(len(registry['cms_apis']), prev.get('reg_cms'))} |\n\n"
+            f"#### 🌐 来源平台健康度\n{provider_md}\n\n"
             f"#### 📦 主力单仓贡献\n{contrib}\n\n"
             f"#### ⚡ 精简代理节点\n{top_proxies}\n\n"
             f"#### 🚨 状态自检\n{alert_md}\n"

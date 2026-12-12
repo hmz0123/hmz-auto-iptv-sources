@@ -4,7 +4,15 @@ import re
 import time
 import urllib.parse
 import urllib.request
-from core.utils import fetch_url_text, idn_encode, run_parallel
+from core.utils import (
+    classify_source_error,
+    ensure_source_tracking,
+    fetch_url_text,
+    idn_encode,
+    record_source_check,
+    run_parallel,
+    source_tracking_metadata,
+)
 from core.artifacts import atomic_write_text
 
 LIVE_JUNK_CHANNEL_EXACT = {"支持作者", "公众号", "关注公众号"}
@@ -202,12 +210,14 @@ def process_live_sources_and_build(registry, new_live_urls, tag, settings):
             live_items.append({
                 "url": clean_u,
                 "origin": "discovered",
-                "discovery_provider": urllib.parse.urlsplit(clean_u).netloc.lower(),
                 "fail_streak": 0,
                 "latency": 999,
                 "valid_items": 0,
                 "last_ok_at": "",
+                **source_tracking_metadata(clean_u, now_str),
             })
+    for source in live_items:
+        ensure_source_tracking(source, "live_sources")
 
     candidates_to_fetch = [
         (idx, src)
@@ -240,11 +250,19 @@ def process_live_sources_and_build(registry, new_live_urls, tag, settings):
         u, ok, lat, items, err = res
         if ok and len(items) >= 5:
             src.update({"fail_streak": 0, "latency": lat, "valid_items": len(items), "last_ok_at": now_str})
+            record_source_check(src, now_str, "valid", valid_items=len(items))
             raw_ch.extend(items)
             print(f"直播源有效: {u.split('/')[-1]} -> {len(items)} 条 ({lat}ms)")
         else:
             src["fail_streak"] = int(src.get("fail_streak", 0)) + 1
-            src["valid_items"] = len(items)
+            error_category = classify_source_error(err) if not ok else "invalid_playlist"
+            record_source_check(
+                src,
+                now_str,
+                "unavailable" if not ok else "invalid",
+                error_category,
+                valid_items=len(items),
+            )
             if not ok:
                 print(f"直播源失败: {u} -> {err}")
 
