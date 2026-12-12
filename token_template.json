@@ -1,8 +1,8 @@
 {
   "_说明": [
-    "1. 适用播放器：OK影视PRO、影视仓、NEWBOX、TVBox（FongMi/Takagen99 版）。",
+    "1. 目标播放器：OK影视、NEWBOX、TVBox、影视仓（使用兼容配置格式的版本）。",
     "2. 使用方法（二选一）：",
-    "   方法A（推荐）：在 OK影视PRO / 影视仓 设置 -> 网盘配置 中直接扫码登录阿里/夸克/UC，播放器会自动全局注入。",
+    "   方法A（推荐）：若客户端支持，在 OK影视 / 影视仓 设置 -> 网盘配置 中扫码登录阿里/夸克/UC。",
     "   方法B（通用文件）：将本文件填写对应 Token/Cookie 后，重命名为 Cloud-drive.txt 并放入电视本地目录 /sdcard/TVBox/tvfan/Cloud-drive.txt（或 /sdcard/tvfan/Cloud-drive.txt）。",
     "3. 下面字段已覆盖饭太硬系、PG系、OK系、王二小系等主流网盘爬虫 JAR 的读取键名。"
   ],

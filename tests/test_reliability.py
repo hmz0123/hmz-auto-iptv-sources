@@ -32,6 +32,8 @@ class ReliabilityTests(unittest.TestCase):
     def test_token_template_is_validated_and_written_as_a_batch_artifact(self):
         template = builder.write_pan_token_template(defer_write=True)
         self.assertFalse(os.path.exists("token_template.json"))
+        for client in ("OK影视", "NEWBOX", "TVBox", "影视仓"):
+            self.assertIn(client, template["_说明"][0])
 
         with self.assertRaises(ValueError):
             artifacts.atomic_write_batch([("token_template.json", {"ali_token": "x"}, "token_template")])
