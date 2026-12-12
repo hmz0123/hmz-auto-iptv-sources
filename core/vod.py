@@ -38,7 +38,7 @@ def _github_api_get_json(api_url, timeout=10, extra_accept=None):
 
 
 def _gitlab_api_get_json(api_url, timeout=8):
-    """Fetch public GitLab API data without forwarding the GitHub token."""
+    """读取 GitLab 公开 API，且不转发 GitHub 访问令牌。"""
     hdrs = dict(HEADERS)
     hdrs["Accept"] = "application/json"
     req = urllib.request.Request(api_url, headers=hdrs)
@@ -431,7 +431,7 @@ def _discover_github_active_repos(purged_set, existing_pages, existing_live, dea
 def _discover_gitlab_active_repos(
     purged_set, existing_pages, existing_live, existing_vod, project_cursor=0
 ):
-    """Find recent public GitLab IPTV/TVBox projects and bounded manifest candidates."""
+    """发现近期活跃的公开 GitLab IPTV/TVBox 项目，并限量提取配置候选。"""
     now = datetime.now(timezone.utc)
     projects = {}
     found_pages, found_live, found_vod = [], [], []
