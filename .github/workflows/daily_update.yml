@@ -27,6 +27,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v5
         with:
+          ref: main
           fetch-depth: 0
 
       - name: Set up Python
@@ -113,7 +114,8 @@ jobs:
 
             git branch -M temp_branch main
             git reflog expire --expire=now --all
-            git push --force-with-lease=refs/heads/main origin main
+            EXPECTED_MAIN_SHA=$(git rev-parse refs/remotes/origin/main)
+            git push --force-with-lease="refs/heads/main:${EXPECTED_MAIN_SHA}" origin main
             git update-ref refs/remotes/origin/main main
             git gc --prune=now --aggressive
 
