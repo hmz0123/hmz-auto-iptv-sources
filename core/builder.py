@@ -300,7 +300,7 @@ def _select_second_screen_cms(cms_candidates, home_kws, cms_kws, prefix="🔍片
     chosen["name"] = f"{prefix}{raw_name}"
     chosen["searchable"] = 1
     chosen["quickSearch"] = 1
-    chosen["filterable"] = 0
+    chosen["filterable"] = 1
     return chosen
 
 

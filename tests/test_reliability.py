@@ -597,12 +597,14 @@ class ReliabilityTests(unittest.TestCase):
         self.assertEqual(len(requested), 4)
         for config in (full, lite, pan):
             sites = config.get("sites", []) if isinstance(config, dict) else config
-            self.assertTrue(
-                any(
-                    str(item.get("name", "")).startswith(("🔍片库精选·", "🔍网盘片库·"))
-                    for item in sites
-                )
-            )
+            selected = [
+                item
+                for item in sites
+                if str(item.get("name", "")).startswith(("🔍片库精选·", "🔍网盘片库·"))
+            ]
+            self.assertEqual(len(selected), 1)
+            self.assertEqual(selected[0].get("filterable"), 1)
+            self.assertTrue(selected[0].get("categories"))
 
     def test_legacy_registry_gets_tracking_defaults_without_fake_discovery_time(self):
         with open("source_registry.json", "w", encoding="utf-8") as stream:
