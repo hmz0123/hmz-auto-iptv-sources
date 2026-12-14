@@ -1255,7 +1255,7 @@ def _is_recently_healthy_cms(item, now_ts):
 def test_and_dedup_cms(cms_map, settings):
     """
     并发测速 CMS 接口 + 历史健康度（EMA）自适应加权 + 增量快速探活 + 指纹合并镜像站
-    （探活同时缓存 _raw_classes 与 _has_valid_hub_content 质量标记，确保第二屏筛选片库不空库）
+    （探活缓存首页分类与质量标记；第二屏精选资格由 builder 验证真实分类列表内容）
     """
     th = settings.get("thresholds", {})
     timeout = int(th.get("timeout", 5))

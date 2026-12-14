@@ -3,12 +3,12 @@
   "msg": "数据列表",
   "page": 1,
   "pagecount": 1,
-  "limit": 38,
-  "total": 38,
+  "limit": 25,
+  "total": 25,
   "home_source_url": "https://raw.githubusercontent.com/hmz0123/hmz-auto-iptv-sources/main/home.json",
   "list": [
     {
-      "vod_id": "hmz_13",
+      "vod_id": "hmz_1",
       "type_id": 1,
       "type_name": "热门电影",
       "vod_name": "童年阴影",
@@ -21,20 +21,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_1",
-      "type_id": 1,
-      "type_name": "热播剧集",
-      "vod_name": "斯特莱克探案集：奔跑的坟墓",
-      "vod_pic": "https://p.lzp261211.com/upload/vod/20261207-1/7485125dcf5855f6e34f2e183693c91d.webp",
-      "vod_remarks": "[热播剧集] 更新至第04集",
-      "vod_year": "2026",
-      "vod_area": "英国",
-      "vod_content": "罗宾假扮成教徒成员潜入一个宗教组织，试图营救一名年轻人。在此过程中，她和斯特里克发现了一起发生在数十年前的谋杀案，以及隐藏在其人道主义表象之下的一个犯罪集团。",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
-      "vod_id": "hmz_23",
+      "vod_id": "hmz_10",
       "type_id": 1,
       "type_name": "4K蓝光",
       "vod_name": "美国往事国语4K",
@@ -47,7 +34,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_31",
+      "vod_id": "hmz_18",
       "type_id": 1,
       "type_name": "高分动漫",
       "vod_name": "喜羊羊与灰太狼之喜气羊羊过蛇年",
@@ -60,46 +47,20 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_3",
-      "type_id": 1,
-      "type_name": "王牌综艺",
-      "vod_name": "综艺新时代",
-      "vod_pic": "https://p.lzp261211.com/upload/vod/20250727-1/3aea12489123d16cd8566827d8e744eb.jpg",
-      "vod_remarks": "[王牌综艺] 更新至20261211期",
-      "vod_year": "2018",
-      "vod_area": "台湾",
-      "vod_content": "&nbsp; &nbsp; &nbsp; 节目内容由主持人挑战各行各业的好手们，进行真枪实弹的对决。每集由浩角翔起独自或搭配人数不等的来宾，进行当集任务挑战，并在节目最后由任务委托人、指导教练或老师判定是否完成任务挑战。",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
-      "vod_id": "hmz_14",
+      "vod_id": "hmz_2",
       "type_id": 1,
       "type_name": "精品纪录片",
-      "vod_name": "永恒阳光日记：巡演幕后纪实",
-      "vod_pic": "https://img.guangsuimage.com/cover/fe70b9e6b327df3399846eee08c493f2.jpg",
+      "vod_name": "永恒阳光巡演",
+      "vod_pic": "https://img.guangsuimage.com/cover/43e6cf7e82f2a3da1c1e47648273f029.jpg",
       "vod_remarks": "[精品纪录片] 正片",
       "vod_year": "2026",
       "vod_area": "美国",
-      "vod_content": "记录了爱莉安娜·格兰德睽违七年重返大型巡演舞台的幕后全过程，完整呈现了她与团队在2026年夏季开启《The Eternal Sunshine Tour》前的筹备点滴。",
+      "vod_content": "In Grande's long-awaited return to the stage \"The Eternal Sunshine Tour\" journeys through the collapse of her reality, a",
       "vod_play_from": "",
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_2",
-      "type_id": 1,
-      "type_name": "热播剧集",
-      "vod_name": "杰克·赖特的遗嘱第二季",
-      "vod_pic": "https://p.lzp261211.com/upload/vod/20261213-1/0f02cc5c56d8ad180739bdbc3020d5aa.webp",
-      "vod_remarks": "[热播剧集] 已完结",
-      "vod_year": "2027",
-      "vod_area": "英国",
-      "vod_content": "I、 根据TV Zone看到的制作列表，杰克·赖特将回归英国电视台拍摄第二季，拍摄工作即将开始。",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
-      "vod_id": "hmz_24",
+      "vod_id": "hmz_11",
       "type_id": 1,
       "type_name": "4K蓝光",
       "vod_name": "牯岭街少年杀人事件4K",
@@ -112,7 +73,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_32",
+      "vod_id": "hmz_19",
       "type_id": 1,
       "type_name": "高分动漫",
       "vod_name": "淘气包马小跳",
@@ -125,46 +86,20 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_4",
-      "type_id": 1,
-      "type_name": "王牌综艺",
-      "vod_name": "第三调解室",
-      "vod_pic": "https://p.lzp261211.com/upload/vod/20251208-1/572c5c51ca0ef161204d1aca3c8e26f2.jpg",
-      "vod_remarks": "[王牌综艺] 更新至20261213期",
-      "vod_year": "2011",
-      "vod_area": "大陆",
-      "vod_content": "第三调解室，说法，说理，说亲情。第三调解室是国内第一档具有法律效力的排解矛盾、化解纠纷的电视节目。 \r\n 节目将司法局的人民调解室，公安局的联合调解室，人民法院的庭前调解室搬进演播室。对百姓生活中遇到的各种矛盾纠纷进行调解。",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
-      "vod_id": "hmz_15",
+      "vod_id": "hmz_3",
       "type_id": 1,
       "type_name": "精品纪录片",
-      "vod_name": "让·米歇尔·巴斯奎特：传奇涂鸦大师",
-      "vod_pic": "https://img.guangsuimage.com/cover/4df5dd8ae03069df569a87735432cbe2.jpg",
+      "vod_name": "永恒阳光日记：巡演幕后纪实",
+      "vod_pic": "https://img.guangsuimage.com/cover/fe70b9e6b327df3399846eee08c493f2.jpg",
       "vod_remarks": "[精品纪录片] 正片",
       "vod_year": "2026",
       "vod_area": "美国",
-      "vod_content": "通过首度公开艺术作品、珍贵影像以及与亲友的私人访谈，本片探索了传奇艺术家让·米歇尔·巴斯奎特在作品之外的人性一面。",
+      "vod_content": "记录了爱莉安娜·格兰德睽违七年重返大型巡演舞台的幕后全过程，完整呈现了她与团队在2026年夏季开启《The Eternal Sunshine Tour》前的筹备点滴。",
       "vod_play_from": "",
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_8",
-      "type_id": 1,
-      "type_name": "热播剧集",
-      "vod_name": "治安官之乡第二季",
-      "vod_pic": "https://p.lzp261211.com/upload/vod/20261010-1/4acd68b2607a0e974a3a2ab9fd4d63ae.webp",
-      "vod_remarks": "[热播剧集] 更新至第07集",
-      "vod_year": "2026",
-      "vod_area": "美国",
-      "vod_content": "粉丝们已经发言了。波士顿蓝队和警长乡村队在他们的“必看”名单中名列前茅，因此哥伦比亚广播公司正在为2026-27赛季续订这两名新生。",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
-      "vod_id": "hmz_25",
+      "vod_id": "hmz_12",
       "type_id": 1,
       "type_name": "4K蓝光",
       "vod_name": "花束般的恋爱4K",
@@ -177,7 +112,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_33",
+      "vod_id": "hmz_20",
       "type_id": 1,
       "type_name": "高分动漫",
       "vod_name": "猪猪侠之囧囧危机",
@@ -190,46 +125,20 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_5",
-      "type_id": 1,
-      "type_name": "王牌综艺",
-      "vod_name": "惊人的星期六",
-      "vod_pic": "https://p.lzp261211.com/upload/vod/20250727-1/d67ce9d3db414814d864a3c4244752bf.jpg",
-      "vod_remarks": "[王牌综艺] 更新至20261212期",
-      "vod_year": "2018",
-      "vod_area": "韩国",
-      "vod_content": "&nbsp; &nbsp; &nbsp; 这是一档结合音乐+美食+答题的新综艺。由申东烨、SHINee Key，李惠利、朴娜莱文世允、韩海担任固定成员。节目设定是一群人在市场听歌，音乐打断后猜下一句歌词，答对获得美食。",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
-      "vod_id": "hmz_16",
+      "vod_id": "hmz_4",
       "type_id": 1,
       "type_name": "精品纪录片",
-      "vod_name": "附带伤亡",
-      "vod_pic": "https://img.guangsuimage.com/cover/9fcdc6b44c85ea6432206064158f9969.jpg",
+      "vod_name": "让·米歇尔·巴斯奎特：传奇涂鸦大师",
+      "vod_pic": "https://img.guangsuimage.com/cover/4df5dd8ae03069df569a87735432cbe2.jpg",
       "vod_remarks": "[精品纪录片] 正片",
       "vod_year": "2026",
       "vod_area": "美国",
-      "vod_content": "本片由两名以色列导演执导，在以色列特拉维夫一处屋顶的夜色中，采访了24名以军现役及退役的情报人员和士兵。影片通过内部人士的匿名证词，展示以军AI作战体系如何预先计算平民伤亡，并将生命视作可承受的“附带伤害”。杀戮被简化为屏幕上的远程操作，战",
+      "vod_content": "通过首度公开艺术作品、珍贵影像以及与亲友的私人访谈，本片探索了传奇艺术家让·米歇尔·巴斯奎特在作品之外的人性一面。",
       "vod_play_from": "",
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_9",
-      "type_id": 1,
-      "type_name": "热播剧集",
-      "vod_name": "烈焰国度第五季",
-      "vod_pic": "https://p.lzp261211.com/upload/vod/20261018-1/66064d7f22e11c1d6c70dd884124d485.webp",
-      "vod_remarks": "[热播剧集] 更新至第07集",
-      "vod_year": "2026",
-      "vod_area": "美国",
-      "vod_content": "...",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
-      "vod_id": "hmz_26",
+      "vod_id": "hmz_13",
       "type_id": 1,
       "type_name": "4K蓝光",
       "vod_name": "花束般的恋爱国语4K",
@@ -242,7 +151,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_34",
+      "vod_id": "hmz_21",
       "type_id": 1,
       "type_name": "高分动漫",
       "vod_name": "喜羊羊与灰太狼之开心闯龙年",
@@ -255,46 +164,20 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_6",
-      "type_id": 1,
-      "type_name": "王牌综艺",
-      "vod_name": "男生女生向前冲",
-      "vod_pic": "https://p.lzp261211.com/upload/vod/20251208-1/e3e76f68352f61277b39d81bd72a74df.jpg",
-      "vod_remarks": "[王牌综艺] 更新至20261213期",
-      "vod_year": "2023",
-      "vod_area": "大陆",
-      "vod_content": "《男生女生向前冲》是安徽卫视一档大型户外竞技类真人秀节目，区别于所有同类的节目，特别设置男女双赛道，目的是为保证男女选手都能呈现不同的看点和亮点。赛道将专门针对男女不同的运动特点，进行不同的关卡设计：男生赛道将更注重力量与速度，而女生赛道则",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
-      "vod_id": "hmz_17",
+      "vod_id": "hmz_5",
       "type_id": 1,
       "type_name": "精品纪录片",
-      "vod_name": "精英：陆军游骑兵",
-      "vod_pic": "https://img.guangsuimage.com/cover/a344f9474e9ac4632d56ad52349d696d.jpg",
-      "vod_remarks": "[精品纪录片] 第4集完结",
+      "vod_name": "附带伤亡",
+      "vod_pic": "https://img.guangsuimage.com/cover/9fcdc6b44c85ea6432206064158f9969.jpg",
+      "vod_remarks": "[精品纪录片] 正片",
       "vod_year": "2026",
       "vod_area": "美国",
-      "vod_content": "首部深入美国陆军游骑兵学校（Ranger School）最严酷训练考核的纪录剧集，跟拍受训者穿越美军最艰巨的选拔测试之一。",
+      "vod_content": "本片由两名以色列导演执导，在以色列特拉维夫一处屋顶的夜色中，采访了24名以军现役及退役的情报人员和士兵。影片通过内部人士的匿名证词，展示以军AI作战体系如何预先计算平民伤亡，并将生命视作可承受的“附带伤害”。杀戮被简化为屏幕上的远程操作，战",
       "vod_play_from": "",
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_10",
-      "type_id": 1,
-      "type_name": "热播剧集",
-      "vod_name": "警察世家：波士顿第二季",
-      "vod_pic": "https://p.lzp261211.com/upload/vod/20261018-1/9b4d05ca33542ee85195ca25f31018a0.webp",
-      "vod_remarks": "[热播剧集] 更新至第07集",
-      "vod_year": "2026",
-      "vod_area": "美国",
-      "vod_content": "粉丝们已经发言了。波士顿蓝队和警长乡村队在他们的“必看”名单中名列前茅，因此哥伦比亚广播公司正在为2026-27赛季续订这两名新生。",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
-      "vod_id": "hmz_27",
+      "vod_id": "hmz_14",
       "type_id": 1,
       "type_name": "4K蓝光",
       "vod_name": "致命ID4K",
@@ -307,7 +190,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_35",
+      "vod_id": "hmz_22",
       "type_id": 1,
       "type_name": "高分动漫",
       "vod_name": "赛尔号大电影2之雷伊与迈尔斯",
@@ -320,46 +203,20 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_7",
-      "type_id": 1,
-      "type_name": "王牌综艺",
-      "vod_name": "百家讲坛",
-      "vod_pic": "https://p.lzp261211.com/upload/vod/20251208-1/f4511f8be57db8308e4d4b217b1057c8.jpg",
-      "vod_remarks": "[王牌综艺] 更新至20261213期",
-      "vod_year": "2001",
-      "vod_area": "大陆",
-      "vod_content": "《百家讲坛》是中央电视台科教频道（CCTV-10）2001年7月9日开播的讲座式栏目，栏目宗旨为建构时代常识，享受智慧人生。选择观众最感兴趣、最前沿、最吸引人的选题。追求学术创新，鼓励思想个性，强调雅俗共赏，重视传播互动。栏目选材广泛，曾涉",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
-      "vod_id": "hmz_18",
+      "vod_id": "hmz_6",
       "type_id": 1,
       "type_name": "精品纪录片",
-      "vod_name": "奇异志聊斋",
-      "vod_pic": "https://img.guangsuimage.com/cover/a2c836c177f5fe564ae0891c36e38830.jpg",
-      "vod_remarks": "[精品纪录片] 第15集",
-      "vod_year": "2026",
-      "vod_area": "中国大陆",
-      "vod_content": "本片以《聊斋志异》原著文本为作为核心创作依据，采用「剧情化演绎+民俗考据+文本解读」双轨叙事结构，挖掘原著中最具猎奇张力的志怪故事，拆解故事背后的古代民间信仰、社会心理与蒲松龄的创作底色，打造兼具中式恐怖氛围感、文化厚度与网感的精品纪录片。",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
-      "vod_id": "hmz_11",
-      "type_id": 1,
-      "type_name": "热播剧集",
-      "vod_name": "这里可是佛罗里达第三季",
-      "vod_pic": "https://p.lzp261211.com/upload/vod/20261206-1/696c92c648a6e76083556c2f368174fc.webp",
-      "vod_remarks": "[热播剧集] 更新至第02集",
+      "vod_name": "精英：陆军游骑兵",
+      "vod_pic": "https://img.guangsuimage.com/cover/a344f9474e9ac4632d56ad52349d696d.jpg",
+      "vod_remarks": "[精品纪录片] 第4集完结",
       "vod_year": "2026",
       "vod_area": "美国",
-      "vod_content": "这是一部不拘一格的深夜系列节目，生动地展现了佛罗里达州令人难以置信的故事，其中包括对当地人的采访和由轮流出演的演员和喜剧演员主演的喜剧重演，以幽默和真情实感的方式涵盖了不同的主题。",
+      "vod_content": "首部深入美国陆军游骑兵学校（Ranger School）最严酷训练考核的纪录剧集，跟拍受训者穿越美军最艰巨的选拔测试之一。",
       "vod_play_from": "",
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_28",
+      "vod_id": "hmz_15",
       "type_id": 1,
       "type_name": "4K蓝光",
       "vod_name": "美国往事4K",
@@ -372,7 +229,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_36",
+      "vod_id": "hmz_23",
       "type_id": 1,
       "type_name": "高分动漫",
       "vod_name": "喜羊羊与灰太狼之兔年顶呱呱",
@@ -385,33 +242,20 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_12",
-      "type_id": 1,
-      "type_name": "王牌综艺",
-      "vod_name": "J Music",
-      "vod_pic": "https://p.lzp261211.com/upload/vod/20260712-1/a57b90272b0c745ad4897d1d88e09c61.jpg",
-      "vod_remarks": "[王牌综艺] 更新至20261213期",
-      "vod_year": "2023",
-      "vod_area": "香港",
-      "vod_content": "《劲歌》寿终正寝，据 TVB music group 宣传，TVB 新音乐节目名为《J Music》，5 月 28 日起逢星期日晚 10:30 于翡翠台播放，当中还为该台力捧歌手炎明熹设专属环节「Gi 心批」，每集读出她的粉丝留言及来信。",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
-      "vod_id": "hmz_19",
+      "vod_id": "hmz_7",
       "type_id": 1,
       "type_name": "精品纪录片",
-      "vod_name": "蓝色星球第三季",
-      "vod_pic": "https://img.guangsuimage.com/cover/af63463ff5a5d0771094a10a7f484794.jpg",
-      "vod_remarks": "[精品纪录片] 第6集完结",
+      "vod_name": "奇异志聊斋",
+      "vod_pic": "https://img.guangsuimage.com/cover/a2c836c177f5fe564ae0891c36e38830.jpg",
+      "vod_remarks": "[精品纪录片] 第15集",
       "vod_year": "2026",
-      "vod_area": "英国",
-      "vod_content": "大卫·爱登堡爵士继续担任旁白，本季使用最新技术，展现全新而无人知晓的水下故事。分别聚焦热带海洋、温带海洋、极地海域、远洋、深海以及人类对海洋的影响。",
+      "vod_area": "中国大陆",
+      "vod_content": "本片以《聊斋志异》原著文本为作为核心创作依据，采用「剧情化演绎+民俗考据+文本解读」双轨叙事结构，挖掘原著中最具猎奇张力的志怪故事，拆解故事背后的古代民间信仰、社会心理与蒲松龄的创作底色，打造兼具中式恐怖氛围感、文化厚度与网感的精品纪录片。",
       "vod_play_from": "",
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_29",
+      "vod_id": "hmz_16",
       "type_id": 1,
       "type_name": "4K蓝光",
       "vod_name": "白日梦想家4K",
@@ -424,7 +268,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_37",
+      "vod_id": "hmz_24",
       "type_id": 1,
       "type_name": "高分动漫",
       "vod_name": "魁拔之十万火急",
@@ -437,33 +281,20 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_22",
-      "type_id": 1,
-      "type_name": "王牌综艺",
-      "vod_name": "HOUSE31",
-      "vod_pic": "https://img.jisuimage.com/cover/64f76faecb508c4ed5018013e8c7e7fa.jpg",
-      "vod_remarks": "[王牌综艺] 第1期",
-      "vod_year": "2026",
-      "vod_area": "泰国",
-      "vod_content": "让One31旗下艺人在同一栋房子里生活。",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
-      "vod_id": "hmz_20",
+      "vod_id": "hmz_8",
       "type_id": 1,
       "type_name": "精品纪录片",
-      "vod_name": "史上最狠的演讲撰稿人",
-      "vod_pic": "https://img.guangsuimage.com/cover/bda5b088b867f1f1468056a8a2188645.jpg",
-      "vod_remarks": "[精品纪录片] 正片",
+      "vod_name": "蓝色星球第三季",
+      "vod_pic": "https://img.guangsuimage.com/cover/af63463ff5a5d0771094a10a7f484794.jpg",
+      "vod_remarks": "[精品纪录片] 第6集完结",
       "vod_year": "2026",
-      "vod_area": "美国",
-      "vod_content": "Now 93, Martin Luther King Jr.’s lawyer and speechwriter reflects on the personal cost and surprising truths of making h",
+      "vod_area": "英国",
+      "vod_content": "大卫·爱登堡爵士继续担任旁白，本季使用最新技术，展现全新而无人知晓的水下故事。分别聚焦热带海洋、温带海洋、极地海域、远洋、深海以及人类对海洋的影响。",
       "vod_play_from": "",
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_30",
+      "vod_id": "hmz_17",
       "type_id": 1,
       "type_name": "4K蓝光",
       "vod_name": "疯狂的麦克斯4：狂暴之路4K",
@@ -476,7 +307,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_38",
+      "vod_id": "hmz_25",
       "type_id": 1,
       "type_name": "高分动漫",
       "vod_name": "少年岳飞",
@@ -489,15 +320,15 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_21",
+      "vod_id": "hmz_9",
       "type_id": 1,
       "type_name": "精品纪录片",
-      "vod_name": "排队小吃 第二季",
-      "vod_pic": "https://img.guangsuimage.com/cover/437aadef672e77658e88fa71c9bd224c.jpg",
-      "vod_remarks": "[精品纪录片] 第30集",
-      "vod_year": "2022",
-      "vod_area": "中国大陆",
-      "vod_content": "你愿意为了美食等待多久？《排队小吃》 是城市小吃美食微纪录片，聚焦各地最地道最受欢迎的特色小吃。第二季来到新疆和田市，探寻30家在和田市内饱受好评、排队才能吃到的小吃店，展现烤全羊、油塔子、鸽子拌面等独具地域特色的美食，呈现小吃背后富有心意",
+      "vod_name": "史上最狠的演讲撰稿人",
+      "vod_pic": "https://img.guangsuimage.com/cover/bda5b088b867f1f1468056a8a2188645.jpg",
+      "vod_remarks": "[精品纪录片] 正片",
+      "vod_year": "2026",
+      "vod_area": "美国",
+      "vod_content": "Now 93, Martin Luther King Jr.’s lawyer and speechwriter reflects on the personal cost and surprising truths of making h",
       "vod_play_from": "",
       "vod_play_url": ""
     }

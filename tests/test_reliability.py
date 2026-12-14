@@ -4,6 +4,7 @@ import os
 import ssl
 import tempfile
 import unittest
+import urllib.parse
 from unittest import mock
 
 from core import artifacts, builder, live, utils, vod
@@ -363,6 +364,245 @@ class ReliabilityTests(unittest.TestCase):
         self.assertEqual(source["lifecycle_state"], "candidate")
         self.assertEqual(source["last_error_category"], "timeout")
         self.assertEqual(source["check_count"], 1)
+
+    def test_second_screen_cms_requires_nonempty_category_results(self):
+        api = "https://cms.test/api.php?token=keep&ac=detail&pg=8&t=99"
+        site = {"api": api, "type": 1}
+        first_page = {
+            "class": [
+                {"type_id": "1", "type_name": "电影"},
+                {"type_id": "2", "type_name": "电视剧"},
+            ],
+            "list": [
+                {"vod_name": f"电影{i}", "vod_pic": f"https://img.test/{i}.jpg"}
+                for i in range(6)
+            ],
+        }
+        responses = {
+            "https://cms.test/api.php?token=keep&ac=list&pg=1": json.dumps(first_page),
+            "https://cms.test/api.php?token=keep&ac=list&pg=1&t=1": json.dumps({"list": []}),
+            "https://cms.test/api.php?token=keep&ac=list&pg=1&t=2": json.dumps({"list": []}),
+        }
+        requested = []
+
+        def fetch(url, **kwargs):
+            requested.append(url)
+            return responses[url]
+
+        with mock.patch.object(builder, "fetch_url_text", side_effect=fetch):
+            result = builder._probe_cms_first_screen_and_categories(site, timeout=3.0)
+
+        self.assertEqual(result[:2], (False, 6))
+        self.assertEqual(len(requested), 3)
+        self.assertEqual(
+            urllib.parse.parse_qs(urllib.parse.urlsplit(requested[1]).query),
+            {"token": ["keep"], "ac": ["list"], "pg": ["1"], "t": ["1"]},
+        )
+
+    def test_second_screen_cms_accepts_a_nonempty_real_category(self):
+        api = "https://cms.test/api.php/provide/vod/"
+        site = {
+            "api": api,
+            "type": 1,
+            "_raw_classes": [
+                {"type_id": "1", "type_name": "电影"},
+                {"type_id": "2", "type_name": "电视剧"},
+            ],
+        }
+        first_page = {
+            "list": [
+                {"vod_name": f"电影{i}", "vod_pic": f"https://img.test/{i}.jpg"}
+                for i in range(6)
+            ]
+        }
+        responses = {
+            f"{api}?ac=list&pg=1": json.dumps(first_page),
+            f"{api}?ac=list&pg=1&t=1": json.dumps(
+                {"list": [{"vod_id": "41", "vod_name": "有效电影"}]}
+            ),
+            f"{api}?ac=list&pg=1&t=2": json.dumps(
+                {"list": [{"vod_id": "42", "vod_name": "有效剧集"}]}
+            ),
+        }
+        requested = []
+
+        def fetch(url, **kwargs):
+            requested.append(url)
+            return responses[url]
+
+        with mock.patch.object(builder, "fetch_url_text", side_effect=fetch):
+            selected = builder._select_second_screen_cms([site], [], [])
+
+        self.assertIsNotNone(selected)
+        self.assertTrue(selected["name"].startswith("🔍片库精选·"))
+        self.assertEqual(len(requested), 3)
+        cached_result = builder._probe_cms_first_screen_and_categories(site)
+        self.assertTrue(cached_result[0])
+        self.assertLess(cached_result[2], 3500)
+        self.assertEqual(len(requested), 3)
+
+    def test_second_screen_cms_rejects_one_of_three_categories(self):
+        api = "https://cms.test/api.php"
+        site = {"api": api, "type": 1, "name": "测试片库"}
+        first_page = {
+            "class": [
+                {"type_id": "1", "type_name": "电影"},
+                {"type_id": "2", "type_name": "电视剧"},
+                {"type_id": "3", "type_name": "动漫"},
+            ],
+            "list": [
+                {"vod_name": f"电影{i}", "vod_pic": f"https://img.test/{i}.jpg"}
+                for i in range(6)
+            ],
+        }
+        responses = {
+            f"{api}?ac=list&pg=1": json.dumps(first_page),
+            f"{api}?ac=list&pg=1&t=1": json.dumps(
+                {"list": [{"vod_id": "41", "vod_name": "有效电影"}]}
+            ),
+            f"{api}?ac=list&pg=1&t=2": json.dumps({"list": []}),
+            f"{api}?ac=list&pg=1&t=3": json.dumps({"list": []}),
+        }
+        requested = []
+
+        def fetch(url, **kwargs):
+            requested.append(url)
+            return responses[url]
+
+        with mock.patch.object(builder, "fetch_url_text", side_effect=fetch):
+            selected = builder._select_second_screen_cms([site], [], [])
+
+        self.assertIsNone(selected)
+        self.assertEqual(len(requested), 4)
+        self.assertIn("仅 1 个有有效影片，至少需要 2 个", site["_second_screen_probe"]["reason"])
+
+    def test_second_screen_cms_accepts_two_of_three_categories(self):
+        api = "https://cms.test/api.php"
+        site = {"api": api, "type": 1, "name": "测试片库"}
+        first_page = {
+            "class": [
+                {"type_id": "1", "type_name": "电影"},
+                {"type_id": "2", "type_name": "电视剧"},
+                {"type_id": "3", "type_name": "动漫"},
+            ],
+            "list": [
+                {"vod_name": f"电影{i}", "vod_pic": f"https://img.test/{i}.jpg"}
+                for i in range(6)
+            ],
+        }
+        valid_items = {"list": [{"vod_id": "42", "vod_name": "有效影片"}]}
+        responses = {
+            f"{api}?ac=list&pg=1": json.dumps(first_page),
+            f"{api}?ac=list&pg=1&t=1": json.dumps(valid_items),
+            f"{api}?ac=list&pg=1&t=2": json.dumps(valid_items),
+            f"{api}?ac=list&pg=1&t=3": json.dumps({"list": []}),
+        }
+        requested = []
+
+        def fetch(url, **kwargs):
+            requested.append(url)
+            return responses[url]
+
+        with mock.patch.object(builder, "fetch_url_text", side_effect=fetch):
+            selected = builder._select_second_screen_cms([site], [], [])
+
+        self.assertIsNotNone(selected)
+        self.assertTrue(selected["name"].startswith("🔍片库精选·"))
+        self.assertEqual(len(requested), 4)
+
+    def test_second_screen_cms_rejects_fewer_than_two_category_samples(self):
+        api = "https://cms.test/api.php"
+        site = {"api": api, "type": 1, "name": "测试片库"}
+        first_page = {
+            "class": [{"type_id": "1", "type_name": "电影"}],
+            "list": [
+                {"vod_name": f"电影{i}", "vod_pic": f"https://img.test/{i}.jpg"}
+                for i in range(6)
+            ],
+        }
+        requested = []
+
+        def fetch(url, **kwargs):
+            requested.append(url)
+            return json.dumps(first_page)
+
+        with mock.patch.object(builder, "fetch_url_text", side_effect=fetch):
+            selected = builder._select_second_screen_cms([site], [], [])
+
+        self.assertIsNone(selected)
+        self.assertEqual(requested, [f"{api}?ac=list&pg=1"])
+        self.assertIn("至少需要 2 个分类样本", site["_second_screen_probe"]["reason"])
+
+    def test_second_screen_cms_does_not_force_first_candidate_when_all_fail(self):
+        candidates = [
+            {"api": f"https://cms{index}.test/api.php", "type": 1, "name": f"站点{index}"}
+            for index in range(2)
+        ]
+        with mock.patch.object(
+            builder, "_probe_cms_first_screen_and_categories", return_value=(False, 0, 9999)
+        ):
+            selected = builder._select_second_screen_cms(candidates, [], [])
+
+        self.assertIsNone(selected)
+        self.assertTrue(all(not site["name"].startswith("🔍片库精选·") for site in candidates))
+
+    def test_full_lite_and_pan_editions_share_second_screen_qualification(self):
+        settings = {"pinned": {}, "editions": {}}
+        rules = {"junk_keywords": [], "pan_keywords": []}
+        site = {
+            "api": "https://cms.test/api.php",
+            "type": 1,
+            "key": "cms",
+            "name": "测试片库(100ms)",
+            "categories": ["电影"],
+        }
+        source = {"sites": [site], "parses": [], "lives": []}
+        first_page = {
+            "class": [
+                {"type_id": "1", "type_name": "电影"},
+                {"type_id": "2", "type_name": "电视剧"},
+                {"type_id": "3", "type_name": "动漫"},
+            ],
+            "list": [
+                {"vod_name": f"电影{i}", "vod_pic": f"https://img.test/{i}.jpg"}
+                for i in range(6)
+            ],
+        }
+        responses = {
+            "https://cms.test/api.php?ac=list&pg=1": json.dumps(first_page),
+            "https://cms.test/api.php?ac=list&pg=1&t=1": json.dumps(
+                {"list": [{"vod_id": "42", "vod_name": "有效电影"}]}
+            ),
+            "https://cms.test/api.php?ac=list&pg=1&t=2": json.dumps(
+                {"list": [{"vod_id": "43", "vod_name": "有效剧集"}]}
+            ),
+            "https://cms.test/api.php?ac=list&pg=1&t=3": json.dumps({"list": []}),
+        }
+        requested = []
+
+        def fetch(url, **kwargs):
+            requested.append(url)
+            return responses[url]
+
+        with (
+            mock.patch.object(builder, "fetch_url_text", side_effect=fetch),
+            mock.patch.object(builder, "speedtest_cms_segments", side_effect=lambda sites, **kwargs: sites),
+        ):
+            full = builder.arrange_sites_smart_order([site], settings, rules)
+            lite = builder.build_lite_config(source, "today", settings, rules)
+            pan = builder.build_pan_only_config(
+                source, "today", settings, rules, defer_token_template=True
+            )
+
+        self.assertEqual(len(requested), 4)
+        for config in (full, lite, pan):
+            sites = config.get("sites", []) if isinstance(config, dict) else config
+            self.assertTrue(
+                any(
+                    str(item.get("name", "")).startswith(("🔍片库精选·", "🔍网盘片库·"))
+                    for item in sites
+                )
+            )
 
     def test_legacy_registry_gets_tracking_defaults_without_fake_discovery_time(self):
         with open("source_registry.json", "w", encoding="utf-8") as stream:

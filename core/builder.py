@@ -56,6 +56,9 @@ PREFERRED_CMS_CATEGORIES = [
     "纪录片", "记录片",
 ]
 
+CMS_CATEGORY_PROBE_LIMIT = 3
+CMS_CATEGORY_PROBE_TIMEOUT = 2.0
+
 HOME_BLOCKED_KEYWORDS = (
     "短剧", "爽剧", "微短剧", "短片", "解说", "预告", "花絮",
     "伦理", "福利", "写真", "里番", "理论", "午夜", "擦边",
@@ -110,22 +113,85 @@ def _filter_cms_site_categories(site, preserve_native=False):
     return sc
 
 
-def _probe_cms_first_screen_posters(site, timeout=4.0):
+def _probe_cms_first_screen_and_categories(site, timeout=4.0):
     api = str(site.get("api", "")).strip()
     if not api.startswith(("http://", "https://")) or site.get("type") != 1:
         return (False, 0, 9999)
-    base_api = re.sub(r"[?&]ac=list.*", "", api.rstrip("/"))
-    sep = "&" if "?" in base_api else "?"
+    cached = site.get("_second_screen_probe")
+    if isinstance(cached, dict):
+        cached_latency = cached.get("latency")
+        return (
+            bool(cached.get("ok")),
+            int(cached.get("pic_count", 0) or 0),
+            int(cached_latency if cached_latency is not None else 9999),
+        )
+
+    def _remember(result, reason=""):
+        site["_second_screen_probe"] = {
+            "ok": result[0],
+            "pic_count": result[1],
+            "latency": result[2],
+            "reason": reason,
+        }
+        return result
+
+    def _list_url(type_id=None):
+        parts = urllib.parse.urlsplit(api)
+        query = [
+            (key, value)
+            for key, value in urllib.parse.parse_qsl(parts.query, keep_blank_values=True)
+            if key.lower() not in ("ac", "pg", "t")
+        ]
+        query.extend((("ac", "list"), ("pg", "1")))
+        if type_id is not None:
+            query.append(("t", str(type_id)))
+        return urllib.parse.urlunsplit(
+            (parts.scheme, parts.netloc, parts.path, urllib.parse.urlencode(query), parts.fragment)
+        )
+
+    def _valid_classes(payload):
+        classes = []
+        seen_ids = set()
+        for source in (payload.get("class"), site.get("_raw_classes")):
+            if not isinstance(source, list):
+                continue
+            for item in source:
+                if not isinstance(item, dict):
+                    continue
+                type_id = str(item.get("type_id", "")).strip()
+                type_name = str(item.get("type_name", "")).strip()
+                if (
+                    not type_id
+                    or type_id == "0"
+                    or not type_name
+                    or type_id in seen_ids
+                    or any(word in type_name for word in HOME_BLOCKED_KEYWORDS)
+                    or any(word in type_name for word in ("全部", "最新", "热门", "推荐", "首页"))
+                ):
+                    continue
+                seen_ids.add(type_id)
+                classes.append((type_id, type_name))
+        return classes[:CMS_CATEGORY_PROBE_LIMIT]
+
+    def _has_category_items(payload):
+        items = payload.get("list")
+        return isinstance(items, list) and any(
+            isinstance(item, dict)
+            and str(item.get("vod_id", "")).strip()
+            and str(item.get("vod_name", "")).strip()
+            for item in items
+        )
+
     t0 = time.time()
     try:
-        txt = fetch_url_text(f"{base_api}{sep}ac=list&pg=1", timeout=timeout)
+        txt = fetch_url_text(_list_url(), timeout=timeout)
         lat = round((time.time() - t0) * 1000)
         parsed = parse_json_lenient(txt)
         if not isinstance(parsed, dict):
-            return (False, 0, lat)
+            return _remember((False, 0, lat))
         items = parsed.get("list")
         if not isinstance(items, list) or not items:
-            return (False, 0, lat)
+            return _remember((False, 0, lat))
 
         valid_pic_cnt = 0
         for it in items[:20]:
@@ -140,9 +206,46 @@ def _probe_cms_first_screen_posters(site, timeout=4.0):
             ):
                 valid_pic_cnt += 1
 
-        return (valid_pic_cnt >= 6, valid_pic_cnt, lat)
+        if valid_pic_cnt < 6:
+            return _remember((False, valid_pic_cnt, lat))
+
+        classes = _valid_classes(parsed)
+        if len(classes) < 2:
+            return _remember(
+                (False, valid_pic_cnt, lat),
+                f"仅有 {len(classes)} 个可抽测的有效分类，至少需要 2 个分类样本",
+            )
+
+        category_timeout = min(float(timeout), CMS_CATEGORY_PROBE_TIMEOUT)
+        category_latencies = []
+        valid_category_count = 0
+        for type_id, _ in classes:
+            category_t0 = time.time()
+            try:
+                category_txt = fetch_url_text(
+                    _list_url(type_id),
+                    timeout=category_timeout,
+                )
+                category_lat = round((time.time() - category_t0) * 1000)
+                category_data = parse_json_lenient(category_txt)
+                if isinstance(category_data, dict) and _has_category_items(category_data):
+                    valid_category_count += 1
+                category_latencies.append(category_lat)
+            except Exception:
+                category_latencies.append(round((time.time() - category_t0) * 1000))
+                continue
+
+        observed_lat = max([lat] + category_latencies)
+        required_category_count = max(2, (2 * len(classes) + 2) // 3)
+        if valid_category_count < required_category_count:
+            return _remember(
+                (False, valid_pic_cnt, observed_lat),
+                f"抽测 {len(classes)} 个分类，仅 {valid_category_count} 个有有效影片，"
+                f"至少需要 {required_category_count} 个",
+            )
+        return _remember((True, valid_pic_cnt, observed_lat))
     except Exception:
-        return (False, 0, 9999)
+        return _remember((False, 0, 9999))
 
 
 def _select_second_screen_cms(cms_candidates, home_kws, cms_kws, prefix="🔍片库精选·"):
@@ -153,7 +256,7 @@ def _select_second_screen_cms(cms_candidates, home_kws, cms_kws, prefix="🔍片
 
     def _check(idx_site):
         idx, s = idx_site
-        ok, pic_cnt, lat = _probe_cms_first_screen_posters(s, timeout=3.0)
+        ok, pic_cnt, lat = _probe_cms_first_screen_and_categories(s, timeout=3.0)
         return (idx, ok, pic_cnt, lat)
 
     results = run_parallel(_check, list(enumerate(probe_pool)), workers=8)
@@ -177,19 +280,20 @@ def _select_second_screen_cms(cms_candidates, home_kws, cms_kws, prefix="🔍片
             ))
 
     if not valid_hits:
-        fallback_hits = [
-            (lat, -pic_cnt, idx, probe_pool[idx])
-            for idx, ok, pic_cnt, lat in results
-            if ok
+        probe_reasons = [
+            str(probe_pool[idx].get("_second_screen_probe", {}).get("reason", "")).strip()
+            for idx, ok, _, _ in results
+            if not ok and isinstance(probe_pool[idx].get("_second_screen_probe"), dict)
         ]
-        if fallback_hits:
-            fallback_hits.sort()
-            chosen = dict(fallback_hits[0][3])
+        reason = next((item for item in probe_reasons if item), "")
+        if reason:
+            print(f"第二屏精选未添加：{reason}；没有候选同时通过首页海报和响应速度验证。")
         else:
-            chosen = dict(probe_pool[0])
-    else:
-        valid_hits.sort()
-        chosen = dict(valid_hits[0][6])
+            print("第二屏精选未添加：候选未同时通过首页海报、真实分类内容和响应速度验证。")
+        return None
+
+    valid_hits.sort()
+    chosen = dict(valid_hits[0][6])
 
     raw_name = re.sub(r"^[⚡🔍🎬👑💎]+", "", str(chosen.get("name", ""))).strip()
     raw_name = re.sub(r"\(.*?\)", "", raw_name).strip()
@@ -662,7 +766,7 @@ def arrange_sites_smart_order(sites, settings, rules, version_tag="", spider_md5
     top_hubs = [build_douban_site(settings=settings, version_tag=version_tag)]
     if second_screen_cms:
         top_hubs.append(second_screen_cms)
-        print(f"第二屏已锁定首屏带海报高速站：{second_screen_cms.get('name')}")
+        print("第二屏精选站已通过首页海报与真实分类内容验证。")
 
     for s in cms_sorted:
         if s.get("type") == 1:
@@ -1030,21 +1134,6 @@ def build_lite_config(full_tv_with_meta, tag, settings, rules, spider_md5="", ve
         version_tag=version_tag,
         spider_md5=spider_md5,
     )
-
-    has_second_screen = (
-        len(ordered_sites) >= 2
-        and str(ordered_sites[1].get("name", "")).startswith("🔍片库精选·")
-    )
-    if not has_second_screen:
-        fallback_pool = cms_list or [
-            s for s in (full_tv_with_meta.get("sites") or [])
-            if isinstance(s, dict) and s.get("type") == 1 and not is_douban_home_site(s)
-        ]
-        fallback_second = _select_second_screen_cms(
-            fallback_pool, home_kws, cms_kws, prefix="🔍片库精选·"
-        )
-        if fallback_second:
-            ordered_sites.insert(1, fallback_second)
 
     return ensure_standard_refs(
         {
