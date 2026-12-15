@@ -3,8 +3,8 @@
   "msg": "数据列表",
   "page": 1,
   "pagecount": 1,
-  "limit": 48,
-  "total": 48,
+  "limit": 31,
+  "total": 31,
   "home_source_url": "https://raw.githubusercontent.com/hmz0123/hmz-auto-iptv-sources/main/home.json",
   "list": [
     {
@@ -34,7 +34,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_24",
+      "vod_id": "hmz_16",
       "type_id": 1,
       "type_name": "4K蓝光",
       "vod_name": "美国往事国语4K",
@@ -76,12 +76,12 @@
       "vod_id": "hmz_7",
       "type_id": 1,
       "type_name": "精品纪录片",
-      "vod_name": "一支叫西班牙的球队：世界冠军",
-      "vod_pic": "https://p.lzp261211.com/upload/vod/20261214-1/01d8d0fb2a2ad0820089fd03b49d0fb8.webp",
-      "vod_remarks": "[精品纪录片] 已完结",
-      "vod_year": "2026",
-      "vod_area": "西班牙",
-      "vod_content": "西班牙队出征2026年世界杯，目标只有一个：夺取队史第二座世界杯冠军奖杯。在一个多月的时间里，我们深入幕后，全程跟拍路易斯·德拉富恩特及其麾下的26名球员；我们得以进入更衣室，捕捉那些不为人知的关键瞬间——正是这些时刻，将决定他们本届世界杯",
+      "vod_name": "我所有的姐妹",
+      "vod_pic": "https://p.lzp261211.com/upload/vod/20261215-1/b5422e18c8ca7df610fa547fa7e9de68.webp",
+      "vod_remarks": "[精品纪录片] HD",
+      "vod_year": "2025",
+      "vod_area": "奥地利 / 法国 / 德国",
+      "vod_content": "伊朗姐妹由童年开始被拍摄，儿时天真烂漫，闻歌起舞，玩芭比娃娃，正式入学就要戴头巾穿罩袍，学习隐藏自己的身体，祖母告诫要谨守宗教规条，否则会落地狱。她们迎来妹妹出生，步入少女时期，尝试为青春谱曲，也放声呼喊过 “女性、生命、自由”。从 200",
       "vod_play_from": "",
       "vod_play_url": ""
     },
@@ -90,7 +90,7 @@
       "type_id": 1,
       "type_name": "热门电影",
       "vod_name": "童年阴影",
-      "vod_pic": "https://img.jisuimage.com/cover/8001a03ea29b5577d0ec91a93f2f8e5a.jpg",
+      "vod_pic": "https://img.guangsuimage.com/cover/8001a03ea29b5577d0ec91a93f2f8e5a.jpg",
       "vod_remarks": "[热门电影] 正片",
       "vod_year": "2025",
       "vod_area": "美国",
@@ -112,7 +112,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_25",
+      "vod_id": "hmz_17",
       "type_id": 1,
       "type_name": "4K蓝光",
       "vod_name": "牯岭街少年杀人事件4K",
@@ -125,7 +125,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_17",
+      "vod_id": "hmz_24",
       "type_id": 1,
       "type_name": "高分动漫",
       "vod_name": "喜羊羊与灰太狼之喜气羊羊过蛇年",
@@ -138,7 +138,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_16",
+      "vod_id": "hmz_31",
       "type_id": 1,
       "type_name": "王牌综艺",
       "vod_name": "HOUSE31",
@@ -154,25 +154,12 @@
       "vod_id": "hmz_8",
       "type_id": 1,
       "type_name": "精品纪录片",
-      "vod_name": "让·米歇尔·巴斯奎特：传奇涂鸦大师",
-      "vod_pic": "https://p.lzp261211.com/upload/vod/20261213-1/87bc381b9e57d72dc7bf757eba2ea390.webp",
+      "vod_name": "春日幻游",
+      "vod_pic": "https://p.lzp261211.com/upload/vod/20261215-1/903a2d436f274cbe976553cdc7a4d1ad.webp",
       "vod_remarks": "[精品纪录片] HD",
       "vod_year": "2026",
-      "vod_area": "美国",
-      "vod_content": "通过首度公开艺术作品、珍贵影像以及与亲友的私人访谈，本片探索了传奇艺术家让·米歇尔·巴斯奎特在作品之外的人性一面。",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
-      "vod_id": "hmz_32",
-      "type_id": 1,
-      "type_name": "热门电影",
-      "vod_name": "疯丫头第一季",
-      "vod_pic": "https://p.bfp261211.com/upload/vod/20260701-1/6051a6339391be28e34517d0e786c401.webp",
-      "vod_remarks": "[热门电影] 完结",
-      "vod_year": "2009",
-      "vod_area": "中国大陆",
-      "vod_content": "故事发生在雪儿的粉色卧室里，这既是小女孩的们秘密园地，也是一个属于大家的梦想舞台，更是一个充满了各种可能的魔幻空间。在这个房子里究竟会有什么样的故事呢？",
+      "vod_area": "中国香港 / 荷兰 / 韩国 / 瑞典",
+      "vod_content": "清花和朋友们踏上寻找成年礼裙的旅途。在起伏的山野间，时光变缓，世界辽阔。",
       "vod_play_from": "",
       "vod_play_url": ""
     },
@@ -190,7 +177,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_26",
+      "vod_id": "hmz_18",
       "type_id": 1,
       "type_name": "4K蓝光",
       "vod_name": "花束般的恋爱4K",
@@ -203,7 +190,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_18",
+      "vod_id": "hmz_25",
       "type_id": 1,
       "type_name": "高分动漫",
       "vod_name": "淘气包马小跳",
@@ -216,59 +203,20 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_43",
-      "type_id": 1,
-      "type_name": "王牌综艺",
-      "vod_name": "与熊本熊的熊本相遇之旅",
-      "vod_pic": "https://p.bfp261211.com/upload/vod/20250502-1/8f6247cfbd3c3f27af900d733c752b45.jpg",
-      "vod_remarks": "[王牌综艺] 已完结",
-      "vod_year": "2019",
-      "vod_area": "日本",
-      "vod_content": "熊本熊作为熊本县的宣传部长，憨厚可爱的形象让其获得了来自世界的粉丝，现已是世界知名的吉祥物，熊本县更是提出熊本熊的百年计划，让我们一起跟随熊本熊的脚步在熊本县中寻找答案吧！熊本熊与主持人通过摇骰子的方式选择不同地点去探索旅游，介绍了熊本县的",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
       "vod_id": "hmz_9",
       "type_id": 1,
       "type_name": "精品纪录片",
-      "vod_name": "寻色中国2",
-      "vod_pic": "https://p.lzp261211.com/upload/vod/20261125-1/2f71ee471ad237d5ba0857b48fd3c216.webp",
-      "vod_remarks": "[精品纪录片] 更新至第03集",
+      "vod_name": "一支叫西班牙的球队：世界冠军",
+      "vod_pic": "https://p.lzp261211.com/upload/vod/20261214-1/01d8d0fb2a2ad0820089fd03b49d0fb8.webp",
+      "vod_remarks": "[精品纪录片] 已完结",
       "vod_year": "2026",
-      "vod_area": "中国大陆",
-      "vod_content": "第二季踏遍24地，以六大主题、全新视角，开启一场跨越古今、连接世界的寻色之旅。从传统工艺到当代潮流，从中国山川到世界舞台，镜头追寻色彩背后的生活、情感与文化，讲述东方美学如何在时代变迁中不断焕发新生。以色彩为线索，以故事见人间。用极致视听铺",
+      "vod_area": "西班牙",
+      "vod_content": "西班牙队出征2026年世界杯，目标只有一个：夺取队史第二座世界杯冠军奖杯。在一个多月的时间里，我们深入幕后，全程跟拍路易斯·德拉富恩特及其麾下的26名球员；我们得以进入更衣室，捕捉那些不为人知的关键瞬间——正是这些时刻，将决定他们本届世界杯",
       "vod_play_from": "",
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_33",
-      "type_id": 1,
-      "type_name": "热门电影",
-      "vod_name": "白夜最长时",
-      "vod_pic": "https://p.bfp261211.com/upload/vod/20230523-1/c6650e67aeffe317d1cabc342538263c.jpg",
-      "vod_remarks": "[热门电影] 高清",
-      "vod_year": "2018",
-      "vod_area": "内地",
-      "vod_content": "2006年初冬，刚出狱的邢东被人乱刀捅死在江北县渡ddd。负责侦破此案的刑警吴向勇早年丧妻，工作狂的他性格强硬，与行将高考的儿子吴兵兵关系冷漠……凭借办案直觉，吴向勇同见习刑警李明雷层层追凶，终在七码头将嫌疑人船老大及其养子大黄逮捕。就在此",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
-      "vod_id": "hmz_38",
-      "type_id": 1,
-      "type_name": "热播剧集",
-      "vod_name": "兄弟车行",
-      "vod_pic": "https://p.bfp261211.com/upload/vod/20230428-1/0a200f965c529c2f451780c48341306c.jpg",
-      "vod_remarks": "[热播剧集] 三个汽车修理工",
-      "vod_year": "2022",
-      "vod_area": "中国大陆",
-      "vod_content": "《兄弟车行》讲述了在中国改革开放初期，发生在三个年龄相仿、志向相同的汽车修理工身边的关于亲情、友情和爱情的故事。剧中几位主演的名字也非常“有戏”，房子斌饰演潘为民，王斑叫李修轮，绰号轮子，俩人同住一个大院，同是汽车修理厂的工人，虽然不是亲生",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
-      "vod_id": "hmz_27",
+      "vod_id": "hmz_19",
       "type_id": 1,
       "type_name": "4K蓝光",
       "vod_name": "花束般的恋爱国语4K",
@@ -281,7 +229,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_19",
+      "vod_id": "hmz_26",
       "type_id": 1,
       "type_name": "高分动漫",
       "vod_name": "猪猪侠之囧囧危机",
@@ -294,59 +242,20 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_44",
-      "type_id": 1,
-      "type_name": "王牌综艺",
-      "vod_name": "追星星的人第三季",
-      "vod_pic": "https://p.bfp261211.com/upload/vod/20230428-1/01ad6c595250eaa9f6534f0073401e4d.jpg",
-      "vod_remarks": "[王牌综艺] 更新至2023-4-22期",
-      "vod_year": "2023",
-      "vod_area": "内地",
-      "vod_content": "追星星的人3之吴奇隆林峯组新小虎队 丁禹兮赵小棠再现步步惊心",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
       "vod_id": "hmz_10",
       "type_id": 1,
       "type_name": "精品纪录片",
-      "vod_name": "守护解放西7",
-      "vod_pic": "https://p.lzp261211.com/upload/vod/20261120-1/8ef3dd9d6303949e3abe7cf51b7f9c52.webp",
-      "vod_remarks": "[精品纪录片] 更新至第04集",
+      "vod_name": "让·米歇尔·巴斯奎特：传奇涂鸦大师",
+      "vod_pic": "https://p.lzp261211.com/upload/vod/20261213-1/87bc381b9e57d72dc7bf757eba2ea390.webp",
+      "vod_remarks": "[精品纪录片] HD",
       "vod_year": "2026",
-      "vod_area": "中国大陆",
-      "vod_content": "守护，锲而不舍！第七季如期而至，本季以&quot;传承&quot;为价值核心，以坡子街派出所为轴扩展守护版图，解锁全新派出所场景，雨花刑侦和天心交警强强联手，建立本季三大故事核心。王牌老警带领全新警组，95后警长领衔，00后成为警队主力，以",
+      "vod_area": "美国",
+      "vod_content": "通过首度公开艺术作品、珍贵影像以及与亲友的私人访谈，本片探索了传奇艺术家让·米歇尔·巴斯奎特在作品之外的人性一面。",
       "vod_play_from": "",
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_34",
-      "type_id": 1,
-      "type_name": "热门电影",
-      "vod_name": "摆渡人粤语版",
-      "vod_pic": "https://p.bfp261211.com/upload/vod/20230523-1/37dc0bb6c40687c42724422c4ad3c48d.jpg",
-      "vod_remarks": "[热门电影] 点击全网搜源",
-      "vod_year": "2016",
-      "vod_area": "",
-      "vod_content": "酒吧老板陈末（梁朝伟饰）和合伙人管春（金城武饰）就是这座城市的“金牌摆渡人”，只要你“预约摆渡”，刀山火海都会“使命必达bbb。邻居女孩小玉（杨颖饰）为了偶像马力（陈奕迅饰），预约了他们的服务，但在帮助小玉挑战整个城市的过程中，陈末和管春也",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
-      "vod_id": "hmz_39",
-      "type_id": 1,
-      "type_name": "热播剧集",
-      "vod_name": "上海沧桑",
-      "vod_pic": "https://p.bfp261211.com/upload/vod/20230428-1/563471dee819d538654428f409d9157a.jpg",
-      "vod_remarks": "[热播剧集] 更新至56集",
-      "vod_year": "1999",
-      "vod_area": "中国大陆",
-      "vod_content": "1899年上海名门望族唐同舒府上，同舒的妻子临盆在即。其时，一匹快马驰来唐府。来者是人称“雁儿格格”的上海道台之友。她之所以来之匆匆，是为急报心上人唐同舒：唐父，唐家老爷唐奉化投身反满活动，杀身之祸近在眼前。忙乱中，大管家带走两位公子唐大浦",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
-      "vod_id": "hmz_28",
+      "vod_id": "hmz_20",
       "type_id": 1,
       "type_name": "4K蓝光",
       "vod_name": "致命ID4K",
@@ -359,7 +268,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_20",
+      "vod_id": "hmz_27",
       "type_id": 1,
       "type_name": "高分动漫",
       "vod_name": "喜羊羊与灰太狼之开心闯龙年",
@@ -372,59 +281,20 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_45",
-      "type_id": 1,
-      "type_name": "王牌综艺",
-      "vod_name": "在希望的田野上",
-      "vod_pic": "https://p.bfp261211.com/upload/vod/20230428-1/1fcd43dbef4a6beb5ae02035d6e22dca.jpg",
-      "vod_remarks": "[王牌综艺] 更新至20230119期",
-      "vod_year": "2022",
-      "vod_area": "中国",
-      "vod_content": "在希望的田野上之邹德江体验赛博养猪 剧中人续写三泉溪暖",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
       "vod_id": "hmz_11",
       "type_id": 1,
       "type_name": "精品纪录片",
-      "vod_name": "筷子上的星球",
-      "vod_pic": "https://p.lzp261211.com/upload/vod/20261204-1/e38d638939f220e3baf0c0beb0073efa.webp",
-      "vod_remarks": "[精品纪录片] 更新至第04集",
+      "vod_name": "寻色中国2",
+      "vod_pic": "https://p.lzp261211.com/upload/vod/20261125-1/2f71ee471ad237d5ba0857b48fd3c216.webp",
+      "vod_remarks": "[精品纪录片] 更新至第03集",
       "vod_year": "2026",
       "vod_area": "中国大陆",
-      "vod_content": "影片以“筷子”为贯穿意象与哲学钥匙，跨越全球五大洲，以地球五大气候带为叙事版图，深入热带雨林、寒带冰川等极致环境，每集跟随3-4位海外华人，通过5-7道极致环境中的中华美食，追踪海外华人群像如何凭借家乡智慧，在当地风土中复刻、创新中国味道。",
+      "vod_content": "第二季踏遍24地，以六大主题、全新视角，开启一场跨越古今、连接世界的寻色之旅。从传统工艺到当代潮流，从中国山川到世界舞台，镜头追寻色彩背后的生活、情感与文化，讲述东方美学如何在时代变迁中不断焕发新生。以色彩为线索，以故事见人间。用极致视听铺",
       "vod_play_from": "",
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_35",
-      "type_id": 1,
-      "type_name": "热门电影",
-      "vod_name": "半条棉被",
-      "vod_pic": "https://p.bfp261211.com/upload/vod/20230523-1/17f03aa4a18e372b39adde2fdeb47c67.jpg",
-      "vod_remarks": "[热门电影] 高清",
-      "vod_year": "2020",
-      "vod_area": "内地",
-      "vod_content": "1934年10月，中央红军第五次反围剿失败，为摆脱国民党军队的包围追击，被迫实行战略性转移，撤出中央苏区。在转移的途中，面对着地上几十万敌军的围追堵截和天上敌机的狂轰滥炸，英勇的红军一次次从血路中杀出，在湖南汝城县沙洲村，3名女红军借宿徐解",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
-      "vod_id": "hmz_40",
-      "type_id": 1,
-      "type_name": "热播剧集",
-      "vod_name": "明星制造",
-      "vod_pic": "https://p.bfp261211.com/upload/vod/20230428-1/5f1f75f382481663a76e93dba0f86852.png",
-      "vod_remarks": "[热播剧集] 北漂女孩追逐明星梦",
-      "vod_year": "2021",
-      "vod_area": "中国大陆",
-      "vod_content": "小城姑娘沈小燕（王艳饰）怀揣明星梦想来到北京，想投奔曾通过一封信的歌星麦高（郭涛饰），同时寻找早年闯荡京城的父亲，不料此时的麦高正走麦城。小燕进了演艺培训班，却被人拉去拍裸照，失去人气的过时歌星麦高已无力帮她圆明星梦，但他仍放不下昔日的架子",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
-      "vod_id": "hmz_29",
+      "vod_id": "hmz_21",
       "type_id": 1,
       "type_name": "4K蓝光",
       "vod_name": "美国往事4K",
@@ -437,7 +307,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_21",
+      "vod_id": "hmz_28",
       "type_id": 1,
       "type_name": "高分动漫",
       "vod_name": "赛尔号大电影2之雷伊与迈尔斯",
@@ -450,59 +320,20 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_46",
-      "type_id": 1,
-      "type_name": "王牌综艺",
-      "vod_name": "元音大冒险",
-      "vod_pic": "https://p.bfp261211.com/upload/vod/20230428-1/996c45431690af7d55e4c88dd9715966.jpg",
-      "vod_remarks": "[王牌综艺] 更新至2023-3-2期",
-      "vod_year": "2023",
-      "vod_area": "内地",
-      "vod_content": "元音大冒险第6期上 秦霄贤徐梦洁合演唯美舞台 小鬼曝旅行奇葩事",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
       "vod_id": "hmz_12",
       "type_id": 1,
       "type_name": "精品纪录片",
-      "vod_name": "持守此山",
-      "vod_pic": "https://p.lzp261211.com/upload/vod/20261211-1/c77d49ea2fa77cb2a1fc1778da1f2098.webp",
-      "vod_remarks": "[精品纪录片] HD",
+      "vod_name": "守护解放西7",
+      "vod_pic": "https://p.lzp261211.com/upload/vod/20261120-1/8ef3dd9d6303949e3abe7cf51b7f9c52.webp",
+      "vod_remarks": "[精品纪录片] 更新至第04集",
       "vod_year": "2026",
-      "vod_area": "黑山 / 塞尔维亚 / 克罗地亚 / 法",
-      "vod_content": "加拉与她13岁的女儿娜达生活在黑山乡间的山居小屋，以牧羊和制作奶酪为生。新设立的军事试验场打破了她们的平静——它威胁着环境、人们与传统。加拉挺身捍卫祖先的土地，挑战执政政府与父权传统，并希望在当地居民、人类学家与活动家之间凝聚力量，因为此案",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
-      "vod_id": "hmz_36",
-      "type_id": 1,
-      "type_name": "热门电影",
-      "vod_name": "爱得起 粤语版",
-      "vod_pic": "https://p.bfp261211.com/upload/vod/20230523-1/db82b9b6bbcd35aea6630f5a6834eb25.jpg",
-      "vod_remarks": "[热门电影] 高清",
-      "vod_year": "2009",
-      "vod_area": "内地",
-      "vod_content": "讲述了一位被丈夫抛弃感情受挫的都市白领，与同一屋檐下的小叔子产生“叔嫂”恋情的故ddd。",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
-      "vod_id": "hmz_41",
-      "type_id": 1,
-      "type_name": "热播剧集",
-      "vod_name": "家有外星人2",
-      "vod_pic": "https://p.bfp261211.com/upload/vod/20230428-1/ccff2c4bd75a7beb00b0b4f772c56423.png",
-      "vod_remarks": "[热播剧集] 更新至60集",
-      "vod_year": "2010",
       "vod_area": "中国大陆",
-      "vod_content": "《家有外星人2》是当代科幻情景喜剧，该剧讲述一个地球人和外星人组合的家庭里发生的故事。创意天马行空、人物个性十足、风格幽默时尚，让人在捧腹之余体会家庭的温馨、体味人与人之间珍贵的情感。",
+      "vod_content": "守护，锲而不舍！第七季如期而至，本季以&quot;传承&quot;为价值核心，以坡子街派出所为轴扩展守护版图，解锁全新派出所场景，雨花刑侦和天心交警强强联手，建立本季三大故事核心。王牌老警带领全新警组，95后警长领衔，00后成为警队主力，以",
       "vod_play_from": "",
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_30",
+      "vod_id": "hmz_22",
       "type_id": 1,
       "type_name": "4K蓝光",
       "vod_name": "白日梦想家4K",
@@ -515,7 +346,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_22",
+      "vod_id": "hmz_29",
       "type_id": 1,
       "type_name": "高分动漫",
       "vod_name": "喜羊羊与灰太狼之兔年顶呱呱",
@@ -528,59 +359,20 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_47",
-      "type_id": 1,
-      "type_name": "王牌综艺",
-      "vod_name": "勇者无敌",
-      "vod_pic": "https://p.bfp261211.com/upload/vod/20230428-1/8d6d7fd026e367f04f2e237583ae13f0.jpg",
-      "vod_remarks": "[王牌综艺] 性感美女水下弹射",
-      "vod_year": "2012",
-      "vod_area": "内地",
-      "vod_content": "《勇者无敌》精选推荐，点击立即全网搜索4K网盘与极速直连线路。",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
       "vod_id": "hmz_13",
       "type_id": 1,
       "type_name": "精品纪录片",
-      "vod_name": "人生一串第四季",
-      "vod_pic": "https://p.lzp261211.com/upload/vod/20261105-1/3e212d0b9c504ff765b847e6de23aa68.webp",
-      "vod_remarks": "[精品纪录片] 更新至第06集",
+      "vod_name": "筷子上的星球",
+      "vod_pic": "https://p.lzp261211.com/upload/vod/20261204-1/e38d638939f220e3baf0c0beb0073efa.webp",
+      "vod_remarks": "[精品纪录片] 更新至第04集",
       "vod_year": "2026",
       "vod_area": "中国大陆",
-      "vod_content": "《人生一串》第四季延续&quot;市井烟火、人间至味&quot;的创作内核，以更深的视角切入烧烤江湖——不止于&quot;吃什么&quot;，更聚焦于&quot;谁在做&quot;&quot;为何做&quot;&quot;如何做&quot;",
+      "vod_content": "影片以“筷子”为贯穿意象与哲学钥匙，跨越全球五大洲，以地球五大气候带为叙事版图，深入热带雨林、寒带冰川等极致环境，每集跟随3-4位海外华人，通过5-7道极致环境中的中华美食，追踪海外华人群像如何凭借家乡智慧，在当地风土中复刻、创新中国味道。",
       "vod_play_from": "",
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_37",
-      "type_id": 1,
-      "type_name": "热门电影",
-      "vod_name": "爱之初体验",
-      "vod_pic": "https://p.bfp261211.com/upload/vod/20230523-1/62fc37820fb360abeba5991505febbe2.jpg",
-      "vod_remarks": "[热门电影] 高清",
-      "vod_year": "2015",
-      "vod_area": "内地",
-      "vod_content": "从未有过恋爱经历宅男田小野期望在25岁生日这一天得到一份爱情，告别处子之身。损友建议他，找一份与时尚有染的工作，小野应聘到一份音乐网站的采编，倍受网站同事挤兑，但桃花运却接连不断。",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
-      "vod_id": "hmz_42",
-      "type_id": 1,
-      "type_name": "热播剧集",
-      "vod_name": "焦裕禄",
-      "vod_pic": "https://p.bfp261211.com/upload/vod/20230428-1/a1f6ee0ea818ffd9db84a8e3dfcfe200.jpg",
-      "vod_remarks": "[热播剧集] 更新至26集",
-      "vod_year": "2022",
-      "vod_area": "中国大陆",
-      "vod_content": "本剧记述了焦裕禄一生成长与奋斗的人生轨迹。这位人民公仆的青少年时代，有着鲜为人知的传奇经历，他的故乡是诞生了孔、孟二圣的山东省，中华传统文化的濡染、孔、孟之乡深厚的文化积淀和故乡山水之钟毓灵秀，形成了这位大地之子生身的“规定情境”。在焦裕禄",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
-      "vod_id": "hmz_31",
+      "vod_id": "hmz_23",
       "type_id": 1,
       "type_name": "4K蓝光",
       "vod_name": "疯狂的麦克斯4：狂暴之路4K",
@@ -593,7 +385,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_23",
+      "vod_id": "hmz_30",
       "type_id": 1,
       "type_name": "高分动漫",
       "vod_name": "魁拔之十万火急",
@@ -606,28 +398,15 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_48",
-      "type_id": 1,
-      "type_name": "王牌综艺",
-      "vod_name": "星梦奇媛",
-      "vod_pic": "https://p.bfp261211.com/upload/vod/20230428-1/dcb21821a3cb3fd6ec2d19c5da643499.jpg",
-      "vod_remarks": "[王牌综艺] 于明加：幸福其实很简单",
-      "vod_year": "2013",
-      "vod_area": "内地",
-      "vod_content": "《星梦奇媛》精选推荐，点击立即全网搜索4K网盘与极速直连线路。",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
       "vod_id": "hmz_14",
       "type_id": 1,
       "type_name": "精品纪录片",
-      "vod_name": "过度杀戮：托德·斯特默身上发生了什么？",
-      "vod_pic": "https://p.lzp261211.com/upload/vod/20261209-1/3606b59642c27dda757fe2d406674b80.jpg",
-      "vod_remarks": "[精品纪录片] 已完结",
+      "vod_name": "持守此山",
+      "vod_pic": "https://p.lzp261211.com/upload/vod/20261211-1/c77d49ea2fa77cb2a1fc1778da1f2098.webp",
+      "vod_remarks": "[精品纪录片] HD",
       "vod_year": "2026",
-      "vod_area": "美国",
-      "vod_content": "2007年，密歇根州Todd Stermer一家人的梦想之家发生严重火灾。Todd逃出火场后，却被妻子Linda驾驶的厢式车撞倒，最终死亡。                                                  ",
+      "vod_area": "黑山 / 塞尔维亚 / 克罗地亚 / 法",
+      "vod_content": "加拉与她13岁的女儿娜达生活在黑山乡间的山居小屋，以牧羊和制作奶酪为生。新设立的军事试验场打破了她们的平静——它威胁着环境、人们与传统。加拉挺身捍卫祖先的土地，挑战执政政府与父权传统，并希望在当地居民、人类学家与活动家之间凝聚力量，因为此案",
       "vod_play_from": "",
       "vod_play_url": ""
     }
