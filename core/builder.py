@@ -58,6 +58,7 @@ PREFERRED_CMS_CATEGORIES = [
 
 CMS_CATEGORY_PROBE_LIMIT = 3
 CMS_CATEGORY_PROBE_TIMEOUT = 2.0
+CMS_CATEGORY_MIN_ITEMS = 3
 
 HOME_BLOCKED_KEYWORDS = (
     "短剧", "爽剧", "微短剧", "短片", "解说", "预告", "花絮",
@@ -173,13 +174,16 @@ def _probe_cms_first_screen_and_categories(site, timeout=4.0):
                 classes.append((type_id, type_name))
         return classes[:CMS_CATEGORY_PROBE_LIMIT]
 
-    def _has_category_items(payload):
+    def _category_item_count(payload):
         items = payload.get("list")
-        return isinstance(items, list) and any(
-            isinstance(item, dict)
+        if not isinstance(items, list):
+            return 0
+        return sum(
+            1
+            for item in items
+            if isinstance(item, dict)
             and str(item.get("vod_id", "")).strip()
             and str(item.get("vod_name", "")).strip()
-            for item in items
         )
 
     t0 = time.time()
@@ -228,7 +232,12 @@ def _probe_cms_first_screen_and_categories(site, timeout=4.0):
                 )
                 category_lat = round((time.time() - category_t0) * 1000)
                 category_data = parse_json_lenient(category_txt)
-                if isinstance(category_data, dict) and _has_category_items(category_data):
+                item_count = (
+                    _category_item_count(category_data)
+                    if isinstance(category_data, dict)
+                    else 0
+                )
+                if item_count >= CMS_CATEGORY_MIN_ITEMS:
                     valid_category_count += 1
                 category_latencies.append(category_lat)
             except Exception:
@@ -240,7 +249,8 @@ def _probe_cms_first_screen_and_categories(site, timeout=4.0):
         if valid_category_count < required_category_count:
             return _remember(
                 (False, valid_pic_cnt, observed_lat),
-                f"抽测 {len(classes)} 个分类，仅 {valid_category_count} 个有有效影片，"
+                f"抽测 {len(classes)} 个分类，仅 {valid_category_count} 个各有至少 "
+                f"{CMS_CATEGORY_MIN_ITEMS} 部有效影片，"
                 f"至少需要 {required_category_count} 个",
             )
         return _remember((True, valid_pic_cnt, observed_lat))

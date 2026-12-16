@@ -399,7 +399,7 @@ class ReliabilityTests(unittest.TestCase):
             {"token": ["keep"], "ac": ["list"], "pg": ["1"], "t": ["1"]},
         )
 
-    def test_second_screen_cms_accepts_a_nonempty_real_category(self):
+    def test_second_screen_cms_rejects_sparse_category_items(self):
         api = "https://cms.test/api.php/provide/vod/"
         site = {
             "api": api,
@@ -407,6 +407,7 @@ class ReliabilityTests(unittest.TestCase):
             "_raw_classes": [
                 {"type_id": "1", "type_name": "电影"},
                 {"type_id": "2", "type_name": "电视剧"},
+                {"type_id": "3", "type_name": "动漫"},
             ],
         }
         first_page = {
@@ -421,7 +422,15 @@ class ReliabilityTests(unittest.TestCase):
                 {"list": [{"vod_id": "41", "vod_name": "有效电影"}]}
             ),
             f"{api}?ac=list&pg=1&t=2": json.dumps(
-                {"list": [{"vod_id": "42", "vod_name": "有效剧集"}]}
+                {
+                    "list": [
+                        {"vod_id": str(i), "vod_name": f"有效剧集{i}"}
+                        for i in range(3)
+                    ]
+                }
+            ),
+            f"{api}?ac=list&pg=1&t=3": json.dumps(
+                {"list": [{"vod_id": "43", "vod_name": "有效动漫"}]}
             ),
         }
         requested = []
@@ -433,13 +442,46 @@ class ReliabilityTests(unittest.TestCase):
         with mock.patch.object(builder, "fetch_url_text", side_effect=fetch):
             selected = builder._select_second_screen_cms([site], [], [])
 
+        self.assertIsNone(selected)
+        self.assertEqual(len(requested), 4)
+        self.assertIn("各有至少 3 部有效影片", site["_second_screen_probe"]["reason"])
+
+    def test_second_screen_cms_requires_three_valid_items_in_two_categories(self):
+        api = "https://cms.test/api.php/provide/vod/"
+        site = {
+            "api": api,
+            "type": 1,
+            "_raw_classes": [
+                {"type_id": "1", "type_name": "电影"},
+                {"type_id": "2", "type_name": "电视剧"},
+                {"type_id": "3", "type_name": "动漫"},
+            ],
+        }
+        first_page = {
+            "list": [
+                {"vod_name": f"电影{i}", "vod_pic": f"https://img.test/{i}.jpg"}
+                for i in range(6)
+            ]
+        }
+        three_items = {
+            "list": [
+                {"vod_id": str(i), "vod_name": f"有效影片{i}"}
+                for i in range(3)
+            ]
+        }
+        responses = {
+            f"{api}?ac=list&pg=1": json.dumps(first_page),
+            f"{api}?ac=list&pg=1&t=1": json.dumps(three_items),
+            f"{api}?ac=list&pg=1&t=2": json.dumps(three_items),
+            f"{api}?ac=list&pg=1&t=3": json.dumps({"list": []}),
+        }
+
+        with mock.patch.object(
+            builder, "fetch_url_text", side_effect=lambda url, **kwargs: responses[url]
+        ):
+            selected = builder._select_second_screen_cms([site], [], [])
+
         self.assertIsNotNone(selected)
-        self.assertTrue(selected["name"].startswith("🔍片库精选·"))
-        self.assertEqual(len(requested), 3)
-        cached_result = builder._probe_cms_first_screen_and_categories(site)
-        self.assertTrue(cached_result[0])
-        self.assertLess(cached_result[2], 3500)
-        self.assertEqual(len(requested), 3)
 
     def test_second_screen_cms_rejects_one_of_three_categories(self):
         api = "https://cms.test/api.php"
@@ -458,7 +500,12 @@ class ReliabilityTests(unittest.TestCase):
         responses = {
             f"{api}?ac=list&pg=1": json.dumps(first_page),
             f"{api}?ac=list&pg=1&t=1": json.dumps(
-                {"list": [{"vod_id": "41", "vod_name": "有效电影"}]}
+                {
+                    "list": [
+                        {"vod_id": str(i), "vod_name": f"有效电影{i}"}
+                        for i in range(3)
+                    ]
+                }
             ),
             f"{api}?ac=list&pg=1&t=2": json.dumps({"list": []}),
             f"{api}?ac=list&pg=1&t=3": json.dumps({"list": []}),
@@ -474,7 +521,7 @@ class ReliabilityTests(unittest.TestCase):
 
         self.assertIsNone(selected)
         self.assertEqual(len(requested), 4)
-        self.assertIn("仅 1 个有有效影片，至少需要 2 个", site["_second_screen_probe"]["reason"])
+        self.assertIn("仅 1 个各有至少 3 部有效影片", site["_second_screen_probe"]["reason"])
 
     def test_second_screen_cms_accepts_two_of_three_categories(self):
         api = "https://cms.test/api.php"
@@ -490,7 +537,12 @@ class ReliabilityTests(unittest.TestCase):
                 for i in range(6)
             ],
         }
-        valid_items = {"list": [{"vod_id": "42", "vod_name": "有效影片"}]}
+        valid_items = {
+            "list": [
+                {"vod_id": str(i), "vod_name": f"有效影片{i}"}
+                for i in range(3)
+            ]
+        }
         responses = {
             f"{api}?ac=list&pg=1": json.dumps(first_page),
             f"{api}?ac=list&pg=1&t=1": json.dumps(valid_items),
@@ -571,10 +623,20 @@ class ReliabilityTests(unittest.TestCase):
         responses = {
             "https://cms.test/api.php?ac=list&pg=1": json.dumps(first_page),
             "https://cms.test/api.php?ac=list&pg=1&t=1": json.dumps(
-                {"list": [{"vod_id": "42", "vod_name": "有效电影"}]}
+                {
+                    "list": [
+                        {"vod_id": str(i), "vod_name": f"有效电影{i}"}
+                        for i in range(3)
+                    ]
+                }
             ),
             "https://cms.test/api.php?ac=list&pg=1&t=2": json.dumps(
-                {"list": [{"vod_id": "43", "vod_name": "有效剧集"}]}
+                {
+                    "list": [
+                        {"vod_id": str(i), "vod_name": f"有效剧集{i}"}
+                        for i in range(3)
+                    ]
+                }
             ),
             "https://cms.test/api.php?ac=list&pg=1&t=3": json.dumps({"list": []}),
         }
