@@ -3,8 +3,8 @@
   "msg": "数据列表",
   "page": 1,
   "pagecount": 1,
-  "limit": 23,
-  "total": 23,
+  "limit": 19,
+  "total": 19,
   "home_source_url": "https://raw.githubusercontent.com/hmz0123/hmz-auto-iptv-sources/main/home.json",
   "list": [
     {
@@ -21,20 +21,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_20",
-      "type_id": 1,
-      "type_name": "热播剧集",
-      "vod_name": "我的后半生",
-      "vod_pic": "https://p.lzp261211.com/upload/vod/20250330-1/70d2f0aaa28050e07661d0a9b6bc6c0e.jpg",
-      "vod_remarks": "[热播剧集] 已完结",
-      "vod_year": "2025",
-      "vod_area": "大陆",
-      "vod_content": "该剧改编自王蒙的小说《奇葩奇葩处处哀》。                                           沈卓然是已退休的文学系教授，儿女双全、三代同堂，发妻去世后他在老友的鼓励下开启了相亲之旅。他先后遇到了四位相亲对象",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
-      "vod_id": "hmz_11",
+      "vod_id": "hmz_12",
       "type_id": 1,
       "type_name": "高分动漫",
       "vod_name": "喜羊羊与灰太狼之喜气羊羊过蛇年",
@@ -73,33 +60,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_19",
-      "type_id": 1,
-      "type_name": "热门电影",
-      "vod_name": "阿龙2025",
-      "vod_pic": "https://p.lzp261211.com/upload/vod/20250924-1/0135b29c6e17a5bc36486624dfe5f832.jpg",
-      "vod_remarks": "[热门电影] HD",
-      "vod_year": "2025",
-      "vod_area": "香港",
-      "vod_content": "阿龙（郑中基 饰）与八岁女儿萤萤（傅舜盈 饰）相依为命，因背负着前妻的赌债而生活潦倒，但积极乐观的他从没有抱怨半句，深信好人有好报。苦尽甘来，阿龙终于还清债务，并决定带女儿去泰国旅游，只可惜萤萤在旅程中被拐子集团掳走了。          ",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
-      "vod_id": "hmz_21",
-      "type_id": 1,
-      "type_name": "热播剧集",
-      "vod_name": "成家",
-      "vod_pic": "https://p.lzp261211.com/upload/vod/20250418-1/ebfa96597e8a0e809b6d9c1d1844859b.jpg",
-      "vod_remarks": "[热播剧集] 已完结",
-      "vod_year": "2025",
-      "vod_area": "大陆",
-      "vod_content": "“一生要强” 的秦天越（秦岚 饰）被派遣至婚恋网站“牵手网”新收购的子公司思缔妮任职经理。理工科毕业的她热衷于用大数据帮助客户筛选和寻找最匹配的另一半，追求电光石火般的速配。                                 ",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
-      "vod_id": "hmz_12",
+      "vod_id": "hmz_13",
       "type_id": 1,
       "type_name": "高分动漫",
       "vod_name": "淘气包马小跳",
@@ -112,15 +73,15 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_23",
+      "vod_id": "hmz_11",
       "type_id": 1,
       "type_name": "王牌综艺",
-      "vod_name": "速度当道",
-      "vod_pic": "https://p.lzp261211.com/upload/vod/20220614-1/6449492bf733052e4fec00c088d3145c.jpg",
-      "vod_remarks": "[王牌综艺] 已完结",
-      "vod_year": "",
-      "vod_area": "",
-      "vod_content": "诺亚和他的团队这次要帮客户的65年第一代野马还原当年的雄风，但这车只是一个空壳，甚至连引擎也没有，他们能完成任务吗？",
+      "vod_name": "DMD 友谊现实",
+      "vod_pic": "https://hhmage.com/cover/d045c3b63c39e808135c371b4042e53c.jpg",
+      "vod_remarks": "[王牌综艺] 第1期",
+      "vod_year": "2023",
+      "vod_area": "泰国",
+      "vod_content": "八名 Domundi 艺术家实习生齐聚一堂，参加这个真人秀，他们将发展自己的技能并参加一系列任务。一直以来，他们都会在寻找一个在银幕内外都能兼容的伴侣的过程中发挥化学作用。奖品是在新的 Domundi Y 系列中担任主角夫妇的机会。",
       "vod_play_from": "",
       "vod_play_url": ""
     },
@@ -138,20 +99,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_22",
-      "type_id": 1,
-      "type_name": "热播剧集",
-      "vod_name": "火舞倾城",
-      "vod_pic": "https://p.lzp261211.com/upload/vod/20250327-1/4137b4b66382314447c217378a7050c1.jpg",
-      "vod_remarks": "[热播剧集] 更新至第24集",
-      "vod_year": "2025",
-      "vod_area": "大陆",
-      "vod_content": "时光流转，爱恨交织；民国虐恋，是情深还是缘浅。",
-      "vod_play_from": "",
-      "vod_play_url": ""
-    },
-    {
-      "vod_id": "hmz_13",
+      "vod_id": "hmz_14",
       "type_id": 1,
       "type_name": "高分动漫",
       "vod_name": "猪猪侠之囧囧危机",
@@ -177,7 +125,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_14",
+      "vod_id": "hmz_15",
       "type_id": 1,
       "type_name": "高分动漫",
       "vod_name": "喜羊羊与灰太狼之开心闯龙年",
@@ -203,7 +151,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_15",
+      "vod_id": "hmz_16",
       "type_id": 1,
       "type_name": "高分动漫",
       "vod_name": "赛尔号大电影2之雷伊与迈尔斯",
@@ -229,7 +177,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_16",
+      "vod_id": "hmz_17",
       "type_id": 1,
       "type_name": "高分动漫",
       "vod_name": "喜羊羊与灰太狼之兔年顶呱呱",
@@ -255,7 +203,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_17",
+      "vod_id": "hmz_18",
       "type_id": 1,
       "type_name": "高分动漫",
       "vod_name": "魁拔之十万火急",
@@ -281,7 +229,7 @@
       "vod_play_url": ""
     },
     {
-      "vod_id": "hmz_18",
+      "vod_id": "hmz_19",
       "type_id": 1,
       "type_name": "高分动漫",
       "vod_name": "少年岳飞",
