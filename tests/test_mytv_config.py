@@ -118,6 +118,13 @@ class MyTvConfigTests(unittest.TestCase):
         self.assertEqual(result["keyword_hit_rate"], 0.6)
         self.assertEqual(mytv._build_search_url(candidate["api"], "流浪地球"), candidate["api"] + "?ac=videolist&wd=%E6%B5%81%E6%B5%AA%E5%9C%B0%E7%90%83&pg=1")
 
+    def test_unsupported_search_message_is_detected_even_on_error_status(self):
+        with mock.patch.object(
+            mytv, "_fetch_json", return_value=(404, b"not support search")
+        ):
+            result = mytv._request_search("https://cms.example/api", "matrix")
+        self.assertTrue(result["unsupported"])
+
     def test_deduplicates_by_fingerprint_host_and_scheme_preference(self):
         records = [
             {"type": 1, "key": "old", "name": "Old", "api": "http://one.example/api", "fingerprint": "same", "latency": 50},

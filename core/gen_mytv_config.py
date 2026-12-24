@@ -339,10 +339,10 @@ def _request_search(api, keyword, action="videolist"):
         status, body = _fetch_json(_build_search_url(api, keyword, action))
         elapsed_ms = max(1, round((time.monotonic() - started) * 1000))
         text = body.decode("utf-8-sig", errors="replace")
-        if status != 200:
-            return {"ok": False, "error": f"http_{status}", "latency_ms": elapsed_ms}
         if UNSUPPORTED_RE.search(text):
             return {"ok": False, "unsupported": True, "latency_ms": elapsed_ms}
+        if status != 200:
+            return {"ok": False, "error": f"http_{status}", "latency_ms": elapsed_ms}
         payload = json.loads(text)
         items = payload.get("list") if isinstance(payload, dict) else None
         if not isinstance(items, list):
