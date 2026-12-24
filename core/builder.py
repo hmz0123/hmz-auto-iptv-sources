@@ -429,23 +429,6 @@ def generate_static_home_feed(ordered_sites, settings, output_path="home.json", 
         except Exception:
             pass
 
-    if not interleaved:
-        interleaved = [
-            {
-                "vod_id": "hmz_default_1",
-                "type_id": 1,
-                "type_name": "热门电影",
-                "vod_name": "庆余年",
-                "vod_pic": "https://img1.doubanio.com/view/photo/s_ratio_poster/public/p2907693868.jpg",
-                "vod_remarks": "[热播剧集] 点击片名全网搜源",
-                "vod_year": "2024",
-                "vod_area": "大陆",
-                "vod_content": "自动聚合全网4K网盘与极速直连线路。",
-                "vod_play_from": "",
-                "vod_play_url": "",
-            }
-        ]
-
     home_payload = {
         "code": 1,
         "msg": "数据列表",
@@ -460,7 +443,10 @@ def generate_static_home_feed(ordered_sites, settings, output_path="home.json", 
     try:
         if not defer_write:
             atomic_write_json(output_path, home_payload, "home")
-        print(f"自建纯净聚搜首页生成完成：{output_path} 共 {len(home_payload['list'])} 部精选影视（已绑定前排聚搜源）")
+        if home_payload["list"]:
+            print(f"自建纯净聚搜首页生成完成：{output_path} 共 {len(home_payload['list'])} 部精选影视（已绑定前排聚搜源）")
+        else:
+            print(f"首页聚合暂无通过验证的真实候选：{output_path} 输出空列表")
     except Exception as e:
         print(f"写入 {output_path} 失败: {e}")
 
@@ -1580,10 +1566,15 @@ def write_actions_summary(
             if alerts
             else "- ✅ 全线健康运行，无异常告警。"
         )
+        home_status = (
+            "已绑定前排聚搜源，六大分类混排"
+            if home_cnt
+            else "暂无真实候选，不生成占位内容"
+        )
         md = (
             f"### 📺 TVBox 自动更新健康简报 ({tag})\n\n"
             f"| 指标 | 数值 |\n| :--- | :--- |\n"
-            f"| 统一聚搜首页 (`home.json`) | **{home_cnt}** 部精选影视（已绑定前排聚搜源，六大分类混排） |\n"
+            f"| 统一聚搜首页 (`home.json`) | **{home_cnt}** 部精选影视（{home_status}） |\n"
             f"| 全量版 (`tvbox.json`) | **{full_cnt}** 站{_fmt_delta(full_cnt, prev.get('full'))}（含网盘 **{pan_cnt}** 站{_fmt_delta(pan_cnt, prev.get('pan_in_full'))}） |\n"
             f"| 精简版 (`tvbox_lite.json`) | **{lite_cnt}** 站{_fmt_delta(lite_cnt, prev.get('lite'))}（统一首页 + 首屏带海报高速片库 + 真分片测速） |\n"
             f"| 网盘专版 (`tvbox_pan.json`) | **{pan_only_cnt}** 站{_fmt_delta(pan_only_cnt, prev.get('pan_only'))}（统一首页 + 并发网盘） |\n"

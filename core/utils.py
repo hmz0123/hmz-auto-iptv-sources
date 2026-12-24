@@ -685,8 +685,41 @@ def _save_dead_assets_cache(path, dead_map):
         pass
 
 
-def verify_and_mirror_assets(sites, settings, pan_keywords):
-    """核心 JAR 本地化镜像（自动清理孤儿 JAR）与外部依赖存活预检"""
+def cleanup_unused_local_jars(sites, settings):
+    jars_dir = settings.get("jars_dir", "jars")
+    if not os.path.isdir(jars_dir):
+        return 0, 0
+
+    active_names = set()
+    prefix = f"./{jars_dir}/"
+    for site in sites or []:
+        if not isinstance(site, dict):
+            continue
+        jar_ref = str(site.get("jar", "")).split(";", 1)[0].strip()
+        if jar_ref.startswith(prefix):
+            active_names.add(jar_ref[len(prefix):])
+
+    existing = {
+        fn: os.path.join(jars_dir, fn)
+        for fn in os.listdir(jars_dir)
+        if fn.endswith(".jar") and os.path.isfile(os.path.join(jars_dir, fn))
+    }
+    removed = 0
+    for fn, full_path in existing.items():
+        if fn in active_names:
+            continue
+        try:
+            os.remove(full_path)
+            removed += 1
+        except OSError as exc:
+            print(f"清理未引用 JAR 失败: {full_path} -> {exc}")
+
+    remaining = sum(os.path.isfile(path) for path in existing.values())
+    return removed, remaining
+
+
+def verify_and_mirror_assets(sites, settings, pan_keywords, defer_cleanup=False):
+    """本地镜像 JAR 并预检外部依赖；可将孤儿清理延后到产物门禁后。"""
     cache_dir = settings.get("cache_dir", "cache")
     jars_dir = settings.get("jars_dir", "jars")
     max_bytes = int(settings.get("max_mirror_jar_bytes", 2621440))
@@ -799,26 +832,17 @@ def verify_and_mirror_assets(sites, settings, pan_keywords):
     all_dead_rules = dead_rules | cached_dead_urls
 
     filtered, dropped_sites, rewritten_cnt = [], 0, 0
-    active_local_jar_names = set()
     for s in sites:
         item = dict(s)
         raw_jar = str(item.get("jar", "")).strip()
-        if raw_jar:
-            if raw_jar.startswith("./"):
-                clean_ref = raw_jar.split(";", 1)[0].strip()
-                prefix = f"./{jars_dir}/"
-                if clean_ref.startswith(prefix):
-                    active_local_jar_names.add(clean_ref[len(prefix):])
-            else:
-                clean_jar = raw_jar.split(";", 1)[0].strip()
-                if clean_jar in mirrored_map:
-                    item["jar"] = mirrored_map[clean_jar]
-                    rewritten_cnt += 1
-                    mirrored_fn = mirrored_map[clean_jar].split(";", 1)[0].replace(f"./{jars_dir}/", "")
-                    active_local_jar_names.add(mirrored_fn)
-                elif clean_jar in all_dead_jars:
-                    dropped_sites += 1
-                    continue
+        if raw_jar and not raw_jar.startswith("./"):
+            clean_jar = raw_jar.split(";", 1)[0].strip()
+            if clean_jar in mirrored_map:
+                item["jar"] = mirrored_map[clean_jar]
+                rewritten_cnt += 1
+            elif clean_jar in all_dead_jars:
+                dropped_sites += 1
+                continue
         ext_val = item.get("ext")
         if isinstance(ext_val, str) and ext_val.strip() in all_dead_rules:
             dropped_sites += 1
@@ -826,17 +850,12 @@ def verify_and_mirror_assets(sites, settings, pan_keywords):
         filtered.append(item)
 
     removed_unused = 0
-    for fn, full_path in list(existing_local_jars.items()):
-        if fn not in active_local_jar_names:
-            try:
-                os.remove(full_path)
-                existing_local_jars.pop(fn, None)
-                removed_unused += 1
-            except Exception:
-                pass
+    remaining_local_jars = len(existing_local_jars)
+    if not defer_cleanup:
+        removed_unused, remaining_local_jars = cleanup_unused_local_jars(filtered, settings)
 
     print(
         f"外部依赖镜像与预检完成：本地镜像 JAR {len(mirrored_map)} 个（重写 {rewritten_cnt} 处，清理未引用 {removed_unused} 个），"
         f"外部存活 JAR {len(alive_extra_jars)} 个，剔除死链 {dropped_sites} 站（死链缓存 {len(dead_assets_map)} 条）"
     )
-    return filtered, (len(mirrored_map) + len(alive_extra_jars), dropped_sites, len(existing_local_jars))
+    return filtered, (len(mirrored_map) + len(alive_extra_jars), dropped_sites, remaining_local_jars)

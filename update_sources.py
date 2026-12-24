@@ -33,6 +33,7 @@ from core.utils import (
     HEADERS,
     archive_source_record,
     append_cache_buster,
+    cleanup_unused_local_jars,
     idn_encode,
     is_pan_site,
     load_configs,
@@ -494,7 +495,9 @@ def main():
             if reg_site(s, allow_rename=True):
                 base_sites.append(s)
 
-        ex_alive, jar_stats = verify_and_mirror_assets(ex_sites, settings, pan_kws)
+        ex_alive, jar_stats = verify_and_mirror_assets(
+            ex_sites, settings, pan_kws, defer_cleanup=True
+        )
         ex_alive.sort(
             key=lambda x: (
                 not x.get("_is_priority", False),
@@ -733,6 +736,8 @@ def main():
         if dc_urls:
             artifact_outputs.append(("dc.json", {"urls": dc_urls}, "dc"))
         atomic_write_batch(artifact_outputs)
+        _, local_jar_count = cleanup_unused_local_jars(merged, settings)
+        jar_stats = (jar_stats[0], jar_stats[1], local_jar_count)
 
     pan_total = sum(1 for s in final_tv.get("sites", []) if is_pan_site(s, pan_kws, invalid_kws))
     write_actions_summary(

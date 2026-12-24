@@ -54,6 +54,17 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python -u update_sources.py
 
+      - name: Generate Android TV mytv config
+        id: generate-mytv
+        run: python -u core/gen_mytv_config.py
+        continue-on-error: true
+
+      - name: Report mytv config generation failure
+        if: steps.generate-mytv.outcome == 'failure'
+        run: |
+          echo "::warning::mytv.json was not refreshed; the previous file is preserved."
+          echo "- Android TV config: generation failed its validation/probe gate; previous \`mytv.json\` was preserved." >> "$GITHUB_STEP_SUMMARY"
+
       - name: Commit and push updated sources
         env:
           FORCE_COMPACT: ${{ github.event.inputs.compact_history }}

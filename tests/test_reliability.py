@@ -838,6 +838,38 @@ class ReliabilityTests(unittest.TestCase):
         with open("home.json", encoding="utf-8") as stream:
             self.assertEqual(stream.read(), '{"previous": true}')
 
+    def test_home_feed_does_not_invent_entries_without_real_or_historical_data(self):
+        payload = builder.generate_static_home_feed(
+            [], {}, output_path="home.json", defer_write=True
+        )
+
+        artifacts.validate_artifact("home", payload)
+        self.assertEqual(payload["list"], [])
+        self.assertEqual(payload["total"], 0)
+        self.assertFalse(os.path.exists("home.json"))
+
+    def test_local_jar_cleanup_can_be_deferred_until_new_configs_are_published(self):
+        os.makedirs("jars")
+        for filename in ("old.jar", "current.jar"):
+            with open(os.path.join("jars", filename), "wb") as stream:
+                stream.write(b"jar")
+        settings = {"jars_dir": "jars", "cache_dir": "cache"}
+        sites = [{"jar": "./jars/current.jar;md5;abc"}]
+
+        with mock.patch.object(utils, "run_parallel", return_value=[]):
+            _, stats = utils.verify_and_mirror_assets(
+                sites, settings, [], defer_cleanup=True
+            )
+
+        self.assertTrue(os.path.exists(os.path.join("jars", "old.jar")))
+        self.assertEqual(stats[2], 2)
+
+        removed, remaining = utils.cleanup_unused_local_jars(sites, settings)
+        self.assertEqual(removed, 1)
+        self.assertEqual(remaining, 1)
+        self.assertTrue(os.path.exists(os.path.join("jars", "current.jar")))
+        self.assertFalse(os.path.exists(os.path.join("jars", "old.jar")))
+
     def test_batch_write_rolls_back_when_a_replace_fails(self):
         for path, content in (("one.json", "old-one"), ("two.json", "old-two")):
             with open(path, "w", encoding="utf-8") as stream:
