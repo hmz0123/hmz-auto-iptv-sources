@@ -251,7 +251,7 @@ def save_source_registry(registry, tag, settings, snapshot_at=None):
     max_cms_cap = int(reg_cfg.get("max_cms_apis_cap", 180))
     max_history = int(reg_cfg.get("max_retired_sources", 300))
     purged_set = set(registry.get("purged_seeds", []))
-    recorded_at = snapshot_at or tag
+    recorded_at = snapshot_at or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     def archive(source_type, source, reason):
         if source.get("origin") == "discovered":
@@ -318,7 +318,7 @@ def save_source_registry(registry, tag, settings, snapshot_at=None):
             archive("cms_apis", it, "capacity_limit")
         return kept[:cap]
 
-    registry["updated_at"] = tag
+    registry["updated_at"] = recorded_at
     registry["purged_seeds"] = sorted(purged_set)
     registry["live_sources"] = prune_urls(
         registry.get("live_sources", []), max_live_cap, "live_sources"

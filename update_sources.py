@@ -80,7 +80,7 @@ def _extract_site_latency_ms(site):
         if isinstance(v, (int, float)) and 0 < v < 9000:
             return int(v)
     m = re.search(r"\((\d{1,4})\s*ms\)", str(site.get("name", "")))
-    return int(m.group(1)) if m else 600
+    return int(m.group(1)) if m else 10**9
 
 
 def _normalize_cms_domain(api_url):
@@ -422,7 +422,7 @@ def main():
     if max_cms_sites > 0 and len(val_cms) > max_cms_sites:
         val_cms = val_cms[:max_cms_sites]
 
-    registry["cms_apis"] = list(cms_map.values())
+    registry["cms_apis"] = list(val_cms)
     purged_now = _purge_dead_seeds_and_update_tracker(registry, settings, now_iso)
     if purged_now:
         alerts.append(f"已自动彻底清除长期失效死链 {len(purged_now)} 条（连续失败≥15次且满15天）。")

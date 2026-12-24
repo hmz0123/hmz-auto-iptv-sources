@@ -1,6 +1,8 @@
 import json
 import os
 import tempfile
+import threading
+import time
 import unittest
 from datetime import datetime, timedelta, timezone
 from unittest import mock
@@ -19,342 +21,306 @@ class MyTvConfigTests(unittest.TestCase):
         os.chdir(self.old_cwd)
         self.temp_dir.cleanup()
 
-    def _write_inputs(self, count=25):
-        registry = {"cms_apis": []}
+    @staticmethod
+    def _read_bytes(path):
+        with open(path, "rb") as stream:
+            return stream.read()
+
+    def _write_inputs(self, count=12):
+        records = []
         for index in range(count):
-            registry["cms_apis"].append(
+            records.append(
                 {
-                    "key": "cms{}".format(index),
-                    "name": "CMS {}".format(index),
-                    "api": "https://cms{}.example/api.php/provide/vod/?token=do-not-copy#fragment".format(index),
-                    **({"ext": "https://rules.example/ext.json"} if index == 2 else {}),
-                    "health_score": 90 - index,
-                    "fail_streak": 0,
-                    "latency": 100 + index,
-                    "last_checked_at": (self.now - timedelta(hours=1)).isoformat(),
+                    "key": f"cms{index}",
+                    "name": f"[{200 + index}ms|稳] [高清] CMS {index} [极速]",
+                    "api": f"https://cms{index}.example/api.php/provide/vod/?token=do-not-copy#fragment",
+                    "fingerprint": f"library-{index}",
+                    "latency": 200 + index,
+                    "last_checked_at": (self.now - timedelta(days=1)).isoformat(),
                     "last_result": "valid",
                 }
             )
         with open("source_registry.json", "w", encoding="utf-8") as stream:
-            json.dump(registry, stream)
+            json.dump({"updated_at": self.now.isoformat(), "cms_apis": records}, stream)
         with open("tvbox.json", "w", encoding="utf-8") as stream:
             json.dump({"sites": []}, stream)
 
-    def test_generates_clean_config_ranked_by_recent_success_then_average_latency(self):
+    @staticmethod
+    def _successful_probe(candidate):
+        return {
+            "reason": "",
+            "search_success_rate": 1.0,
+            "keyword_hit_rate": 1.0,
+            "matched_keywords": [keyword for keyword, _ in mytv.POSITIVE_KEYWORDS],
+            "positive_nonempty": len(mytv.POSITIVE_KEYWORDS),
+            "positive_total": len(mytv.POSITIVE_KEYWORDS),
+            "negative_result_count": 0,
+            "unsupported_message": False,
+            "adult_evidence": {"dual_evidence": False},
+            "latency_ms": 100 + candidate["source_index"],
+            "request_latency_ms": [50] * 6,
+            "error_count": 0,
+            "hit_count": 5,
+        }
+
+    def test_builds_keyword_verified_config_and_report_without_client_hints(self):
         self._write_inputs()
-        probe_latencies = {}
-
-        def fake_probe(api, timeout):
-            index = int(api.split("cms", 1)[1].split(".", 1)[0])
-            latency = 500 if index == 0 else (10 if index == 1 else 100 + index)
-            probe_latencies[api] = latency
-            return api, True, latency
-
-        registry_path = "source_registry.json"
-        with open(registry_path, encoding="utf-8") as stream:
-            registry = json.load(stream)
-        registry["cms_apis"][0]["last_result"] = "unavailable"
-        with open(registry_path, "w", encoding="utf-8") as stream:
-            json.dump(registry, stream)
-
-        with mock.patch.object(mytv, "_probe_api", side_effect=fake_probe):
-            payload = mytv.generate_mytv_config(
-                registry_path=registry_path,
-                tvbox_path="tvbox.json",
-                output_path="mytv.json",
-                now=self.now,
-                workers=4,
-            )
-
-        self.assertEqual(set(payload), {"lives", "mytv_order", "sites"})
-        self.assertEqual(payload["lives"], [mytv.LIVE_URL])
-        self.assertEqual(len(payload["sites"]), 25)
-        self.assertEqual(payload["sites"][0]["api"], "https://cms1.example/api.php/provide/vod")
-        self.assertEqual(payload["sites"][-1]["api"], "https://cms0.example/api.php/provide/vod")
-        self.assertEqual(payload["mytv_order"], [site["name"] for site in payload["sites"]])
-        self.assertEqual(payload["sites"][1]["ext"], "https://rules.example/ext.json")
-        self.assertNotIn("ext", payload["sites"][0])
-        with open("mytv.json", encoding="utf-8") as stream:
-            written_text = stream.read()
-        self.assertNotIn("do-not-copy", written_text)
-        with open("mytv.json", "rb") as stream:
-            raw = stream.read()
-        self.assertFalse(raw.startswith(b"\xef\xbb\xbf"))
-        mytv.validate_mytv_config(json.loads(raw.decode("utf-8")))
-        self.assertEqual(len(probe_latencies), 25)
-
-    def test_filters_ineligible_and_duplicate_sites_before_probing(self):
-        self._write_inputs()
-        with open("source_registry.json", encoding="utf-8") as stream:
-            registry = json.load(stream)
-        registry["cms_apis"].extend(
-            [
-                {"key": "dupe", "name": "Duplicate", "type": 1,
-                 "api": "https://cms0.example/api.php/provide/vod/?x=1#other"},
-                {"key": "cms1", "name": "Duplicate key", "type": 1,
-                 "api": "https://cms-extra.example/api.php/provide/vod"},
-                {"key": "hidden", "name": "Hidden", "type": 1,
-                 "api": "https://hidden.example/api.php/provide/vod", "searchable": 0},
-                {"key": "hidden-float", "name": "Hidden float", "type": 1,
-                 "api": "https://hidden-float.example/api.php/provide/vod", "searchable": 0.0},
-                {"key": "hide", "name": "Hide", "type": 1,
-                 "api": "https://hide.example/api.php/provide/vod", "hide": "1"},
-                {"key": "spider", "name": "Spider", "type": 3,
-                 "api": "csp_spider"},
-                {"key": "xml", "name": "XML", "type": 0,
-                 "api": "https://xml.example/api.php/provide/vod"},
-                {"key": "custom", "name": "Custom", "type": 4,
-                 "api": "https://custom.example/api.php/provide/vod"},
-                {"key": "js", "name": "JS", "type": 1,
-                 "api": "https://rules.example/api.js"},
-            ]
-        )
-        with open("source_registry.json", "w", encoding="utf-8") as stream:
-            json.dump(registry, stream)
-
-        probed = []
-
-        def fake_probe(api, timeout):
-            probed.append(api)
-            return api, True, 50
-
-        with mock.patch.object(mytv, "_probe_api", side_effect=fake_probe):
-            payload = mytv.generate_mytv_config(
+        with mock.patch.object(mytv, "_probe_candidate", side_effect=self._successful_probe):
+            payload, report = mytv.generate_mytv_config(
                 registry_path="source_registry.json",
                 tvbox_path="tvbox.json",
                 output_path="mytv.json",
-                now=self.now,
-            )
-
-        self.assertEqual(len(payload["sites"]), 26)
-        self.assertEqual(len(probed), 26)
-        self.assertEqual(len({site["api"] for site in payload["sites"]}), 26)
-        self.assertEqual(len({site["key"] for site in payload["sites"]}), 26)
-
-    def test_fewer_than_twenty_successful_sources_preserves_existing_file(self):
-        self._write_inputs(count=19)
-        previous = b'{"previous":true}\n'
-        with open("mytv.json", "wb") as stream:
-            stream.write(previous)
-        with mock.patch.object(
-            mytv, "_probe_api", side_effect=lambda api, timeout: (api, True, 10)
-        ):
-            with self.assertRaisesRegex(ValueError, "20-40"):
-                mytv.generate_mytv_config(
-                    registry_path="source_registry.json",
-                    tvbox_path="tvbox.json",
-                    output_path="mytv.json",
-                    now=self.now,
-                )
-        with open("mytv.json", "rb") as stream:
-            self.assertEqual(stream.read(), previous)
-
-    def test_replace_failure_preserves_existing_file(self):
-        self._write_inputs()
-        previous = b'{"previous":true}\n'
-        with open("mytv.json", "wb") as stream:
-            stream.write(previous)
-
-        real_replace = os.replace
-
-        def replace_failure_for_output(source, destination):
-            if os.path.abspath(destination) == os.path.abspath("mytv.json"):
-                raise OSError("replace failed")
-            return real_replace(source, destination)
-
-        with mock.patch.object(
-            mytv, "_probe_api", side_effect=lambda api, timeout: (api, True, 10)
-        ), mock.patch.object(
-            mytv.os,
-            "replace",
-            side_effect=replace_failure_for_output,
-        ):
-            with self.assertRaisesRegex(OSError, "replace failed"):
-                mytv.generate_mytv_config(
-                    registry_path="source_registry.json",
-                    tvbox_path="tvbox.json",
-                    output_path="mytv.json",
-                    now=self.now,
-                )
-        with open("mytv.json", "rb") as stream:
-            self.assertEqual(stream.read(), previous)
-        self.assertFalse(any(name.startswith(".mytv-") for name in os.listdir(".")))
-
-    def test_probe_requires_http_200_and_nonempty_valid_list(self):
-        class FakeResponse:
-            def __init__(self, body, status=200):
-                self.body = body
-                self.status = status
-
-            def __enter__(self):
-                return self
-
-            def __exit__(self, *_):
-                return False
-
-            def read(self):
-                return self.body
-
-        api = "https://cms.example/api.php/provide/vod"
-        with mock.patch.object(
-            mytv.urllib.request, "urlopen",
-            return_value=FakeResponse(b'{"list":[{"vod_id":"1","vod_name":"item"}]}'),
-        ) as urlopen:
-            result = mytv._probe_api(api)
-        self.assertTrue(result[1])
-        self.assertIn("ac=list&pg=1", urlopen.call_args.args[0].full_url)
-
-        with mock.patch.object(
-            mytv.urllib.request, "urlopen",
-            return_value=FakeResponse(b'{"list":[]}'),
-        ):
-            self.assertFalse(mytv._probe_api(api)[1])
-
-        with mock.patch.object(
-            mytv.urllib.request, "urlopen",
-            return_value=FakeResponse(b'{"list":[{"vod_id":"1","vod_name":"item"}]}', status=206),
-        ):
-            self.assertFalse(mytv._probe_api(api)[1])
-
-    def test_identical_generation_does_not_replace_the_existing_file(self):
-        self._write_inputs()
-        with mock.patch.object(
-            mytv, "_probe_api", side_effect=lambda api, timeout: (api, True, 10)
-        ):
-            first = mytv.generate_mytv_config(
-                registry_path="source_registry.json",
-                tvbox_path="tvbox.json",
-                output_path="mytv.json",
-                now=self.now,
-            )
-            with open("mytv.json", "rb") as stream:
-                previous = stream.read()
-            with mock.patch.object(mytv.os, "replace", side_effect=AssertionError("not idempotent")):
-                second = mytv.generate_mytv_config(
-                    registry_path="source_registry.json",
-                    tvbox_path="tvbox.json",
-                    output_path="mytv.json",
-                    now=self.now,
-                )
-        self.assertEqual(first, second)
-        with open("mytv.json", "rb") as stream:
-            self.assertEqual(stream.read(), previous)
-
-    def test_normalization_and_order_self_check(self):
-        self.assertEqual(
-            mytv.normalize_api_url("HTTPS://CMS.EXAMPLE:443/api.php/provide/vod/?token=x#f"),
-            "https://cms.example/api.php/provide/vod",
-        )
-        self.assertEqual(
-            mytv.normalize_api_url("https://cms.example/api.json/"),
-            "https://cms.example/api.json",
-        )
-        self.assertEqual(mytv.normalize_api_url("csp_example"), "")
-        self.assertEqual(mytv.normalize_api_url("/relative/api.php/provide/vod"), "")
-        self.assertEqual(mytv.normalize_api_url("https://cms.example/rule.py"), "")
-        self.assertEqual(mytv.normalize_api_url("https://cms.example/rule.js/vod"), "")
-        candidate = mytv._candidate_from_record(
-            {
-                "api": "https://cms.example/api.php",
-                "ext": "https://rules.example/ext.json?api_key=do-not-copy",
-            },
-            self.now,
-        )
-        self.assertEqual(candidate["ext"], "")
-        with self.assertRaisesRegex(ValueError, "mytv_order"):
-            mytv.validate_ranked_order([(-0.5, 200, "b"), (-1.0, 100, "a")])
-
-    def test_health_history_ranks_by_24_hour_success_rate_then_average_latency(self):
-        self._write_inputs()
-        with open("source_registry.json", encoding="utf-8") as stream:
-            registry = json.load(stream)
-        for record in registry["cms_apis"]:
-            record["last_checked_at"] = (self.now - timedelta(hours=25)).isoformat()
-        with open("source_registry.json", "w", encoding="utf-8") as stream:
-            json.dump(registry, stream)
-
-        cms0 = "https://cms0.example/api.php/provide/vod"
-        cms1 = "https://cms1.example/api.php/provide/vod"
-        history = {"observations": {
-            cms0: [
-                {"checked_at": (self.now - timedelta(hours=1)).isoformat(), "success": False, "latency_ms": 0},
-                {"checked_at": (self.now - timedelta(hours=2)).isoformat(), "success": True, "latency_ms": 100},
-            ],
-            cms1: [
-                {"checked_at": (self.now - timedelta(hours=1)).isoformat(), "success": True, "latency_ms": 20},
-                {"checked_at": (self.now - timedelta(hours=2)).isoformat(), "success": True, "latency_ms": 30},
-                {"checked_at": (self.now - timedelta(hours=25)).isoformat(), "success": False, "latency_ms": 0},
-            ],
-        }}
-        with open("mytv_health.json", "w", encoding="utf-8") as stream:
-            json.dump(history, stream)
-
-        def fake_probe(api, timeout):
-            return api, True, 500 if api == cms0 else (10 if api == cms1 else 100)
-
-        with mock.patch.object(mytv, "_probe_api", side_effect=fake_probe):
-            payload = mytv.generate_mytv_config(
-                registry_path="source_registry.json",
-                tvbox_path="tvbox.json",
-                output_path="mytv.json",
+                report_path="mytv_report.json",
                 health_path="mytv_health.json",
                 now=self.now,
             )
 
-        apis = [site["api"] for site in payload["sites"]]
-        self.assertLess(apis.index(cms1), apis.index(cms0))
-        self.assertLess(apis.index(cms1), apis.index("https://cms2.example/api.php/provide/vod"))
-        with open("mytv_health.json", encoding="utf-8") as stream:
+        self.assertEqual(set(payload), {"lives", "sites"})
+        self.assertEqual(payload["lives"], [mytv.LIVE_URL])
+        self.assertEqual(len(payload["sites"]), 12)
+        self.assertTrue(all("[高清]" not in site["name"] and "极速" not in site["name"] for site in payload["sites"]))
+        self.assertEqual(report["summary"]["client_schedule"], {"total": 12, "started": 12})
+        self.assertIn("duplicate_library", report["exclusion_counts"])
+        for path in ("mytv.json", "mytv_report.json"):
+            raw = self._read_bytes(path)
+            self.assertFalse(raw.startswith(b"\xef\xbb\xbf"))
+            self.assertTrue(raw.lstrip().startswith(b"{"))
+            self.assertLessEqual(len(raw), mytv.MAX_OUTPUT_BYTES if path == "mytv.json" else 200_000)
+        with open("mytv.json", encoding="utf-8") as stream:
             saved = json.load(stream)
-        self.assertNotIn(
-            (self.now - timedelta(hours=25)).isoformat(),
-            [entry["checked_at"] for entries in saved["observations"].values() for entry in entries],
-        )
+        self.assertNotIn("mytv_order", saved)
+        self.assertNotIn("do-not-copy", json.dumps(saved))
 
-    def test_mytv_order_validation_and_duplicate_names(self):
+    def test_probe_uses_client_search_shape_and_real_keyword_match(self):
+        candidate = {
+            "api": "https://cms.example/api.php/provide/vod",
+            "source_index": 0,
+        }
+        requested = []
+
+        def fake_request(api, keyword, action="videolist"):
+            requested.append((api, keyword, action))
+            if keyword == mytv.NEGATIVE_KEYWORD:
+                return {"ok": True, "items": [], "latency_ms": 20}
+            match = keyword in ("庆余年", "流浪地球", "matrix")
+            return {
+                "ok": True,
+                "items": [{"vod_id": "1", "vod_name": keyword if match else "其他内容"}],
+                "latency_ms": 30,
+            }
+
+        with mock.patch.object(mytv, "_request_search", side_effect=fake_request):
+            result = mytv._probe_candidate(candidate)
+
+        self.assertEqual([item[1] for item in requested], [term for term, _ in mytv.POSITIVE_KEYWORDS] + [mytv.NEGATIVE_KEYWORD])
+        self.assertTrue(all(item[2] == "videolist" for item in requested))
+        self.assertEqual(result["matched_keywords"], ["庆余年", "流浪地球", "matrix"])
+        self.assertEqual(result["keyword_hit_rate"], 0.6)
+        self.assertEqual(mytv._build_search_url(candidate["api"], "流浪地球"), candidate["api"] + "?ac=videolist&wd=%E6%B5%81%E6%B5%AA%E5%9C%B0%E7%90%83&pg=1")
+
+    def test_deduplicates_by_fingerprint_host_and_scheme_preference(self):
+        records = [
+            {"type": 1, "key": "old", "name": "Old", "api": "http://one.example/api", "fingerprint": "same", "latency": 50},
+            {"type": 1, "key": "secure", "name": "Secure", "api": "https://mirror.invalid/provide", "fingerprint": "same", "latency": 900},
+            {"type": 1, "key": "path", "name": "Path duplicate", "api": "https://one.example/other", "latency": 10},
+            {"type": 1, "key": "spider", "name": "Spider", "api": "https://spider.example/api", "spider": "x"},
+            {"type": 1, "key": "jar", "name": "Jar", "api": "https://jar.example/api", "jar": ""},
+        ]
+        candidates, excluded = mytv.collect_candidates(
+            {"cms_apis": records}, {}, self.now
+        )
+        self.assertEqual({candidate["api"] for candidate in candidates}, {"https://one.example/other"})
+        self.assertEqual(sum(item["reason"] == "duplicate_library" for item in excluded), 2)
+        self.assertEqual(sum(item["reason"] == "hard_failure" for item in excluded), 2)
+
+    def test_filters_hidden_invalid_and_script_candidates(self):
+        records = [
+            {"type": 0, "api": "https://xml.example/api"},
+            {"type": 3, "api": "https://spider.example/api"},
+            {"type": 4, "api": "https://custom.example/api"},
+            {"type": 1, "api": "https://hidden.example/api", "searchable": 0},
+            {"type": 1, "api": "https://hide.example/api", "hide": "1"},
+            {"type": 1, "api": "https://script.example/rule.js"},
+            {"type": 1, "api": "/relative/api"},
+        ]
+        candidates, excluded = mytv.collect_candidates({"cms_apis": records}, {}, self.now)
+        self.assertEqual(candidates, [])
+        self.assertEqual(len(excluded), len(records))
+
+    def test_search_disabled_ignore_keyword_and_adult_need_their_required_evidence(self):
+        candidate = {"api": "https://cms.example/api"}
+
+        def empty(_api, keyword, action="videolist"):
+            if keyword == mytv.NEGATIVE_KEYWORD:
+                return {"ok": True, "items": [], "latency_ms": 10}
+            return {"ok": True, "items": [], "latency_ms": 10}
+
+        with mock.patch.object(mytv, "_request_search", side_effect=empty):
+            self.assertEqual(mytv._probe_candidate(candidate)["reason"], "search_disabled")
+
+        def ignores(_api, keyword, action="videolist"):
+            return {"ok": True, "items": [{"vod_name": "unrelated"}] * 5, "latency_ms": 10}
+
+        with mock.patch.object(mytv, "_request_search", side_effect=ignores):
+            self.assertEqual(mytv._probe_candidate(candidate)["reason"], "ignores_keyword")
+
+        def adult(_api, keyword, action="videolist"):
+            if keyword in ("庆余年", "流浪地球"):
+                return {
+                    "ok": True,
+                    "items": [{"vod_name": "成人无码影片", "vod_remarks": "成人内容"}] * 5,
+                    "latency_ms": 10,
+                }
+            return {"ok": True, "items": [], "latency_ms": 10}
+
+        with mock.patch.object(mytv, "_request_search", side_effect=adult):
+            result = mytv._probe_candidate(candidate)
+        self.assertEqual(result["reason"], "adult_content")
+        self.assertTrue(result["adult_evidence"]["dual_evidence"])
+
+    def test_adult_category_alone_does_not_exclude_a_real_title_match(self):
+        candidate = {"api": "https://cms.example/api"}
+
+        def real_match(_api, keyword, action="videolist"):
+            if keyword == mytv.NEGATIVE_KEYWORD:
+                return {"ok": True, "items": [], "latency_ms": 10}
+            return {
+                "ok": True,
+                "items": [{"vod_name": keyword, "vod_remarks": "剧情"}],
+                "latency_ms": 10,
+            }
+
+        with mock.patch.object(mytv, "_request_search", side_effect=real_match):
+            result = mytv._probe_candidate(candidate)
+        self.assertEqual(result["reason"], "")
+
+    def test_dispatch_simulation_trims_to_all_interfaces_started_before_budget(self):
+        self.assertEqual(mytv.simulate_client_dispatch(12), {"total": 12, "started": 12})
+        self.assertEqual(mytv.simulate_client_dispatch(13), {"total": 13, "started": 12})
+
+    def test_probe_worker_count_is_capped_at_six(self):
         self._write_inputs()
-        with open("source_registry.json", encoding="utf-8") as stream:
-            registry = json.load(stream)
-        registry["cms_apis"][1]["name"] = registry["cms_apis"][0]["name"]
-        with open("source_registry.json", "w", encoding="utf-8") as stream:
-            json.dump(registry, stream)
-        with mock.patch.object(
-            mytv, "_probe_api", side_effect=lambda api, timeout: (api, True, 10)
-        ):
-            payload = mytv.generate_mytv_config(
+        active = 0
+        maximum_active = 0
+        lock = threading.Lock()
+
+        def tracked_probe(candidate):
+            nonlocal active, maximum_active
+            with lock:
+                active += 1
+                maximum_active = max(maximum_active, active)
+            time.sleep(0.005)
+            result = self._successful_probe(candidate)
+            with lock:
+                active -= 1
+            return result
+
+        with mock.patch.object(mytv, "_probe_candidate", side_effect=tracked_probe):
+            mytv.generate_mytv_config(
                 registry_path="source_registry.json",
                 tvbox_path="tvbox.json",
                 output_path="mytv.json",
+                report_path="mytv_report.json",
+                health_path="mytv_health.json",
                 now=self.now,
+                workers=99,
             )
-        self.assertEqual(payload["mytv_order"], [site["name"] for site in payload["sites"]])
-        invalid = dict(payload)
-        invalid["mytv_order"] = list(reversed(payload["mytv_order"]))
-        with self.assertRaisesRegex(ValueError, "mytv_order"):
-            mytv.validate_mytv_config(invalid)
+        self.assertLessEqual(maximum_active, 6)
 
-    def test_oversized_utf8_output_preserves_existing_file(self):
-        self._write_inputs()
-        with open("source_registry.json", encoding="utf-8") as stream:
-            registry = json.load(stream)
-        registry["cms_apis"][0]["ext"] = "x" * mytv.MAX_OUTPUT_BYTES
-        with open("source_registry.json", "w", encoding="utf-8") as stream:
-            json.dump(registry, stream)
-        previous = b'{"previous":true}\n'
+    def test_health_keeps_fourteen_days_and_materializes_daily_unavailable_streak(self):
+        history = {"observations": {"https://cms.example/api": []}}
+        api_entries = history["observations"]["https://cms.example/api"]
+        for days_ago in (0, 1, 2):
+            api_entries.append(
+                {
+                    "checked_at": (self.now - timedelta(days=days_ago)).isoformat(),
+                    "success": False,
+                    "latency_ms": 0,
+                }
+            )
+        api_entries.append(
+            {
+                "checked_at": (self.now - timedelta(days=16)).isoformat(),
+                "success": True,
+                "latency_ms": 100,
+            }
+        )
+        saved = mytv._prune_and_materialize_health(history, self.now)
+        self.assertEqual(saved["streak_days"]["https://cms.example/api"], 3)
+        self.assertEqual(len(saved["observations"]["https://cms.example/api"]), 3)
+        api_entries.append(
+            {
+                "checked_at": (self.now - timedelta(days=1)).isoformat(),
+                "success": True,
+                "latency_ms": 90,
+            }
+        )
+        recovered = mytv._prune_and_materialize_health(history, self.now)
+        self.assertEqual(recovered["streak_days"]["https://cms.example/api"], 1)
+
+    def test_rank_validator_rejects_unsorted_and_missing_measurements(self):
+        with self.assertRaisesRegex(ValueError, "ordered"):
+            mytv.validate_ranked_order(
+                [
+                    {"score": 0.5, "latency_ms": 100, "source_index": 0},
+                    {"score": 0.9, "latency_ms": 100, "source_index": 1},
+                ]
+            )
+        with self.assertRaisesRegex(ValueError, "missing measured"):
+            mytv.validate_ranked_order([{"score": 0.5}])
+
+    def test_generation_failure_preserves_config_and_report(self):
+        self._write_inputs(count=7)
+        old_config = b'{"previous":"config"}\n'
+        old_report = b'{"previous":"report"}\n'
         with open("mytv.json", "wb") as stream:
-            stream.write(previous)
-        with mock.patch.object(
-            mytv, "_probe_api", side_effect=lambda api, timeout: (api, True, 10)
-        ):
-            with self.assertRaisesRegex(ValueError, "maximum"):
+            stream.write(old_config)
+        with open("mytv_report.json", "wb") as stream:
+            stream.write(old_report)
+        with mock.patch.object(mytv, "_probe_candidate", side_effect=self._successful_probe):
+            with self.assertRaisesRegex(ValueError, "at least 8"):
                 mytv.generate_mytv_config(
                     registry_path="source_registry.json",
                     tvbox_path="tvbox.json",
                     output_path="mytv.json",
+                    report_path="mytv_report.json",
+                    health_path="mytv_health.json",
                     now=self.now,
                 )
+        self.assertEqual(self._read_bytes("mytv.json"), old_config)
+        self.assertEqual(self._read_bytes("mytv_report.json"), old_report)
+
+    def test_output_pair_rolls_back_if_report_replace_fails(self):
+        original_config = b'{"old":"config"}\n'
+        original_report = b'{"old":"report"}\n'
+        with open("mytv.json", "wb") as stream:
+            stream.write(original_config)
+        with open("mytv_report.json", "wb") as stream:
+            stream.write(original_report)
+        real_replace = os.replace
+
+        def replace(source, destination):
+            if os.path.abspath(destination) == os.path.abspath("mytv_report.json"):
+                raise OSError("report replace failed")
+            return real_replace(source, destination)
+
+        config = {"lives": [mytv.LIVE_URL], "sites": [
+            {"key": str(index), "name": "same", "type": 1, "api": f"https://cms{index}.example/api", "searchable": 1}
+            for index in range(mytv.MIN_SITES)
+        ]}
+        report = {"summary": {}, "exclusion_counts": {}, "sites": []}
+        with mock.patch.object(mytv.os, "replace", side_effect=replace):
+            with self.assertRaisesRegex(OSError, "report replace failed"):
+                mytv._atomic_write_outputs(
+                    [
+                        ("mytv.json", mytv._render_json(config, mytv.validate_mytv_config), mytv.validate_mytv_config),
+                        ("mytv_report.json", mytv._render_json(report, mytv.validate_report), mytv.validate_report),
+                    ]
+                )
         with open("mytv.json", "rb") as stream:
-            self.assertEqual(stream.read(), previous)
+            self.assertEqual(stream.read(), original_config)
+        with open("mytv_report.json", "rb") as stream:
+            self.assertEqual(stream.read(), original_report)
 
 
 if __name__ == "__main__":

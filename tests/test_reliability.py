@@ -8,6 +8,7 @@ import urllib.parse
 from unittest import mock
 
 from core import artifacts, builder, live, utils, vod
+import update_sources
 
 
 class ReliabilityTests(unittest.TestCase):
@@ -227,6 +228,23 @@ class ReliabilityTests(unittest.TestCase):
         self.assertEqual(retired["lifecycle_state"], "retired")
         self.assertEqual(retired["retirement_reason"], "repeated_failures")
         self.assertEqual(retired["last_error_category"], "not_found")
+
+    def test_registry_updated_at_uses_utc_snapshot_time(self):
+        snapshot_at = "2026-12-24T11:00:00Z"
+        registry = {"live_sources": [], "vod_sources": [], "cms_apis": []}
+        vod.save_source_registry(
+            registry,
+            "20261224",
+            {"registry": {"file": "source_registry.json"}},
+            snapshot_at=snapshot_at,
+        )
+        self.assertEqual(registry["updated_at"], snapshot_at)
+
+    def test_unknown_site_latency_sorts_after_measured_latency(self):
+        self.assertGreater(
+            update_sources._extract_site_latency_ms({"name": "Unmeasured"}),
+            update_sources._extract_site_latency_ms({"name": "Measured (900ms)"}),
+        )
 
     def test_gitlab_discovery_selects_recent_projects_and_manifest_files(self):
         now = datetime.now(timezone.utc)

@@ -3,28 +3,55 @@ import http.client
 import json
 import os
 import re
+import socket
 import tempfile
 import time
-import urllib.error
 import urllib.parse
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 
 OUTPUT_PATH = "mytv.json"
+REPORT_PATH = "mytv_report.json"
 HEALTH_PATH = "mytv_health.json"
 REGISTRY_PATH = "source_registry.json"
 TVBOX_PATH = "tvbox.json"
 LIVE_URL = "https://tv.hmz0123.eu.cc/tvbox_live.txt"
-MIN_SITES = 20
-MAX_SITES = 40
+MIN_SITES = 8
+MAX_SITES = 20
+MAX_CANDIDATES = 40
 MAX_OUTPUT_BYTES = 40 * 1024
-REQUEST_TIMEOUT = 5
-MAX_WORKERS = 20
+CONNECT_TIMEOUT = 5
+READ_TIMEOUT = 10
+MAX_WORKERS = 6
+SCHEDULER_BUDGET_SECONDS = 10
+POSITIVE_KEYWORDS = (
+    ("庆余年", ("庆余年",)),
+    ("流浪地球", ("流浪地球",)),
+    ("霸王别姬", ("霸王别姬",)),
+    ("matrix", ("matrix", "黑客帝国")),
+    ("007", ("007", "邦德", "詹姆斯邦德")),
+)
+NEGATIVE_KEYWORD = "zzz不存在片名9987"
+USER_AGENT = (
+    "Mozilla/5.0 (Linux; Android 11; Android TV) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+)
+UNSUPPORTED_RE = re.compile(r"暂不支持|not\s+support|不支持搜索", re.IGNORECASE)
+ADULT_RE = re.compile(
+    r"伦理片|成人电影|成人影片|成人视频|情色|无码|性交|自慰|三级|"
+    r"\b(?:av|porn|xxx)\b|18\+",
+    re.IGNORECASE,
+)
 SECRET_EXT_RE = re.compile(
     r"""(?:token|cookie|password|secret|auth(?:orization)?|"""
     r"""access[_-]?key|api[_-]?key|private[_-]?key)\s*["']?\s*[:=]""",
+    re.IGNORECASE,
+)
+QUALITY_TAG_RE = re.compile(
+    r"\[[^\]]*(?:\d+\s*(?:kb/s|mb/s|ms)|稳|高清|极速|高速|低延迟|秒开)[^\]]*\]"
+    r"|【[^】]*(?:\d+\s*(?:kb/s|mb/s|ms)|稳|高清|极速|高速|低延迟|秒开)[^】]*】"
+    r"|[（(]\s*\d{1,4}\s*ms\s*[）)]",
     re.IGNORECASE,
 )
 
@@ -45,9 +72,8 @@ def _parse_timestamp(value):
 
 
 def normalize_api_url(value):
-    raw = str(value or "").strip()
     try:
-        parts = urllib.parse.urlsplit(raw)
+        parts = urllib.parse.urlsplit(str(value or "").strip())
         if parts.scheme.lower() not in ("http", "https") or not parts.hostname:
             return ""
         if parts.username is not None or parts.password is not None:
@@ -55,7 +81,6 @@ def normalize_api_url(value):
         port = parts.port
     except ValueError:
         return ""
-
     try:
         host = parts.hostname.encode("idna").decode("ascii").lower()
     except UnicodeError:
@@ -67,13 +92,13 @@ def normalize_api_url(value):
         or (parts.scheme.lower() == "https" and port == 443)
     ):
         host = f"{host}:{port}"
-
     path = (parts.path or "/").rstrip("/") or "/"
-    lower_path = path.lower()
-    path_segments = lower_path.split("/")
-    if "csp_" in raw.lower() or any(
-        segment.endswith((".js", ".py")) for segment in path_segments
-    ) or "drpy" in lower_path:
+    path_segments = path.lower().split("/")
+    if (
+        "csp_" in str(value).lower()
+        or any(segment.endswith((".js", ".py")) for segment in path_segments)
+        or "drpy" in path.lower()
+    ):
         return ""
     return urllib.parse.urlunsplit((parts.scheme.lower(), host, path, "", ""))
 
@@ -90,9 +115,7 @@ def _is_zero(value):
 
 
 def _is_nonzero(value):
-    if value is None:
-        return False
-    if not str(value).strip():
+    if value is None or not str(value).strip():
         return False
     if isinstance(value, bool):
         return value
@@ -102,46 +125,48 @@ def _is_nonzero(value):
         return True
 
 
-def _candidate_from_record(record, now):
+def _site_latency_ms(record):
+    for field in ("_seg_ttfb_ms", "_latency", "_src_latency", "latency"):
+        value = record.get(field)
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
+            if 0 < value < 9000:
+                return float(value)
+    match = re.search(r"\((\d{1,4})\s*ms\)", str(record.get("name", "")))
+    return float(match.group(1)) if match else None
+
+
+def _clean_site_name(value):
+    name = QUALITY_TAG_RE.sub("", str(value or ""))
+    name = re.sub(r"\s+", " ", name).strip(" \t|┃⚡🎥")
+    return name or "CMS"
+
+
+def _candidate_from_record(record, now, source_index):
     if not isinstance(record, dict):
-        return None
+        return None, "hard_failure"
     site_type = record.get("type")
     if site_type is not None and (
         isinstance(site_type, bool) or str(site_type).strip() not in ("1", "1.0")
     ):
-        return None
+        return None, "hard_failure"
+    if "spider" in record or "jar" in record:
+        return None, "hard_failure"
     if _is_zero(record.get("searchable")) or _is_nonzero(record.get("hide")):
-        return None
-
+        return None, "hard_failure"
     api = normalize_api_url(record.get("api"))
     if not api:
-        return None
+        return None, "hard_failure"
 
     last_checked = _parse_timestamp(record.get("last_checked_at"))
-    if last_checked is None:
-        last_checked = _parse_timestamp(record.get("last_ok_at"))
-    checked_recently = bool(
+    previous_success = bool(
         last_checked
-        and timedelta(0) <= now - last_checked <= timedelta(hours=24)
+        and timedelta(days=14) >= now - last_checked >= timedelta(0)
+        and record.get("last_result") == "valid"
     )
-    last_result = record.get("last_result")
-    if not last_result and record.get("last_ok_at"):
-        last_result = "valid"
-    previous_success = bool(checked_recently and last_result == "valid")
-    try:
-        previous_latency = max(0, int(float(record.get("latency", 0) or 0)))
-    except (TypeError, ValueError):
-        previous_latency = 0
-
     try:
         health_score = float(record.get("health_score", 0) or 0)
     except (TypeError, ValueError):
         health_score = 0.0
-    try:
-        fail_streak = max(0, int(record.get("fail_streak", 0) or 0))
-    except (TypeError, ValueError):
-        fail_streak = 0
-
     raw_ext = record.get("ext")
     ext = (
         raw_ext.strip()
@@ -150,30 +175,42 @@ def _candidate_from_record(record, now):
         and not SECRET_EXT_RE.search(raw_ext)
         else ""
     )
-
     return {
         "api": api,
         "key": str(record.get("key") or "").strip(),
-        "name": str(record.get("name") or "").strip(),
+        "name": _clean_site_name(record.get("name")),
         "ext": ext,
+        "fingerprint": str(record.get("fingerprint") or "").strip().lower(),
         "health_score": health_score,
-        "fail_streak": fail_streak,
-        "checked_recently": checked_recently,
+        "latency_ms": _site_latency_ms(record),
         "previous_success": previous_success,
-        "previous_latency": previous_latency if previous_success else 0,
-        "last_checked": last_checked,
-    }
+        "source_index": source_index,
+    }, ""
 
 
-def _candidate_health_rank(candidate):
+def _host_group_key(api):
+    parts = urllib.parse.urlsplit(api)
+    host = (parts.hostname or "").lower().strip(".")
+    host = re.sub(r"^(?:www|m|api|cj|caiji|collect|cms|vod|vip|json|xml|v\d+)[.-]+", "", host)
+    labels = host.split(".")
+    compound_suffixes = {"com.cn", "net.cn", "org.cn", "co.uk", "com.au", "co.jp"}
+    suffix = ".".join(labels[-2:])
+    if suffix in compound_suffixes and len(labels) >= 3:
+        host = labels[-3]
+    elif len(labels) >= 2 and not re.fullmatch(r"\d+", labels[-1]):
+        host = labels[-2]
+    if any(alias in host for alias in ("zuidazy", "zuida", "wsyzy")):
+        return "known-library:zuidazy"
+    return f"host:{host}"
+
+
+def _candidate_preference(candidate):
     return (
-        not candidate["checked_recently"],
-        not candidate["previous_success"],
+        candidate["api"].startswith("https://") is False,
+        candidate["latency_ms"] is None,
+        candidate["latency_ms"] if candidate["latency_ms"] is not None else float("inf"),
         -candidate["health_score"],
-        candidate["fail_streak"],
-        candidate["previous_latency"] or 10**9,
-        -(candidate["last_checked"].timestamp() if candidate["last_checked"] else 0),
-        candidate["api"],
+        candidate["source_index"],
     )
 
 
@@ -184,85 +221,360 @@ def collect_candidates(registry, tvbox, now):
     if isinstance(tvbox, dict) and isinstance(tvbox.get("sites"), list):
         records.extend(tvbox["sites"])
 
-    best_by_api = {}
-    for record in records:
-        candidate = _candidate_from_record(record, now)
-        if not candidate:
+    candidates, excluded = [], []
+    seen_apis = set()
+    for index, record in enumerate(records):
+        candidate, reason = _candidate_from_record(record, now, index)
+        if candidate is None:
+            excluded.append({"api": "", "reason": reason})
             continue
-        previous = best_by_api.get(candidate["api"])
-        if previous is None or _candidate_health_rank(candidate) < _candidate_health_rank(previous):
-            best_by_api[candidate["api"]] = candidate
-    return list(best_by_api.values())
+        if candidate["api"] in seen_apis:
+            excluded.append({"api": candidate["api"], "reason": "duplicate_library"})
+            continue
+        seen_apis.add(candidate["api"])
+        candidates.append(candidate)
+
+    parent = list(range(len(candidates)))
+
+    def find(index):
+        while parent[index] != index:
+            parent[index] = parent[parent[index]]
+            index = parent[index]
+        return index
+
+    def union(first, second):
+        root_first, root_second = find(first), find(second)
+        if root_first != root_second:
+            parent[root_second] = root_first
+
+    group_owner = {}
+    for index, candidate in enumerate(candidates):
+        keys = [_host_group_key(candidate["api"])]
+        if candidate["fingerprint"]:
+            keys.append(f"fingerprint:{candidate['fingerprint']}")
+        for key in keys:
+            if key in group_owner:
+                union(index, group_owner[key])
+            else:
+                group_owner[key] = index
+
+    groups = {}
+    for index, candidate in enumerate(candidates):
+        groups.setdefault(find(index), []).append(candidate)
+
+    deduped = []
+    for group in groups.values():
+        winner = min(group, key=_candidate_preference)
+        deduped.append(winner)
+        for duplicate in group:
+            if duplicate is not winner:
+                excluded.append(
+                    {
+                        "api": duplicate["api"],
+                        "reason": "duplicate_library",
+                        "duplicate_of": winner["api"],
+                    }
+                )
+    deduped.sort(
+        key=lambda item: (
+            not item["previous_success"],
+            item["latency_ms"] is None,
+            item["latency_ms"] if item["latency_ms"] is not None else float("inf"),
+            -item["health_score"],
+            item["source_index"],
+        )
+    )
+    for item in deduped[MAX_CANDIDATES:]:
+        excluded.append({"api": item["api"], "reason": "candidate_limit"})
+    return deduped[:MAX_CANDIDATES], excluded
 
 
-def _probe_api(api, timeout=REQUEST_TIMEOUT):
+def _fetch_json(url):
+    current_url = url
+    for redirect_count in range(4):
+        parts = urllib.parse.urlsplit(current_url)
+        if parts.scheme not in ("http", "https") or not parts.hostname:
+            raise ValueError("search endpoint redirected to an invalid URL")
+        connection_type = (
+            http.client.HTTPSConnection if parts.scheme == "https" else http.client.HTTPConnection
+        )
+        connection = connection_type(parts.hostname, parts.port, timeout=CONNECT_TIMEOUT)
+        target = urllib.parse.urlunsplit(("", "", parts.path or "/", parts.query, ""))
+        try:
+            connection.connect()
+            if connection.sock:
+                connection.sock.settimeout(READ_TIMEOUT)
+            connection.request(
+                "GET",
+                target,
+                headers={"User-Agent": USER_AGENT, "Accept": "application/json,text/plain,*/*"},
+            )
+            response = connection.getresponse()
+            if response.status in (301, 302, 303, 307, 308) and response.getheader("Location"):
+                if redirect_count == 3:
+                    raise ValueError("too many search endpoint redirects")
+                current_url = urllib.parse.urljoin(current_url, response.getheader("Location"))
+                continue
+            body = response.read(2 * 1024 * 1024 + 1)
+            if len(body) > 2 * 1024 * 1024:
+                raise ValueError("search response exceeded 2 MiB")
+            return response.status, body
+        finally:
+            connection.close()
+    raise ValueError("too many search endpoint redirects")
+
+
+def _build_search_url(api, keyword, action="videolist"):
     separator = "&" if "?" in api else "?"
-    probe_url = f"{api}{separator}ac=list&pg=1"
+    return f"{api}{separator}{urllib.parse.urlencode({'ac': action, 'wd': keyword, 'pg': 1})}"
+
+
+def _normalize_title(value):
+    return re.sub(r"[\W_]+", "", str(value or "").lower(), flags=re.UNICODE)
+
+
+def _request_search(api, keyword, action="videolist"):
     started = time.monotonic()
     try:
-        request = urllib.request.Request(
-            probe_url,
-            headers={"User-Agent": "okhttp/4.12.0", "Accept": "application/json,text/plain,*/*"},
-        )
-        with urllib.request.urlopen(request, timeout=timeout) as response:
-            if response.status != 200:
-                return api, False, 0
-            payload = json.loads(response.read().decode("utf-8-sig"))
-        items = payload.get("list") if isinstance(payload, dict) else None
-        has_real_item = isinstance(items, list) and any(
-            isinstance(item, dict)
-            and str(item.get("vod_id", "")).strip()
-            and str(item.get("vod_name", "")).strip()
-            for item in items
-        )
+        status, body = _fetch_json(_build_search_url(api, keyword, action))
         elapsed_ms = max(1, round((time.monotonic() - started) * 1000))
-        return api, bool(has_real_item), elapsed_ms if has_real_item else 0
+        text = body.decode("utf-8-sig", errors="replace")
+        if status != 200:
+            return {"ok": False, "error": f"http_{status}", "latency_ms": elapsed_ms}
+        if UNSUPPORTED_RE.search(text):
+            return {"ok": False, "unsupported": True, "latency_ms": elapsed_ms}
+        payload = json.loads(text)
+        items = payload.get("list") if isinstance(payload, dict) else None
+        if not isinstance(items, list):
+            return {"ok": False, "error": "invalid_response", "latency_ms": elapsed_ms}
+        return {"ok": True, "items": items, "latency_ms": elapsed_ms}
     except (
-        urllib.error.URLError,
+        OSError,
+        socket.timeout,
         http.client.HTTPException,
-        TimeoutError,
         ValueError,
         UnicodeDecodeError,
-        OSError,
-    ):
-        return api, False, 0
+    ) as exc:
+        return {"ok": False, "error": type(exc).__name__, "latency_ms": max(1, round((time.monotonic() - started) * 1000))}
 
 
-def _make_site(candidate):
-    api = candidate["api"]
-    key = candidate["key"]
-    if not key or key.lower().startswith("csp_"):
-        key = re.sub(r"[^A-Za-z0-9_-]+", "_", urllib.parse.urlsplit(api).netloc).strip("_")
-    site = {
-        "key": key,
-        "name": candidate["name"] or urllib.parse.urlsplit(api).hostname or key,
-        "type": 1,
-        "api": api,
-        "searchable": 1,
+def _item_matches(item, alternatives):
+    title = _normalize_title(item.get("vod_name", ""))
+    return bool(title) and any(_normalize_title(word) in title for word in alternatives)
+
+
+def _item_text(item):
+    return " ".join(
+        str(item.get(field) or "")
+        for field in ("vod_name", "vod_remarks", "vod_content", "vod_actor")
+    )
+
+
+def _probe_candidate(candidate, timeout=None):
+    results = []
+    latencies = []
+    unsupported = False
+    for keyword, alternatives in POSITIVE_KEYWORDS:
+        result = _request_search(candidate["api"], keyword)
+        results.append((keyword, alternatives, result))
+        latencies.append(result["latency_ms"])
+        if result.get("unsupported"):
+            unsupported = True
+            break
+    negative = None
+    if not unsupported:
+        negative = _request_search(candidate["api"], NEGATIVE_KEYWORD)
+        latencies.append(negative["latency_ms"])
+
+    positive_responses = [
+        (keyword, alternatives, result)
+        for keyword, alternatives, result in results
+        if result.get("ok")
+    ]
+    nonempty = [
+        (keyword, alternatives, result)
+        for keyword, alternatives, result in positive_responses
+        if result["items"]
+    ]
+    matched_terms = []
+    matched_items = []
+    adult_only_terms = 0
+    positive_items = []
+    for keyword, alternatives, result in positive_responses:
+        items = [item for item in result["items"] if isinstance(item, dict)]
+        positive_items.extend(items)
+        valid_matches = [
+            item for item in items
+            if _item_matches(item, alternatives) and not ADULT_RE.search(_item_text(item))
+        ]
+        if valid_matches:
+            matched_terms.append(keyword)
+            matched_items.extend(valid_matches)
+        if items and all(ADULT_RE.search(_item_text(item)) for item in items) and not valid_matches:
+            adult_only_terms += 1
+
+    adult_marked = sum(bool(ADULT_RE.search(_item_text(item))) for item in positive_items)
+    adult_prevalence = adult_marked / len(positive_items) if positive_items else 0.0
+    adult_evidence_a = bool(positive_items) and adult_prevalence >= 0.7
+    adult_evidence_b = adult_only_terms >= 2
+    hits = len(matched_terms)
+    search_success_rate = len(nonempty) / len(POSITIVE_KEYWORDS)
+    keyword_hit_rate = hits / len(POSITIVE_KEYWORDS)
+    all_positive_empty = len(results) == len(POSITIVE_KEYWORDS) and all(
+        result.get("ok") and not result["items"] for _, _, result in results
+    )
+    search_disabled = unsupported or all_positive_empty
+    negative_items = (
+        [item for item in negative.get("items", []) if isinstance(item, dict)]
+        if negative and negative.get("ok")
+        else []
+    )
+    ignores_keyword = len(negative_items) >= 5
+    all_probe_errors = not positive_responses
+    average_latency = (
+        sum(latencies) / len(latencies)
+        if latencies
+        else None
+    )
+    if ignores_keyword:
+        reason = "ignores_keyword"
+    elif search_disabled:
+        reason = "search_disabled"
+    elif adult_evidence_a and adult_evidence_b:
+        reason = "adult_content"
+    elif hits == 0 or all_probe_errors:
+        reason = "hard_failure"
+    else:
+        reason = ""
+    return {
+        "reason": reason,
+        "search_success_rate": search_success_rate,
+        "keyword_hit_rate": keyword_hit_rate,
+        "matched_keywords": matched_terms,
+        "positive_nonempty": len(nonempty),
+        "positive_total": len(POSITIVE_KEYWORDS),
+        "negative_result_count": len(negative_items),
+        "unsupported_message": unsupported,
+        "adult_evidence": {
+            "marked_item_ratio": round(adult_prevalence, 4),
+            "adult_only_keyword_count": adult_only_terms,
+            "dual_evidence": adult_evidence_a and adult_evidence_b,
+        },
+        "latency_ms": round(average_latency) if average_latency is not None else None,
+        "request_latency_ms": latencies,
+        "error_count": sum(not result.get("ok") for _, _, result in results),
+        "hit_count": len(matched_items),
     }
-    if candidate["ext"]:
-        site["ext"] = candidate["ext"]
-    return site
+
+
+def simulate_client_dispatch(site_count, concurrency=6, request_timeout=5, budget=10):
+    started = min(
+        site_count,
+        sum(
+            1
+            for index in range(site_count)
+            if (index // concurrency) * request_timeout < budget
+        ),
+    )
+    return {"total": site_count, "started": started}
+
+
+def validate_ranked_order(ranked):
+    for item in ranked:
+        if (
+            not isinstance(item.get("score"), (int, float))
+            or not isinstance(item.get("latency_ms"), (int, float))
+            or not isinstance(item.get("source_index"), int)
+        ):
+            raise ValueError("ranked interface is missing measured score data")
+    keys = [(-item["score"], item["source_index"]) for item in ranked]
+    if keys != sorted(keys):
+        raise ValueError("ranked interfaces are not ordered by measured search score")
+
+
+def _observation_history(value):
+    if not isinstance(value, dict):
+        return {"observations": {}, "streak_days": {}}
+    observations = value.get("observations", {})
+    if not isinstance(observations, dict):
+        raise ValueError("mytv health observations must be an object")
+    return {"observations": observations, "streak_days": value.get("streak_days", {})}
+
+
+def validate_health(value):
+    history = _observation_history(value)
+    if not isinstance(history["streak_days"], dict):
+        raise ValueError("mytv health streak_days must be an object")
+    for api, entries in history["observations"].items():
+        if normalize_api_url(api) != api or not isinstance(entries, list):
+            raise ValueError("mytv health history contains an invalid API")
+        for entry in entries:
+            if (
+                not isinstance(entry, dict)
+                or set(entry) != {"checked_at", "success", "latency_ms"}
+                or _parse_timestamp(entry.get("checked_at")) is None
+                or not isinstance(entry.get("success"), bool)
+                or not isinstance(entry.get("latency_ms"), int)
+                or isinstance(entry.get("latency_ms"), bool)
+                or entry["latency_ms"] < 0
+            ):
+                raise ValueError("mytv health history contains an invalid observation")
+    if any(
+        not isinstance(streak, int) or isinstance(streak, bool) or streak < 0
+        for streak in history["streak_days"].values()
+    ):
+        raise ValueError("mytv health contains an invalid unavailable streak")
+
+
+def _append_observation(history, api, checked_at, success, latency_ms):
+    entry = {
+        "checked_at": checked_at.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
+        "success": bool(success),
+        "latency_ms": int(latency_ms) if success else 0,
+    }
+    entries = history["observations"].setdefault(api, [])
+    if entry not in entries:
+        entries.append(entry)
+
+
+def _prune_and_materialize_health(history, now):
+    cutoff = now - timedelta(days=14)
+    observations = {}
+    streak_days = {}
+    for api, entries in history["observations"].items():
+        kept = []
+        daily = {}
+        for entry in entries:
+            checked_at = _parse_timestamp(entry.get("checked_at"))
+            if checked_at is None or checked_at < cutoff or checked_at > now:
+                continue
+            kept.append(entry)
+            day = checked_at.date()
+            daily.setdefault(day, []).append(entry)
+        if not kept:
+            continue
+        observations[api] = sorted(kept, key=lambda entry: entry["checked_at"])
+        streak = 0
+        day = now.date()
+        while day >= cutoff.date():
+            day_entries = daily.get(day)
+            if not day_entries or any(entry["success"] for entry in day_entries):
+                break
+            streak += 1
+            day -= timedelta(days=1)
+        streak_days[api] = streak
+    return {"observations": observations, "streak_days": streak_days}
 
 
 def validate_mytv_config(payload):
-    if not isinstance(payload, dict) or set(payload) != {"lives", "mytv_order", "sites"}:
-        raise ValueError("mytv.json must contain only lives, mytv_order, and sites")
+    if not isinstance(payload, dict) or set(payload) != {"lives", "sites"}:
+        raise ValueError("mytv.json must contain only lives and sites")
     if payload["lives"] != [LIVE_URL]:
         raise ValueError("mytv.json lives must contain the configured live playlist URL")
     sites = payload["sites"]
     if not isinstance(sites, list) or not MIN_SITES <= len(sites) <= MAX_SITES:
         raise ValueError(f"mytv.json must contain {MIN_SITES}-{MAX_SITES} sites")
-    order = payload["mytv_order"]
-    if (
-        not isinstance(order, list)
-        or len(order) != len(sites)
-        or order != [site.get("name") for site in sites if isinstance(site, dict)]
-        or not all(isinstance(name, str) for name in order)
-    ):
-        raise ValueError("mytv_order must exactly match the ordered site names")
-
-    seen_apis, seen_keys = set(), set()
+    seen_apis = set()
     for site in sites:
         if not isinstance(site, dict) or not set(site).issubset(
             {"key", "name", "type", "api", "searchable", "ext"}
@@ -290,126 +602,117 @@ def validate_mytv_config(payload):
         api = normalize_api_url(site["api"])
         if not api or api != site["api"] or api in seen_apis:
             raise ValueError("mytv.json contains an invalid, unnormalized, or duplicate API")
-        if not site["key"] or site["key"] in seen_keys:
-            raise ValueError("mytv.json contains an empty or duplicate site key")
         seen_apis.add(api)
-        seen_keys.add(site["key"])
 
 
-def _render_json(payload):
-    validate_mytv_config(payload)
+def validate_report(report):
+    if (
+        not isinstance(report, dict)
+        or not isinstance(report.get("sites"), list)
+        or not isinstance(report.get("exclusion_counts"), dict)
+        or not isinstance(report.get("summary"), dict)
+    ):
+        raise ValueError("mytv report has an invalid shape")
+
+
+def _render_json(payload, validator, max_bytes=None):
+    validator(payload)
     rendered = (json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
-    if len(rendered) > MAX_OUTPUT_BYTES:
-        raise ValueError(f"mytv.json is {len(rendered)} bytes; maximum is {MAX_OUTPUT_BYTES}")
+    if max_bytes is not None and len(rendered) > max_bytes:
+        raise ValueError(f"JSON output is {len(rendered)} bytes; maximum is {max_bytes}")
     return rendered
 
 
-def validate_probe_history(value):
-    if not isinstance(value, dict) or set(value) != {"observations"}:
-        raise ValueError("mytv health history has an invalid shape")
-    observations = value["observations"]
-    if not isinstance(observations, dict):
-        raise ValueError("mytv health observations must be an object")
-    for api, entries in observations.items():
-        if normalize_api_url(api) != api or not isinstance(entries, list):
-            raise ValueError("mytv health history contains an invalid API")
-        for entry in entries:
-            if (
-                not isinstance(entry, dict)
-                or set(entry) != {"checked_at", "success", "latency_ms"}
-                or _parse_timestamp(entry.get("checked_at")) is None
-                or not isinstance(entry.get("success"), bool)
-                or not isinstance(entry.get("latency_ms"), int)
-                or isinstance(entry.get("latency_ms"), bool)
-                or entry["latency_ms"] < 0
-            ):
-                raise ValueError("mytv health history contains an invalid observation")
-
-
-def validate_ranked_order(ranked):
-    keys = [(item[0], item[1], item[2]) for item in ranked]
-    if keys != sorted(keys):
-        raise ValueError("mytv_order is not sorted by 24-hour success rate and average latency")
-
-
-def _atomic_replace_json(path, rendered, validator, temp_prefix):
-    if os.path.exists(path):
-        with open(path, "rb") as stream:
-            if stream.read() == rendered:
-                return False
-
-    parent = os.path.dirname(os.path.abspath(path))
-    os.makedirs(parent, exist_ok=True)
-    fd, temp_path = tempfile.mkstemp(prefix=temp_prefix, dir=parent)
+def _atomic_write_outputs(entries):
+    staged = []
+    backups = {}
+    replaced = []
     try:
-        with os.fdopen(fd, "wb") as stream:
-            stream.write(rendered)
-            stream.flush()
-            os.fsync(stream.fileno())
-        with open(temp_path, "rb") as stream:
-            staged = json.loads(stream.read().decode("utf-8"))
-        validator(staged)
-        os.replace(temp_path, path)
+        for path, rendered, validator in entries:
+            parent = os.path.dirname(os.path.abspath(path))
+            os.makedirs(parent, exist_ok=True)
+            fd, temp_path = tempfile.mkstemp(prefix=".mytv-", dir=parent)
+            staged.append((path, temp_path))
+            with os.fdopen(fd, "wb") as stream:
+                stream.write(rendered)
+                stream.flush()
+                os.fsync(stream.fileno())
+            with open(temp_path, "rb") as stream:
+                parsed = json.loads(stream.read().decode("utf-8"))
+            validator(parsed)
+            if os.path.exists(path):
+                with open(path, "rb") as stream:
+                    backups[path] = stream.read()
+            else:
+                backups[path] = None
+
+        for path, temp_path in staged:
+            with open(temp_path, "rb") as stream:
+                staged_contents = stream.read()
+            if os.path.exists(path):
+                with open(path, "rb") as stream:
+                    if stream.read() == staged_contents:
+                        continue
+            os.replace(temp_path, path)
+            replaced.append(path)
+    except Exception:
+        for path in reversed(replaced):
+            previous = backups[path]
+            if previous is None:
+                try:
+                    os.remove(path)
+                except FileNotFoundError:
+                    pass
+            else:
+                restore_fd, restore_path = tempfile.mkstemp(prefix=".mytv-restore-", dir=os.path.dirname(os.path.abspath(path)))
+                with os.fdopen(restore_fd, "wb") as stream:
+                    stream.write(previous)
+                os.replace(restore_path, path)
+        raise
     finally:
-        if os.path.exists(temp_path):
-            os.remove(temp_path)
-    return True
+        for _, temp_path in staged:
+            try:
+                os.remove(temp_path)
+            except FileNotFoundError:
+                pass
 
 
-def _atomic_write(path, payload):
-    return _atomic_replace_json(path, _render_json(payload), validate_mytv_config, ".mytv-")
-
-
-def _append_observation(history, api, checked_at, success, latency_ms):
-    timestamp = checked_at.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
-    entry = {
-        "checked_at": timestamp,
-        "success": bool(success),
-        "latency_ms": int(latency_ms) if success else 0,
+def _make_site(candidate):
+    key = candidate["key"]
+    if not key or key.lower().startswith("csp_"):
+        key = re.sub(r"[^A-Za-z0-9_-]+", "_", urllib.parse.urlsplit(candidate["api"]).netloc).strip("_")
+    site = {
+        "key": key,
+        "name": candidate["name"],
+        "type": 1,
+        "api": candidate["api"],
+        "searchable": 1,
     }
-    entries = history.setdefault(api, [])
-    if entry not in entries:
-        entries.append(entry)
+    if candidate["ext"]:
+        site["ext"] = candidate["ext"]
+    return site
 
 
-def _load_probe_history(path):
-    if not os.path.exists(path):
-        return {"observations": {}}
-    with open(path, "r", encoding="utf-8") as stream:
-        history = json.load(stream)
-    validate_probe_history(history)
-    return history
-
-
-def _save_probe_history(path, history, now):
-    cutoff = now - timedelta(hours=24)
-    recent = {}
-    for api, entries in history["observations"].items():
-        kept = [
-            entry
-            for entry in entries
-            if (checked_at := _parse_timestamp(entry["checked_at"]))
-            and cutoff <= checked_at <= now
-        ]
-        if kept:
-            recent[api] = sorted(
-                kept,
-                key=lambda entry: (entry["checked_at"], entry["success"], entry["latency_ms"]),
-            )
-    payload = {"observations": recent}
-    validate_probe_history(payload)
-    rendered = (json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
-    _atomic_replace_json(path, rendered, validate_probe_history, ".mytv-health-")
-    return recent
+def _report_entry(candidate, decision, reason, probe=None, score=None, streak=0):
+    return {
+        "api": candidate["api"],
+        "name": candidate["name"],
+        "fingerprint": candidate["fingerprint"],
+        "decision": decision,
+        "exclusion_reason": reason,
+        "score": round(score, 6) if score is not None else None,
+        "search": probe,
+        "unavailable_streak_days": streak,
+    }
 
 
 def generate_mytv_config(
     registry_path=REGISTRY_PATH,
     tvbox_path=TVBOX_PATH,
     output_path=OUTPUT_PATH,
+    report_path=REPORT_PATH,
     health_path=HEALTH_PATH,
     now=None,
-    timeout=REQUEST_TIMEOUT,
     workers=MAX_WORKERS,
 ):
     now = now or datetime.now(timezone.utc)
@@ -422,97 +725,204 @@ def generate_mytv_config(
             tvbox = json.load(stream)
     except FileNotFoundError:
         tvbox = {}
-
-    candidates = collect_candidates(registry, tvbox, now)
+    candidates, excluded = collect_candidates(registry, tvbox, now)
     if not candidates:
         raise ValueError("no eligible HTTP(S) CMS JSON APIs were found")
 
-    history = _load_probe_history(health_path)
-    observations = history["observations"]
-    for candidate in candidates:
-        if candidate["checked_recently"] and candidate["last_checked"]:
-            _append_observation(
-                observations,
-                candidate["api"],
-                candidate["last_checked"],
-                candidate["previous_success"],
-                candidate["previous_latency"],
-            )
+    if os.path.exists(health_path):
+        with open(health_path, "r", encoding="utf-8") as stream:
+            history = _observation_history(json.load(stream))
+    else:
+        history = _observation_history({})
 
     def probe(candidate):
-        _, ok, latency = _probe_api(candidate["api"], timeout=timeout)
-        return candidate, ok, latency
+        try:
+            result = _probe_candidate(candidate)
+        except Exception as exc:
+            result = {
+                "reason": "hard_failure",
+                "search_success_rate": 0.0,
+                "keyword_hit_rate": 0.0,
+                "matched_keywords": [],
+                "positive_nonempty": 0,
+                "positive_total": len(POSITIVE_KEYWORDS),
+                "negative_result_count": 0,
+                "unsupported_message": False,
+                "adult_evidence": {"dual_evidence": False},
+                "latency_ms": None,
+                "request_latency_ms": [],
+                "error_count": len(POSITIVE_KEYWORDS) + 1,
+                "error": type(exc).__name__,
+            }
+        return candidate, result
 
-    with ThreadPoolExecutor(max_workers=max(1, int(workers))) as executor:
-        results = list(executor.map(probe, candidates))
-
-    for candidate, latest_ok, latest_latency in results:
-        _append_observation(
-            observations,
-            candidate["api"],
-            now,
-            latest_ok,
-            latest_latency,
-        )
-    observations = _save_probe_history(health_path, history, now)
+    with ThreadPoolExecutor(max_workers=max(1, min(int(workers), MAX_WORKERS))) as executor:
+        probed = list(executor.map(probe, candidates))
 
     ranked = []
-    for candidate, latest_ok, latest_latency in results:
-        if not latest_ok:
-            continue
-        recent_observations = observations.get(candidate["api"], [])
-        success_rate = sum(1 for item in recent_observations if item["success"]) / len(
-            recent_observations
+    report_sites = [
+        {
+            "api": item.get("api", ""),
+            "name": "",
+            "fingerprint": "",
+            "decision": "excluded",
+            "exclusion_reason": item["reason"],
+            "duplicate_of": item.get("duplicate_of", ""),
+            "score": None,
+            "search": None,
+            "unavailable_streak_days": 0,
+        }
+        for item in excluded
+    ]
+    for candidate, result in probed:
+        success = not result["reason"]
+        _append_observation(
+            history,
+            candidate["api"],
+            now,
+            success,
+            result["latency_ms"] or 0,
         )
-        successful_latencies = [
-            item["latency_ms"]
-            for item in recent_observations
-            if item["success"] and item["latency_ms"] > 0
-        ]
-        average_latency = sum(successful_latencies) / len(successful_latencies)
-        ranked.append(
-            (
-                -success_rate,
-                average_latency,
-                candidate["api"],
+        report_sites.append(
+            _report_entry(
                 candidate,
+                "excluded" if result["reason"] else "pending",
+                result["reason"],
+                result,
             )
         )
-
-    ranked.sort(key=lambda item: item[:3])
-    validate_ranked_order(ranked)
-    selected = [_make_site(item[3]) for item in ranked[:MAX_SITES]]
-    if not MIN_SITES <= len(selected) <= MAX_SITES:
-        raise ValueError(
-            f"only {len(selected)} APIs passed the latest HTTP 200/list probe "
-            f"({len(candidates)} eligible candidates; need {MIN_SITES}-{MAX_SITES})"
+        if result["reason"] or result["latency_ms"] is None:
+            continue
+        # Search availability leads; keyword coverage is next; latency only breaks the remaining budget tie.
+        score = (
+            0.50 * result["search_success_rate"]
+            + 0.30 * result["keyword_hit_rate"]
+            + 0.20 * (1 - min(result["latency_ms"], 3000) / 3000)
         )
+        ranked.append(
+            {
+                "score": score,
+                "latency_ms": result["latency_ms"],
+                "source_index": candidate["source_index"],
+                "candidate": candidate,
+                "probe": result,
+            }
+        )
+    ranked.sort(key=lambda item: (-item["score"], item["source_index"]))
+    validate_ranked_order(ranked)
+
+    health = _prune_and_materialize_health(history, now)
+    for report_item in report_sites:
+        streak = health["streak_days"].get(report_item["api"], 0)
+        report_item["unavailable_streak_days"] = streak
+        if report_item["decision"] == "pending" and streak >= 3:
+            report_item["exclusion_reason"] = "hard_failure"
+    qualified = []
+    for item in ranked:
+        streak = health["streak_days"].get(item["candidate"]["api"], 0)
+        qualified.append(item)
+
+    schedule_count = min(len(qualified), MAX_SITES)
+    while schedule_count:
+        schedule = simulate_client_dispatch(schedule_count)
+        if schedule["started"] == schedule["total"]:
+            break
+        schedule_count -= 1
+    selected = qualified[:schedule_count]
+    report_by_api = {
+        item["api"]: item
+        for item in report_sites
+        if item.get("api")
+    }
+    for item in selected:
+        report_item = report_by_api[item["candidate"]["api"]]
+        report_item.update(
+            {
+                "decision": "retained",
+                "exclusion_reason": "",
+                "score": round(item["score"], 6),
+                "search": item["probe"],
+                "unavailable_streak_days": health["streak_days"].get(item["candidate"]["api"], 0),
+            }
+        )
+    for item in qualified[schedule_count:]:
+        report_item = report_by_api[item["candidate"]["api"]]
+        report_item.update(
+            {
+                "decision": "excluded",
+                "exclusion_reason": "client_budget",
+                "score": round(item["score"], 6),
+                "search": item["probe"],
+            }
+        )
+        excluded.append({"api": item["candidate"]["api"], "reason": "client_budget"})
+    for candidate, result in probed:
+        if result["reason"]:
+            excluded.append({"api": candidate["api"], "reason": result["reason"]})
+    if len(selected) < MIN_SITES:
+        raise ValueError(
+            f"only {len(selected)} distinct searchable libraries passed; at least {MIN_SITES} required"
+        )
+    sites = [_make_site(item["candidate"]) for item in selected]
     used_keys = set()
-    for index, site in enumerate(selected, 1):
-        original_key = site["key"]
-        if original_key in used_keys:
-            suffix = hashlib.sha1(site["api"].encode("utf-8")).hexdigest()[:8]
-            site["key"] = f"{original_key}_{suffix}"
+    for index, site in enumerate(sites, 1):
+        if site["key"] in used_keys:
+            site["key"] = f"{site['key']}_{hashlib.sha1(site['api'].encode('utf-8')).hexdigest()[:8]}"
             if site["key"] in used_keys:
                 site["key"] = f"{site['key']}_{index}"
         used_keys.add(site["key"])
 
-    payload = {
-        "lives": [LIVE_URL],
-        "mytv_order": [site["name"] for site in selected],
-        "sites": selected,
+    payload = {"lives": [LIVE_URL], "sites": sites}
+    rendered_config = _render_json(payload, validate_mytv_config, MAX_OUTPUT_BYTES)
+    counts = {
+        reason: sum(item["reason"] == reason for item in excluded)
+        for reason in (
+            "hard_failure",
+            "search_disabled",
+            "ignores_keyword",
+            "adult_content",
+            "duplicate_library",
+            "client_budget",
+            "candidate_limit",
+        )
     }
-    validate_mytv_config(payload)
-    _atomic_write(output_path, payload)
-    print(f"Generated {output_path}: {len(selected)} recently verified CMS APIs")
-    return payload
+    report = {
+        "generated_at": now.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
+        "summary": {
+            "eligible_after_dedup": len(candidates),
+            "probed": len(probed),
+            "retained": len(sites),
+            "client_schedule": simulate_client_dispatch(len(sites)),
+            "keyword_hit_rate": round(
+                sum(item["probe"]["keyword_hit_rate"] for item in selected) / len(selected), 4
+            ),
+            "pinyin_initials": {
+                "measured": False,
+                "prior_observation": "0/40 (user-provided)",
+                "used_as_filter": False,
+            },
+        },
+        "exclusion_counts": counts,
+        "sites": report_sites,
+    }
+    rendered_report = _render_json(report, validate_report)
+    _atomic_write_outputs(
+        [
+            (output_path, rendered_config, validate_mytv_config),
+            (report_path, rendered_report, validate_report),
+            (health_path, _render_json(health, validate_health), validate_health),
+        ]
+    )
+    print(f"Generated {output_path}: {len(sites)} keyword-verified libraries")
+    print(f"Generated {report_path}: {len(report_sites)} probed or excluded records")
+    return payload, report
 
 
 def main():
     try:
         generate_mytv_config()
     except Exception as exc:
-        print(f"mytv.json generation failed; previous file was left unchanged: {exc}")
+        print(f"mytv generation failed; previous mytv.json and mytv_report.json were preserved: {exc}")
         raise
 
 
