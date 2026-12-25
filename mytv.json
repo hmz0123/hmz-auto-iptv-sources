@@ -4,38 +4,31 @@
   ],
   "sites": [
     {
-      "key": "tv_back-026_feifan",
-      "name": "🍀┃非凡┃资源·1号VIP源",
+      "key": "tv_back-026_JuLiang",
+      "name": "🍀┃巨量┃资源·1号VIP源",
       "type": 1,
-      "api": "http://ffzy5.tv/api.php/provide/vod",
+      "api": "https://api.juliang.live/api/provide/vod",
       "searchable": 1
     },
     {
-      "key": "大众-2",
-      "name": "大众",
+      "key": "非凡",
+      "name": "非凡┃影视",
       "type": 1,
-      "api": "https://cdn.dzzyapi.com/api.php/provide/vod",
+      "api": "http://cj.ffzyapi.com/api.php/provide/vod",
       "searchable": 1
     },
     {
-      "key": "电影天堂",
-      "name": "️天堂┃采集",
+      "key": "金鹰┃资源",
+      "name": "金鹰┃资源",
       "type": 1,
-      "api": "http://caiji.dyttzyapi.com/api.php/provide/vod/from/dyttm3u8/at/m3u8",
+      "api": "https://jyzyapi.com/provide/vod",
       "searchable": 1
     },
     {
-      "key": "zyz_iqiyizyapicom",
-      "name": "爱奇艺资源站",
+      "key": "api_guangsuapi_com",
+      "name": "❤光速资源",
       "type": 1,
-      "api": "https://iqiyizyapi.com/api.php/provide/vod",
-      "searchable": 1
-    },
-    {
-      "key": "ikunzyapi_com",
-      "name": "❤ikun资源",
-      "type": 1,
-      "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json",
+      "api": "https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8",
       "searchable": 1
     },
     {
@@ -53,10 +46,10 @@
       "searchable": 1
     },
     {
-      "key": "zyz_fhapi9com",
-      "name": "番号资源站",
+      "key": "disc_166",
+      "name": "发现站_166",
       "type": 1,
-      "api": "http://fhapi9.com/api.php/provide/vod",
+      "api": "https://api.zeqaht.com/api.php/provide/vod",
       "searchable": 1
     },
     {
@@ -67,24 +60,31 @@
       "searchable": 1
     },
     {
+      "key": "opentv_vod_8245528581",
+      "name": "木吉资源",
+      "type": 1,
+      "api": "https://mujiziyuan00.com/api.php/provide/vod",
+      "searchable": 1
+    },
+    {
+      "key": "大众-2",
+      "name": "大众",
+      "type": 1,
+      "api": "https://cdn.dzzyapi.com/api.php/provide/vod",
+      "searchable": 1
+    },
+    {
+      "key": "zyz_apidouapicc",
+      "name": "豆豆资源站",
+      "type": 1,
+      "api": "https://api.douapi.cc/api.php/provide/vod",
+      "searchable": 1
+    },
+    {
       "key": "zyz_lbapi9com",
       "name": "乐播资源站",
       "type": 1,
       "api": "https://lbapi9.com/api.php/provide/vod",
-      "searchable": 1
-    },
-    {
-      "key": "zyz_apiyutucom",
-      "name": "玉兔资源站",
-      "type": 1,
-      "api": "https://apiyutu.com/api.php/provide/vod",
-      "searchable": 1
-    },
-    {
-      "key": "zyz_91mdme",
-      "name": "麻豆资源站",
-      "type": 1,
-      "api": "https://91md.me/api.php/provide/vod",
       "searchable": 1
     }
   ]
