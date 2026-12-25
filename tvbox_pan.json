@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-24 20:36:30 北京时间",
+  "updated_at": "2026-12-25 08:17:50 北京时间",
   "spider": "./custom_spider.jar;md5;c3cb82644e213d29305416632f39b6a9",
   "wallpaper": "https://eees.cc",
   "lives": [
     {
       "name": "自动测速精选直播",
       "type": 0,
-      "url": "./tvbox_live.txt?v=20261224",
+      "url": "./tvbox_live.txt?v=20261225",
       "playerType": 2,
       "ua": "okhttp/3.15",
       "epg": "https://epg.112114.xyz/",
@@ -18,45 +18,70 @@
       "key": "hmz_home_hub",
       "name": "🎬今日热播·点击全网搜源",
       "type": 1,
-      "api": "https://gh-proxy.org/https://raw.githubusercontent.com/hmz0123/hmz-auto-iptv-sources/main/home.json?v=20261224",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/hmz0123/hmz-auto-iptv-sources/main/home.json?v=20261225",
       "searchable": 0,
       "quickSearch": 1,
       "filterable": 0,
       "changeable": 0
     },
     {
-      "key": "暴风采集",
-      "name": "🔍网盘片库·片库精选·🌪️暴风影音",
+      "key": "bfzy",
+      "name": "🔍网盘片库·片库精选·暴风资源",
       "type": 1,
-      "api": "https://app.bfzyapi.com/api.php/provide/vod/",
-      "playUrl": "",
-      "categories": [
-        "国产剧",
-        "国产动漫",
-        "动作片",
-        "科幻片",
-        "剧情片",
-        "喜剧片",
-        "爱情片",
-        "恐怖片",
-        "战争片",
-        "香港剧",
-        "台湾剧",
-        "日本剧",
-        "欧美剧",
-        "泰国剧",
-        "日本动漫",
-        "综艺频道",
-        "大陆综艺",
-        "港台综艺",
-        "日本综艺",
-        "新马泰综艺",
-        "纪录片"
-      ],
-      "ext": "",
+      "api": "https://bfzyapi.com/api.php/provide/vod/",
       "searchable": 1,
       "quickSearch": 1,
-      "filterable": 1
+      "filterable": 1,
+      "categories": [
+        "电影片",
+        "动作片",
+        "喜剧片",
+        "恐怖片",
+        "科幻片",
+        "爱情片",
+        "剧情片",
+        "战争片",
+        "纪录片",
+        "理论片",
+        "连续剧",
+        "国产剧",
+        "欧美剧",
+        "香港剧",
+        "韩国剧",
+        "台湾剧",
+        "日本剧",
+        "海外剧",
+        "泰国剧",
+        "动漫片",
+        "国产动漫",
+        "日韩动漫",
+        "欧美动漫",
+        "港台动漫",
+        "海外动漫",
+        "综艺片",
+        "大陆综艺",
+        "港台综艺",
+        "日韩综艺",
+        "欧美综艺",
+        "动画片",
+        "电影解说",
+        "预告片",
+        "体育赛事",
+        "足球",
+        "篮球",
+        "网球",
+        "斯诺克",
+        "短剧大全",
+        "重生民国",
+        "穿越年代",
+        "现代言情",
+        "反转爽文",
+        "女恋总裁",
+        "闪婚离婚",
+        "都市脑洞",
+        "古装仙侠",
+        "AI漫剧"
+      ]
     },
     {
       "key": "Wogg",
@@ -91,26 +116,15 @@
       "ext": "https://www.libvio.pw/"
     },
     {
-      "key": "Lib",
-      "name": "🌟立播",
+      "key": "csp_WoGG1",
+      "name": "💖玩偶影视4K-备1",
       "type": 3,
-      "api": "csp_Libvio",
+      "api": "csp_Wogg",
       "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "ext": "{\"Cloud-drive\": \"tvfan/Cloud-drive.txt\", \"from\": \"4k|auto\"}",
-      "jar": "./jars/6c4ab3a9d232.jar;md5;6c4ab3a9d232164c75534f9060506ee5"
-    },
-    {
-      "key": "玩偶",
-      "name": "👽玩偶哥哥┃4K弹幕",
-      "type": 3,
-      "api": "csp_WoGG",
-      "searchable": 1,
-      "quickSearch": 1,
       "changeable": 0,
-      "ext": "{\"Cloud-drive\": \"tvfan/Cloud-drive.txt\", \"from\": \"4k|auto\", \"siteUrl\": \"https://www.wogg.net/\", \"danMu\": \"弹\"}",
-      "jar": "./jars/6c4ab3a9d232.jar;md5;6c4ab3a9d232164c75534f9060506ee5"
+      "ext": "{\"token\": \"影視天下第一\", \"filter\": \"https://gh-proxy.com/https://raw.githubusercontent.com/FongMi/CatVodSpider/main/json/wogg.json\", \"Cloud-drive\": \"tvfan/Cloud-drive.txt\"}",
+      "jar": "./jars/c3cb82644e21.jar;md5;c3cb82644e213d29305416632f39b6a9",
+      "quickSearch": 1
     },
     {
       "key": "AiNewLibvio",
@@ -124,7 +138,7 @@
       "ext": ""
     },
     {
-      "key": "wex_玩偶",
+      "key": "玩偶",
       "name": "💓‍玩偶┃4K💓‍",
       "type": 3,
       "api": "csp_AiNewWoggGuard",
@@ -157,6 +171,28 @@
       "ext": ""
     },
     {
+      "key": "Lib",
+      "name": "🌟┃Lib",
+      "type": 3,
+      "api": "csp_Libvio",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "ext": "{\"Cloud-drive\": \"tvfan/Cloud-drive.txt\", \"from\": \"4k|auto\"}",
+      "jar": "./jars/3d161697458e.jar;md5;3d161697458ecbcd2651a749db761ba1"
+    },
+    {
+      "key": "llb_玩偶",
+      "name": "👽玩偶哥哥┃4K弹幕",
+      "type": 3,
+      "api": "csp_WoGG",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0,
+      "ext": "{\"Cloud-drive\": \"tvfan/Cloud-drive.txt\", \"from\": \"4k|auto\", \"siteUrl\": \"https://www.wogg.net/\", \"danMu\": \"弹\"}",
+      "jar": "./jars/3d161697458e.jar;md5;3d161697458ecbcd2651a749db761ba1"
+    },
+    {
       "key": "csp_Netfixtv",
       "name": "💌┃至臻┃影视",
       "type": 3,
@@ -164,7 +200,7 @@
       "playerType": 2,
       "filterable": 1,
       "ext": "",
-      "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/liu673cn/box/main/libs/jar/Panda.jar",
+      "jar": "./jars/888a64f65aab.jar;md5;888a64f65aab54892980ded5c6da9a6e",
       "quickSearch": 1
     },
     {
@@ -174,22 +210,9 @@
       "api": "csp_Duopan",
       "playerType": 2,
       "filterable": 1,
-      "jar": "https://gh-proxy.org/https://raw.githubusercontent.com/liu673cn/box/main/libs/jar/Panda.jar",
+      "jar": "./jars/888a64f65aab.jar;md5;888a64f65aab54892980ded5c6da9a6e",
       "ext": "https://duopan.fun/",
       "quickSearch": 1
-    },
-    {
-      "key": "MV_vod",
-      "name": "🎶明星┃MV",
-      "type": 1,
-      "api": "https://mv.wogg.link/mv/vod",
-      "style": {
-        "type": "oval"
-      },
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 0,
-      "ext": ""
     },
     {
       "key": "fm_csp_Duopan",
@@ -200,19 +223,21 @@
       "ext": "{\"site_urls\": [\"http://xiaocge.fun\", \"http://feimo.fun\", \"http://www.labi88.sbs\", \"http://fmao.site\", \"http://fmao.shop\", \"http://xiaocgege.shop\", \"http://www.xiaocgege.shop\"], \"threadinfo\": {\"chunksize\": 512, \"threads\": 16}, \"url_key\": \"Duopan2\", \"Cloud-drive\": \"tvfan/Cloud-drive.txt\"}",
       "jar": "https://img2.gelonghui.com/library/2e31d-a1b808f2-ce56-45fc-9747-9dc825f41d63.png;md5;2e31d0d5a96f6af940d1e9f6d926b169",
       "quickSearch": 1
+    },
+    {
+      "key": "xhz_4k_玩偶",
+      "name": "玩偶哥哥┃4K弹幕",
+      "type": 3,
+      "api": "csp_WoGGGuard",
+      "timeout": 30,
+      "searchable": 1,
+      "changeable": 0,
+      "quickSearch": 1,
+      "ext": "{\"Cloud-drive\": \"tvfan/Cloud-drive.txt\"}",
+      "jar": "https://tv.菜妮丝.top/jar/fty1016.jar;md5;aa8d37525617af470b3b8dfc91db8669"
     }
   ],
   "parses": [
-    {
-      "name": "解析2",
-      "type": 0,
-      "url": "https://jx.m3u8.tv/jiexi/?url="
-    },
-    {
-      "name": "CK",
-      "type": 0,
-      "url": "https://www.ckplayer.vip/jiexi/?url="
-    },
     {
       "name": "免费分享",
       "type": 0,
@@ -244,14 +269,19 @@
       }
     },
     {
+      "name": "解析2",
+      "type": 0,
+      "url": "https://jx.m3u8.tv/jiexi/?url="
+    },
+    {
       "name": "jx",
       "type": 0,
       "url": "https://jx.m3u8.tv/jx/jx.php?url="
     },
     {
-      "name": "解析1",
+      "name": "CK",
       "type": 0,
-      "url": "https://bd.jx.cn/?url="
+      "url": "https://www.ckplayer.vip/jiexi/?url="
     },
     {
       "name": "盘古",
@@ -262,6 +292,11 @@
           "user-agent": "Mozilla/5.0 (Linux; Android 13; V2049A Build/TP1A.220624.014; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/116.0.0.0 Mobile Safari/537.36"
         }
       }
+    },
+    {
+      "name": "解析1",
+      "type": 0,
+      "url": "https://bd.jx.cn/?url="
     },
     {
       "name": "云解",
