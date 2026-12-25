@@ -290,6 +290,7 @@ def collect_candidates(registry, tvbox, now):
 
 
 def _fetch_json(url):
+    # 使用 http.client 直连，不经本机代理（等价 proxies={"http": None, "https": None}）
     current_url = url
     for redirect_count in range(4):
         parts = urllib.parse.urlsplit(current_url)
@@ -468,6 +469,8 @@ def _probe_candidate(candidate, timeout=None):
 
 
 def simulate_client_dispatch(site_count, concurrency=6, request_timeout=5, budget=10):
+    # 客户端真实调度模型：6 个 worker 流式领取，单接口 5 秒预算（含空结果再发 ac=detail 共享同一预算），
+    # 全局总预算 10 秒；断言所有接口都能在 10 秒内被发起（started == total），不满足时裁剪尾部数量。
     started = min(
         site_count,
         sum(
@@ -793,7 +796,8 @@ def generate_mytv_config(
         )
         if result["reason"] or result["latency_ms"] is None:
             continue
-        # Search availability leads; keyword coverage is next; latency only breaks the remaining budget tie.
+        # 排序权重理由：成功率(0.50)决定能不能出结果，命中数占比(0.30)决定一次搜索能拼出几条线路，
+        # 延迟得分(0.20)仅影响抢占 10 秒预算的快慢；无探测数据的接口一律排最后，禁止按字母兜底排序。
         score = (
             0.50 * result["search_success_rate"]
             + 0.30 * result["keyword_hit_rate"]
@@ -816,10 +820,15 @@ def generate_mytv_config(
         streak = health["streak_days"].get(report_item["api"], 0)
         report_item["unavailable_streak_days"] = streak
         if report_item["decision"] == "pending" and streak >= 3:
+            report_item["decision"] = "excluded"
             report_item["exclusion_reason"] = "hard_failure"
+    # 连续 3 天不可用的接口直接剔除，不进入候选队列；后续探测恢复后可自动回归
     qualified = []
     for item in ranked:
         streak = health["streak_days"].get(item["candidate"]["api"], 0)
+        if streak >= 3:
+            excluded.append({"api": item["candidate"]["api"], "reason": "hard_failure"})
+            continue
         qualified.append(item)
 
     schedule_count = min(len(qualified), MAX_SITES)

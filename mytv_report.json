@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T00:34:27.012488Z",
+  "generated_at": "2026-12-25T07:01:19.831735Z",
   "summary": {
     "eligible_after_dedup": 40,
     "probed": 40,
@@ -8,7 +8,7 @@
       "total": 12,
       "started": 12
     },
-    "keyword_hit_rate": 0.65,
+    "keyword_hit_rate": 0.5833,
     "pinyin_initials": {
       "measured": false,
       "prior_observation": "0/40 (user-provided)",
@@ -16,12 +16,12 @@
     }
   },
   "exclusion_counts": {
-    "hard_failure": 253,
+    "hard_failure": 256,
     "search_disabled": 2,
-    "ignores_keyword": 9,
+    "ignores_keyword": 7,
     "adult_content": 0,
     "duplicate_library": 75,
-    "client_budget": 12,
+    "client_budget": 11,
     "candidate_limit": 26
   },
   "sites": [
@@ -3885,14 +3885,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 242,
+        "latency_ms": 6542,
         "request_latency_ms": [
-          344,
-          191,
-          219,
-          189,
-          257,
-          252
+          14922,
+          3140,
+          2610,
+          2562,
+          12359,
+          3657
         ],
         "error_count": 5,
         "hit_count": 0
@@ -3905,7 +3905,7 @@
       "fingerprint": "2cb31bdfc5854d67",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.812,
+      "score": 0.64,
       "search": {
         "reason": "",
         "search_success_rate": 0.8,
@@ -3925,14 +3925,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 420,
+        "latency_ms": 8354,
         "request_latency_ms": [
-          149,
-          732,
-          496,
-          73,
-          982,
-          89
+          12687,
+          1031,
+          11797,
+          9828,
+          3875,
+          10907
         ],
         "error_count": 0,
         "hit_count": 33
@@ -3944,16 +3944,14 @@
       "name": "越南资源站",
       "fingerprint": "3a316aa13cb2558c",
       "decision": "excluded",
-      "exclusion_reason": "client_budget",
-      "score": 0.346933,
+      "exclusion_reason": "hard_failure",
+      "score": null,
       "search": {
-        "reason": "",
-        "search_success_rate": 0.2,
-        "keyword_hit_rate": 0.2,
-        "matched_keywords": [
-          "007"
-        ],
-        "positive_nonempty": 1,
+        "reason": "hard_failure",
+        "search_success_rate": 0.0,
+        "keyword_hit_rate": 0.0,
+        "matched_keywords": [],
+        "positive_nonempty": 0,
         "positive_total": 5,
         "negative_result_count": 0,
         "unsupported_message": false,
@@ -3962,17 +3960,17 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 196,
+        "latency_ms": 10950,
         "request_latency_ms": [
-          160,
-          247,
-          194,
-          163,
-          171,
-          240
+          10312,
+          5063,
+          10265,
+          2016,
+          14062,
+          23984
         ],
-        "error_count": 0,
-        "hit_count": 20
+        "error_count": 5,
+        "hit_count": 0
       },
       "unavailable_streak_days": 0
     },
@@ -3982,7 +3980,7 @@
       "fingerprint": "6e94e5e75e7d8b3b",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.8276,
+      "score": 0.64,
       "search": {
         "reason": "",
         "search_success_rate": 0.8,
@@ -4002,14 +4000,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 186,
+        "latency_ms": 7844,
         "request_latency_ms": [
-          200,
-          130,
-          217,
-          130,
-          314,
-          122
+          12140,
+          1687,
+          8219,
+          2781,
+          11281,
+          10953
         ],
         "error_count": 0,
         "hit_count": 33
@@ -4022,7 +4020,7 @@
       "fingerprint": "510a81e7f4c867f2",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.491733,
+      "score": 0.32,
       "search": {
         "reason": "",
         "search_success_rate": 0.4,
@@ -4040,16 +4038,16 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 424,
+        "latency_ms": 5529,
         "request_latency_ms": [
-          76,
-          91,
-          637,
-          525,
-          453,
-          765
+          11547,
+          4359,
+          5062,
+          5094,
+          3969,
+          3141
         ],
-        "error_count": 0,
+        "error_count": 2,
         "hit_count": 31
       },
       "unavailable_streak_days": 0
@@ -4078,14 +4076,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 130,
+        "latency_ms": 6667,
         "request_latency_ms": [
-          56,
-          145,
-          144,
-          166,
-          134,
-          133
+          14890,
+          3719,
+          11438,
+          3906,
+          3328,
+          2719
         ],
         "error_count": 0,
         "hit_count": 21
@@ -4098,7 +4096,7 @@
       "fingerprint": "0bce6632c4e06320",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.817467,
+      "score": 0.64,
       "search": {
         "reason": "",
         "search_success_rate": 0.8,
@@ -4118,14 +4116,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 338,
+        "latency_ms": 5299,
         "request_latency_ms": [
-          60,
-          69,
-          58,
-          669,
-          495,
-          676
+          12656,
+          2328,
+          5437,
+          3922,
+          2844,
+          4609
         ],
         "error_count": 0,
         "hit_count": 29
@@ -4138,18 +4136,17 @@
       "fingerprint": "1807440b79f82bd8",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.824467,
+      "score": 0.48,
       "search": {
         "reason": "",
-        "search_success_rate": 0.8,
-        "keyword_hit_rate": 0.8,
+        "search_success_rate": 0.6,
+        "keyword_hit_rate": 0.6,
         "matched_keywords": [
           "庆余年",
           "流浪地球",
-          "霸王别姬",
-          "007"
+          "霸王别姬"
         ],
-        "positive_nonempty": 4,
+        "positive_nonempty": 3,
         "positive_total": 5,
         "negative_result_count": 0,
         "unsupported_message": false,
@@ -4158,17 +4155,17 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 233,
+        "latency_ms": 4568,
         "request_latency_ms": [
-          226,
-          228,
-          219,
-          181,
-          344,
-          200
+          11390,
+          3844,
+          2844,
+          2125,
+          2156,
+          5047
         ],
-        "error_count": 0,
-        "hit_count": 34
+        "error_count": 1,
+        "hit_count": 14
       },
       "unavailable_streak_days": 0
     },
@@ -4177,35 +4174,33 @@
       "name": "JKUN资源站",
       "fingerprint": "9d5a7b53863c4832",
       "decision": "excluded",
-      "exclusion_reason": "client_budget",
-      "score": 0.3252,
+      "exclusion_reason": "hard_failure",
+      "score": null,
       "search": {
-        "reason": "",
-        "search_success_rate": 0.2,
-        "keyword_hit_rate": 0.2,
-        "matched_keywords": [
-          "007"
-        ],
-        "positive_nonempty": 1,
+        "reason": "hard_failure",
+        "search_success_rate": 0.0,
+        "keyword_hit_rate": 0.0,
+        "matched_keywords": [],
+        "positive_nonempty": 0,
         "positive_total": 5,
         "negative_result_count": 0,
         "unsupported_message": false,
         "adult_evidence": {
-          "marked_item_ratio": 0.05,
+          "marked_item_ratio": 0.0,
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 522,
+        "latency_ms": 4706,
         "request_latency_ms": [
-          56,
-          52,
-          889,
-          838,
-          396,
-          902
+          11641,
+          2391,
+          4375,
+          3312,
+          2188,
+          4328
         ],
-        "error_count": 0,
-        "hit_count": 19
+        "error_count": 1,
+        "hit_count": 0
       },
       "unavailable_streak_days": 0
     },
@@ -4213,8 +4208,8 @@
       "api": "https://apiyutu.com/api.php/provide/vod",
       "name": "玉兔资源站",
       "fingerprint": "3caba1384d385125",
-      "decision": "excluded",
-      "exclusion_reason": "client_budget",
+      "decision": "retained",
+      "exclusion_reason": "",
       "score": 0.32,
       "search": {
         "reason": "",
@@ -4233,16 +4228,16 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 4103,
+        "latency_ms": 8886,
         "request_latency_ms": [
-          108,
-          132,
-          7342,
-          9826,
-          767,
-          6442
+          10938,
+          2390,
+          12313,
+          13078,
+          5985,
+          8609
         ],
-        "error_count": 0,
+        "error_count": 1,
         "hit_count": 13
       },
       "unavailable_streak_days": 0
@@ -4253,18 +4248,17 @@
       "fingerprint": "da16d51fbe4ffcd3",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.804,
+      "score": 0.48,
       "search": {
         "reason": "",
-        "search_success_rate": 0.8,
-        "keyword_hit_rate": 0.8,
+        "search_success_rate": 0.6,
+        "keyword_hit_rate": 0.6,
         "matched_keywords": [
           "庆余年",
           "流浪地球",
-          "霸王别姬",
           "007"
         ],
-        "positive_nonempty": 4,
+        "positive_nonempty": 3,
         "positive_total": 5,
         "negative_result_count": 0,
         "unsupported_message": false,
@@ -4273,17 +4267,17 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 540,
+        "latency_ms": 4706,
         "request_latency_ms": [
-          576,
-          556,
-          552,
-          559,
-          412,
-          587
+          11218,
+          4313,
+          2328,
+          2813,
+          4750,
+          2812
         ],
-        "error_count": 0,
-        "hit_count": 28
+        "error_count": 1,
+        "hit_count": 26
       },
       "unavailable_streak_days": 0
     },
@@ -4292,32 +4286,32 @@
       "name": "无尽资源站",
       "fingerprint": "ccb120a2bbb50008",
       "decision": "excluded",
-      "exclusion_reason": "ignores_keyword",
+      "exclusion_reason": "hard_failure",
       "score": null,
       "search": {
-        "reason": "ignores_keyword",
-        "search_success_rate": 1.0,
+        "reason": "hard_failure",
+        "search_success_rate": 0.0,
         "keyword_hit_rate": 0.0,
         "matched_keywords": [],
-        "positive_nonempty": 5,
+        "positive_nonempty": 0,
         "positive_total": 5,
-        "negative_result_count": 20,
+        "negative_result_count": 0,
         "unsupported_message": false,
         "adult_evidence": {
           "marked_item_ratio": 0.0,
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 177,
+        "latency_ms": 5557,
         "request_latency_ms": [
-          172,
-          160,
-          171,
-          248,
-          155,
-          158
+          11578,
+          1969,
+          8156,
+          1828,
+          8016,
+          1797
         ],
-        "error_count": 0,
+        "error_count": 5,
         "hit_count": 0
       },
       "unavailable_streak_days": 1
@@ -4343,9 +4337,9 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 203,
+        "latency_ms": 13813,
         "request_latency_ms": [
-          203
+          13813
         ],
         "error_count": 1,
         "hit_count": 0
@@ -4373,14 +4367,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 148,
+        "latency_ms": 3948,
         "request_latency_ms": [
-          190,
-          173,
-          112,
-          180,
-          118,
-          115
+          10671,
+          3032,
+          2390,
+          2578,
+          2391,
+          2625
         ],
         "error_count": 5,
         "hit_count": 0
@@ -4393,13 +4387,13 @@
       "fingerprint": "0beb30e267d09344",
       "decision": "excluded",
       "exclusion_reason": "client_budget",
-      "score": 0.446733,
+      "score": 0.32,
       "search": {
         "reason": "",
         "search_success_rate": 0.4,
         "keyword_hit_rate": 0.4,
         "matched_keywords": [
-          "霸王别姬",
+          "庆余年",
           "007"
         ],
         "positive_nonempty": 2,
@@ -4407,21 +4401,21 @@
         "negative_result_count": 0,
         "unsupported_message": false,
         "adult_evidence": {
-          "marked_item_ratio": 0.1818,
+          "marked_item_ratio": 0.1905,
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 1099,
+        "latency_ms": 9984,
         "request_latency_ms": [
-          2473,
-          2213,
-          496,
-          606,
-          298,
-          506
+          11875,
+          3125,
+          25047,
+          3031,
+          6265,
+          10563
         ],
-        "error_count": 2,
-        "hit_count": 18
+        "error_count": 1,
+        "hit_count": 17
       },
       "unavailable_streak_days": 0
     },
@@ -4446,14 +4440,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 128,
+        "latency_ms": 7081,
         "request_latency_ms": [
-          123,
-          136,
-          137,
-          145,
-          114,
-          115
+          11563,
+          1093,
+          2203,
+          11297,
+          2266,
+          14062
         ],
         "error_count": 5,
         "hit_count": 0
@@ -4464,38 +4458,36 @@
       "api": "https://api.ddapi.cc/api.php/provide/vod",
       "name": "滴滴资源站",
       "fingerprint": "18f33d69b6f9542c",
-      "decision": "retained",
-      "exclusion_reason": "",
-      "score": 0.627267,
+      "decision": "excluded",
+      "exclusion_reason": "client_budget",
+      "score": 0.16,
       "search": {
         "reason": "",
-        "search_success_rate": 0.6,
-        "keyword_hit_rate": 0.6,
+        "search_success_rate": 0.2,
+        "keyword_hit_rate": 0.2,
         "matched_keywords": [
-          "庆余年",
-          "霸王别姬",
-          "007"
+          "庆余年"
         ],
-        "positive_nonempty": 3,
+        "positive_nonempty": 1,
         "positive_total": 5,
         "negative_result_count": 0,
         "unsupported_message": false,
         "adult_evidence": {
-          "marked_item_ratio": 0.1739,
+          "marked_item_ratio": 0.0,
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 791,
+        "latency_ms": 6453,
         "request_latency_ms": [
-          643,
-          1663,
-          652,
-          656,
-          472,
-          662
+          10875,
+          2687,
+          15313,
+          3578,
+          3141,
+          3125
         ],
-        "error_count": 1,
-        "hit_count": 19
+        "error_count": 2,
+        "hit_count": 1
       },
       "unavailable_streak_days": 0
     },
@@ -4503,9 +4495,9 @@
       "api": "https://hsckzy888.com/api.php/provide/vod",
       "name": "X色仓库资源",
       "fingerprint": "d56a37307a282938",
-      "decision": "retained",
-      "exclusion_reason": "",
-      "score": 0.4856,
+      "decision": "excluded",
+      "exclusion_reason": "client_budget",
+      "score": 0.32,
       "search": {
         "reason": "",
         "search_success_rate": 0.4,
@@ -4523,14 +4515,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 516,
+        "latency_ms": 5274,
         "request_latency_ms": [
-          189,
-          112,
-          697,
-          814,
-          583,
-          703
+          11797,
+          2953,
+          2609,
+          4188,
+          7375,
+          2719
         ],
         "error_count": 0,
         "hit_count": 19
@@ -4558,9 +4550,9 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 225,
+        "latency_ms": 14875,
         "request_latency_ms": [
-          225
+          14875
         ],
         "error_count": 1,
         "hit_count": 0
@@ -4573,7 +4565,7 @@
       "fingerprint": "21a52c8e5a26c67f",
       "decision": "excluded",
       "exclusion_reason": "client_budget",
-      "score": 0.322533,
+      "score": 0.16,
       "search": {
         "reason": "",
         "search_success_rate": 0.2,
@@ -4590,14 +4582,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 562,
+        "latency_ms": 4164,
         "request_latency_ms": [
-          197,
-          196,
-          201,
-          1043,
-          827,
-          910
+          10219,
+          1953,
+          2172,
+          2953,
+          3641,
+          4047
         ],
         "error_count": 3,
         "hit_count": 20
@@ -4631,14 +4623,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 368,
+        "latency_ms": 5232,
         "request_latency_ms": [
-          457,
-          313,
-          377,
-          364,
-          346,
-          351
+          12437,
+          3234,
+          5391,
+          3172,
+          4359,
+          2797
         ],
         "error_count": 0,
         "hit_count": 37
@@ -4666,14 +4658,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 1869,
+        "latency_ms": 5357,
         "request_latency_ms": [
-          1595,
-          1391,
-          1365,
-          2318,
-          2248,
-          2297
+          4500,
+          5922,
+          7844,
+          4781,
+          3812,
+          5282
         ],
         "error_count": 0,
         "hit_count": 0
@@ -4703,14 +4695,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 131,
+        "latency_ms": 4331,
         "request_latency_ms": [
-          143,
-          110,
-          116,
-          158,
-          136,
-          121
+          10704,
+          2610,
+          3390,
+          3063,
+          3516,
+          2703
         ],
         "error_count": 0,
         "hit_count": 19
@@ -4723,7 +4715,7 @@
       "fingerprint": "d72db96e6d70c9dd",
       "decision": "excluded",
       "exclusion_reason": "client_budget",
-      "score": 0.460533,
+      "score": 0.32,
       "search": {
         "reason": "",
         "search_success_rate": 0.4,
@@ -4741,14 +4733,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 892,
+        "latency_ms": 5424,
         "request_latency_ms": [
-          930,
-          963,
-          1064,
-          957,
-          442,
-          994
+          12156,
+          3875,
+          3734,
+          4188,
+          5312,
+          3282
         ],
         "error_count": 0,
         "hit_count": 24
@@ -4761,7 +4753,7 @@
       "fingerprint": "3c04db2d182981b9",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.600533,
+      "score": 0.42,
       "search": {
         "reason": "",
         "search_success_rate": 0.6,
@@ -4779,14 +4771,14 @@
           "adult_only_keyword_count": 1,
           "dual_evidence": false
         },
-        "latency_ms": 292,
+        "latency_ms": 4000,
         "request_latency_ms": [
-          283,
-          259,
-          302,
-          320,
-          281,
-          306
+          10703,
+          3000,
+          2937,
+          2281,
+          2407,
+          2672
         ],
         "error_count": 0,
         "hit_count": 19
@@ -4799,35 +4791,34 @@
       "fingerprint": "2ca7a985cc348bf1",
       "decision": "excluded",
       "exclusion_reason": "client_budget",
-      "score": 0.443133,
+      "score": 0.16,
       "search": {
         "reason": "",
-        "search_success_rate": 0.4,
-        "keyword_hit_rate": 0.4,
+        "search_success_rate": 0.2,
+        "keyword_hit_rate": 0.2,
         "matched_keywords": [
-          "庆余年",
           "007"
         ],
-        "positive_nonempty": 2,
+        "positive_nonempty": 1,
         "positive_total": 5,
         "negative_result_count": 0,
         "unsupported_message": false,
         "adult_evidence": {
-          "marked_item_ratio": 0.0952,
+          "marked_item_ratio": 0.1,
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 1153,
+        "latency_ms": 4844,
         "request_latency_ms": [
-          1271,
-          1349,
-          1298,
-          1270,
-          483,
-          1246
+          10578,
+          3562,
+          4016,
+          3390,
+          4141,
+          3375
         ],
-        "error_count": 0,
-        "hit_count": 19
+        "error_count": 1,
+        "hit_count": 18
       },
       "unavailable_streak_days": 0
     },
@@ -4837,7 +4828,7 @@
       "fingerprint": "29858f740fd4e126",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.5888,
+      "score": 0.42,
       "search": {
         "reason": "",
         "search_success_rate": 0.6,
@@ -4855,14 +4846,14 @@
           "adult_only_keyword_count": 1,
           "dual_evidence": false
         },
-        "latency_ms": 468,
+        "latency_ms": 6135,
         "request_latency_ms": [
-          402,
-          438,
-          402,
-          447,
-          688,
-          434
+          12234,
+          1266,
+          1297,
+          6515,
+          4875,
+          10625
         ],
         "error_count": 0,
         "hit_count": 19
@@ -4873,36 +4864,39 @@
       "api": "https://api.xiaojizy.live/provide/vod",
       "name": "小鸡资源站",
       "fingerprint": "44cad24efe105a14",
-      "decision": "excluded",
-      "exclusion_reason": "ignores_keyword",
-      "score": null,
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.42,
       "search": {
-        "reason": "ignores_keyword",
-        "search_success_rate": 1.0,
-        "keyword_hit_rate": 0.0,
-        "matched_keywords": [],
-        "positive_nonempty": 5,
+        "reason": "",
+        "search_success_rate": 0.6,
+        "keyword_hit_rate": 0.4,
+        "matched_keywords": [
+          "庆余年",
+          "007"
+        ],
+        "positive_nonempty": 3,
         "positive_total": 5,
-        "negative_result_count": 20,
+        "negative_result_count": 0,
         "unsupported_message": false,
         "adult_evidence": {
-          "marked_item_ratio": 0.05,
+          "marked_item_ratio": 0.0,
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 108,
+        "latency_ms": 4052,
         "request_latency_ms": [
-          152,
-          97,
-          102,
-          100,
-          101,
-          98
+          12438,
+          1890,
+          2891,
+          3062,
+          2063,
+          1969
         ],
         "error_count": 0,
-        "hit_count": 0
+        "hit_count": 23
       },
-      "unavailable_streak_days": 1
+      "unavailable_streak_days": 0
     },
     {
       "api": "https://api.1080zyku.com/inc/api_mac10.php",
@@ -4925,14 +4919,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 334,
+        "latency_ms": 7031,
         "request_latency_ms": [
-          177,
-          203,
-          502,
-          382,
-          388,
-          354
+          10656,
+          2204,
+          2125,
+          13531,
+          11281,
+          2391
         ],
         "error_count": 0,
         "hit_count": 0
@@ -4945,18 +4939,17 @@
       "fingerprint": "f51a22bbc8b74ead",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.779267,
+      "score": 0.48,
       "search": {
         "reason": "",
-        "search_success_rate": 0.8,
-        "keyword_hit_rate": 0.8,
+        "search_success_rate": 0.6,
+        "keyword_hit_rate": 0.6,
         "matched_keywords": [
-          "庆余年",
           "流浪地球",
           "霸王别姬",
           "007"
         ],
-        "positive_nonempty": 4,
+        "positive_nonempty": 3,
         "positive_total": 5,
         "negative_result_count": 0,
         "unsupported_message": false,
@@ -4965,17 +4958,17 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 911,
+        "latency_ms": 7622,
         "request_latency_ms": [
-          958,
-          980,
-          941,
-          922,
-          708,
-          958
+          13563,
+          3953,
+          13594,
+          4625,
+          6515,
+          3485
         ],
-        "error_count": 0,
-        "hit_count": 37
+        "error_count": 1,
+        "hit_count": 26
       },
       "unavailable_streak_days": 0
     },
@@ -4985,7 +4978,7 @@
       "fingerprint": "517b2932a460167f",
       "decision": "excluded",
       "exclusion_reason": "client_budget",
-      "score": 0.4704,
+      "score": 0.32,
       "search": {
         "reason": "",
         "search_success_rate": 0.4,
@@ -5003,14 +4996,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 744,
+        "latency_ms": 6823,
         "request_latency_ms": [
-          704,
-          726,
-          710,
-          722,
-          883,
-          722
+          11078,
+          2515,
+          2157,
+          11312,
+          2547,
+          11328
         ],
         "error_count": 0,
         "hit_count": 15
@@ -5041,14 +5034,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 977,
+        "latency_ms": 11828,
         "request_latency_ms": [
-          1025,
-          969,
-          987,
-          958,
-          918,
-          1007
+          14781,
+          11344,
+          14312,
+          15906,
+          11750,
+          2875
         ],
         "error_count": 0,
         "hit_count": 21
@@ -5061,7 +5054,7 @@
       "fingerprint": "196fef435cb33809",
       "decision": "excluded",
       "exclusion_reason": "client_budget",
-      "score": 0.266133,
+      "score": 0.16,
       "search": {
         "reason": "",
         "search_success_rate": 0.2,
@@ -5078,14 +5071,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 1408,
+        "latency_ms": 7237,
         "request_latency_ms": [
-          1534,
-          1421,
-          1494,
-          1242,
-          1570,
-          1188
+          11515,
+          3235,
+          7625,
+          5156,
+          12640,
+          3250
         ],
         "error_count": 0,
         "hit_count": 48
@@ -5101,31 +5094,29 @@
       "score": null,
       "search": {
         "reason": "ignores_keyword",
-        "search_success_rate": 1.0,
-        "keyword_hit_rate": 0.2,
-        "matched_keywords": [
-          "007"
-        ],
-        "positive_nonempty": 5,
+        "search_success_rate": 0.8,
+        "keyword_hit_rate": 0.0,
+        "matched_keywords": [],
+        "positive_nonempty": 4,
         "positive_total": 5,
         "negative_result_count": 20,
         "unsupported_message": false,
         "adult_evidence": {
-          "marked_item_ratio": 0.05,
+          "marked_item_ratio": 0.0375,
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 996,
+        "latency_ms": 12232,
         "request_latency_ms": [
-          963,
-          1006,
-          1015,
-          993,
-          1004,
-          998
+          14688,
+          14562,
+          12188,
+          2750,
+          16531,
+          12672
         ],
-        "error_count": 0,
-        "hit_count": 18
+        "error_count": 1,
+        "hit_count": 0
       },
       "unavailable_streak_days": 1
     },
@@ -5135,7 +5126,7 @@
       "fingerprint": "d68d20f85fdf82e4",
       "decision": "excluded",
       "exclusion_reason": "client_budget",
-      "score": 0.429267,
+      "score": 0.32,
       "search": {
         "reason": "",
         "search_success_rate": 0.4,
@@ -5153,16 +5144,16 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 1361,
+        "latency_ms": 11560,
         "request_latency_ms": [
-          1500,
-          1304,
-          1348,
-          1331,
-          1362,
-          1322
+          13203,
+          3203,
+          14063,
+          15031,
+          13656,
+          10203
         ],
-        "error_count": 0,
+        "error_count": 2,
         "hit_count": 25
       },
       "unavailable_streak_days": 0
@@ -5173,7 +5164,7 @@
       "fingerprint": "af15ab650025b061",
       "decision": "excluded",
       "exclusion_reason": "client_budget",
-      "score": 0.4128,
+      "score": 0.32,
       "search": {
         "reason": "",
         "search_success_rate": 0.4,
@@ -5191,14 +5182,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 1608,
+        "latency_ms": 11513,
         "request_latency_ms": [
-          1836,
-          1565,
-          1609,
-          1584,
-          1476,
-          1577
+          15109,
+          12266,
+          12797,
+          10234,
+          6750,
+          11922
         ],
         "error_count": 0,
         "hit_count": 28
@@ -5226,14 +5217,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 350,
+        "latency_ms": 8596,
         "request_latency_ms": [
-          314,
-          257,
-          319,
-          265,
-          377,
-          567
+          11828,
+          1968,
+          9657,
+          10078,
+          6156,
+          11891
         ],
         "error_count": 5,
         "hit_count": 0
@@ -5261,14 +5252,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 1843,
+        "latency_ms": 11245,
         "request_latency_ms": [
-          6051,
-          1046,
-          1078,
-          953,
-          964,
-          967
+          13906,
+          6438,
+          11875,
+          3687,
+          11750,
+          19813
         ],
         "error_count": 5,
         "hit_count": 0
@@ -5281,7 +5272,7 @@
       "fingerprint": "7a20a1ab60256698",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.759733,
+      "score": 0.64,
       "search": {
         "reason": "",
         "search_success_rate": 0.8,
@@ -5301,14 +5292,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 1204,
+        "latency_ms": 15255,
         "request_latency_ms": [
-          1515,
-          1517,
-          1157,
-          985,
-          1032,
-          1020
+          12641,
+          17828,
+          12719,
+          17390,
+          13329,
+          17625
         ],
         "error_count": 0,
         "hit_count": 27
@@ -5321,7 +5312,7 @@
       "fingerprint": "981b31467135f83b",
       "decision": "excluded",
       "exclusion_reason": "client_budget",
-      "score": 0.3986,
+      "score": 0.32,
       "search": {
         "reason": "",
         "search_success_rate": 0.4,
@@ -5339,14 +5330,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 1821,
+        "latency_ms": 9281,
         "request_latency_ms": [
-          2023,
-          1802,
-          1804,
-          1755,
-          1491,
-          2053
+          12984,
+          3031,
+          12094,
+          3078,
+          13344,
+          11156
         ],
         "error_count": 0,
         "hit_count": 26

@@ -4,17 +4,10 @@
   ],
   "sites": [
     {
-      "key": "电影天堂",
-      "name": "️天堂┃采集",
+      "key": "tv_back-026_feifan",
+      "name": "🍀┃非凡┃资源·1号VIP源",
       "type": 1,
-      "api": "http://caiji.dyttzyapi.com/api.php/provide/vod/from/dyttm3u8/at/m3u8",
-      "searchable": 1
-    },
-    {
-      "key": "虎牙",
-      "name": "🐯虎牙采集",
-      "type": 1,
-      "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
+      "api": "http://ffzy5.tv/api.php/provide/vod",
       "searchable": 1
     },
     {
@@ -25,24 +18,10 @@
       "searchable": 1
     },
     {
-      "key": "tv_back-026_feifan",
-      "name": "🍀┃非凡┃资源·1号VIP源",
+      "key": "电影天堂",
+      "name": "️天堂┃采集",
       "type": 1,
-      "api": "http://ffzy5.tv/api.php/provide/vod",
-      "searchable": 1
-    },
-    {
-      "key": "ikunzyapi_com",
-      "name": "❤ikun资源",
-      "type": 1,
-      "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json",
-      "searchable": 1
-    },
-    {
-      "key": "爬虫影视",
-      "name": "💝分享爬虫",
-      "type": 1,
-      "api": "https://dy.7772888.xyz/api.php/tvbox",
+      "api": "http://caiji.dyttzyapi.com/api.php/provide/vod/from/dyttm3u8/at/m3u8",
       "searchable": 1
     },
     {
@@ -53,17 +32,24 @@
       "searchable": 1
     },
     {
-      "key": "zyz_apiddapicc",
-      "name": "滴滴资源站",
+      "key": "ikunzyapi_com",
+      "name": "❤ikun资源",
       "type": 1,
-      "api": "https://api.ddapi.cc/api.php/provide/vod",
+      "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json",
       "searchable": 1
     },
     {
-      "key": "zyz_lbapi9com",
-      "name": "乐播资源站",
+      "key": "虎牙",
+      "name": "🐯虎牙采集",
       "type": 1,
-      "api": "https://lbapi9.com/api.php/provide/vod",
+      "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
+      "searchable": 1
+    },
+    {
+      "key": "爬虫影视",
+      "name": "💝分享爬虫",
+      "type": 1,
+      "api": "https://dy.7772888.xyz/api.php/tvbox",
       "searchable": 1
     },
     {
@@ -74,17 +60,31 @@
       "searchable": 1
     },
     {
+      "key": "zyz_apixiaojizyliv",
+      "name": "小鸡资源站",
+      "type": 1,
+      "api": "https://api.xiaojizy.live/provide/vod",
+      "searchable": 1
+    },
+    {
+      "key": "zyz_lbapi9com",
+      "name": "乐播资源站",
+      "type": 1,
+      "api": "https://lbapi9.com/api.php/provide/vod",
+      "searchable": 1
+    },
+    {
+      "key": "zyz_apiyutucom",
+      "name": "玉兔资源站",
+      "type": 1,
+      "api": "https://apiyutu.com/api.php/provide/vod",
+      "searchable": 1
+    },
+    {
       "key": "zyz_91mdme",
       "name": "麻豆资源站",
       "type": 1,
       "api": "https://91md.me/api.php/provide/vod",
-      "searchable": 1
-    },
-    {
-      "key": "zyz_hsckzy888com",
-      "name": "X色仓库资源",
-      "type": 1,
-      "api": "https://hsckzy888.com/api.php/provide/vod",
       "searchable": 1
     }
   ]

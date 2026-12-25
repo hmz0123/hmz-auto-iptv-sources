@@ -75,12 +75,13 @@ def _parse_iso_ts(ts_str):
 
 
 def _extract_site_latency_ms(site):
+    # 返回已知延迟（毫秒），未知时返回 None；严禁赋予默认数值参与排序
     for k in ("_seg_ttfb_ms", "_latency", "_src_latency", "latency"):
         v = site.get(k)
         if isinstance(v, (int, float)) and 0 < v < 9000:
             return int(v)
     m = re.search(r"\((\d{1,4})\s*ms\)", str(site.get("name", "")))
-    return int(m.group(1)) if m else 10**9
+    return int(m.group(1)) if m else None
 
 
 def _normalize_cms_domain(api_url):
@@ -120,8 +121,11 @@ def _dedup_cms_sites_normalized(sites, strict_host_only=False):
 
         spd = float(s.get("_seg_speed_kbs", 0) or 0)
         lat = _extract_site_latency_ms(s)
+        # 延迟未知（None）时排序排最后：用布尔标记 + 大数占位，不赋予假延迟值
+        lat_unknown = lat is None
+        lat_sort = 10**9 if lat_unknown else lat
         health = float(s.get("_health_score") or s.get("health_score") or 60.0)
-        score = (spd <= 0, -spd, lat, -health, idx)
+        score = (spd <= 0, -spd, lat_unknown, lat_sort, -health, idx)
 
         prev = best_by_norm.get(norm_key)
         if prev is None or score < prev[0]:

@@ -251,7 +251,9 @@ def save_source_registry(registry, tag, settings, snapshot_at=None):
     max_cms_cap = int(reg_cfg.get("max_cms_apis_cap", 180))
     max_history = int(reg_cfg.get("max_retired_sources", 300))
     purged_set = set(registry.get("purged_seeds", []))
-    recorded_at = snapshot_at or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    # 统一采用北京时间（UTC+8），修正此前 fallback 使用 UTC 导致 updated_at 早于 last_ok_at 的时区异常
+    cst_tz = timezone(timedelta(hours=8))
+    recorded_at = snapshot_at or datetime.now(cst_tz).strftime("%Y-%m-%dT%H:%M:%S+08:00")
 
     def archive(source_type, source, reason):
         if source.get("origin") == "discovered":

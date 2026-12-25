@@ -241,9 +241,13 @@ class ReliabilityTests(unittest.TestCase):
         self.assertEqual(registry["updated_at"], snapshot_at)
 
     def test_unknown_site_latency_sorts_after_measured_latency(self):
-        self.assertGreater(
-            update_sources._extract_site_latency_ms({"name": "Unmeasured"}),
+        # 未知延迟返回 None，不参与数值排序；已测量延迟返回具体毫秒值
+        self.assertIsNone(
+            update_sources._extract_site_latency_ms({"name": "Unmeasured"})
+        )
+        self.assertEqual(
             update_sources._extract_site_latency_ms({"name": "Measured (900ms)"}),
+            900,
         )
 
     def test_gitlab_discovery_selects_recent_projects_and_manifest_files(self):
