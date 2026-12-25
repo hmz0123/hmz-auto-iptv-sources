@@ -15,12 +15,16 @@ CST_TZ = timezone(timedelta(hours=8))
 OUTPUT_PATH = "mytv.json"
 REPORT_PATH = "mytv_report.json"
 HEALTH_PATH = "mytv_health.json"
+SUMMARY_PATH = "mytv_summary.json"
 REGISTRY_PATH = "source_registry.json"
 TVBOX_PATH = "tvbox.json"
 LIVE_URL = "https://tv.hmz0123.eu.cc/tvbox_live.txt"
+# 直播源 GitHub raw 地址（供加速代理镜像拼接），与 LIVE_URL 互为灾备
+LIVE_GITHUB_RAW = "https://raw.githubusercontent.com/hmz0123/hmz-auto-iptv-sources/main/tvbox_live.txt"
+ACTIVE_PROXIES_PATH = "active_proxies.json"
 RULES_PATH = "config/rules.json"
 MIN_SITES = 8
-MAX_SITES = 20
+MAX_SITES = 24
 MAX_CANDIDATES = 40
 MAX_AVG_LATENCY_MS = 6000
 MAX_OUTPUT_BYTES = 40 * 1024
@@ -141,9 +145,52 @@ def _site_latency_ms(record):
     return float(match.group(1)) if match else None
 
 
+def _build_live_urls(active_proxies_path=ACTIVE_PROXIES_PATH):
+    # 直播源多镜像数组：主 CF 域名 + 若干「已探活」加速代理镜像的 GitHub raw 线路。
+    # 消费端（mytv-android）支持多线路自动切换，多写一条即多一整条灾备链路，几乎零成本。
+    urls = [LIVE_URL]
+    try:
+        with open(active_proxies_path, "r", encoding="utf-8") as stream:
+            proxies = json.load(stream)
+    except (FileNotFoundError, ValueError):
+        return urls
+    if not isinstance(proxies, list):
+        return urls
+    seen = {LIVE_URL}
+    # 优先取 verified 且未降级的代理，最多补充两条镜像
+    for entry in proxies:
+        if not isinstance(entry, dict):
+            continue
+        if entry.get("verified") is not True or entry.get("degraded"):
+            continue
+        prefix = str(entry.get("prefix") or "").strip()
+        if not prefix.startswith(("http://", "https://")):
+            continue
+        mirror = prefix.rstrip("/") + "/" + LIVE_GITHUB_RAW
+        if mirror in seen:
+            continue
+        seen.add(mirror)
+        urls.append(mirror)
+        if len(urls) >= 3:
+            break
+    return urls
+
+
 def _clean_site_name(value):
+    # 站名清洗：先剥离测速/画质标签，再去掉 emoji、装饰分隔符与广告词，
+    # 保证电视端 4K UI 下不渲染成豆腐块、站名纯净可读（如「非凡┃影视」→「非凡影视」）。
     name = QUALITY_TAG_RE.sub("", str(value or ""))
-    name = re.sub(r"\s+", " ", name).strip(" \t|┃⚡🎥")
+    # 去除常见 emoji（区域指示符、爱心、动物、符号等）
+    name = re.sub(
+        r"[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F]|"
+        r"[\u2764\uD83D\uDC49\uD83D\uDC4A\uD83D\uDC80]",
+        "",
+        name,
+    )
+    # 竖线类分隔符直接去除（站名里只起装饰作用，删掉比替换成空格更干净）
+    name = re.sub(r"[|丨┃┊│┆║]", "", name)
+    # 压缩连续空白并去除首尾残留的分隔/装饰字符
+    name = re.sub(r"\s+", " ", name).strip(" \t|丨┃⚡🎥❤💥🐯-·—")
     return name or "CMS"
 
 
@@ -523,6 +570,31 @@ def simulate_client_dispatch(site_count, concurrency=6, request_timeout=5, budge
     return {"total": site_count, "started": started}
 
 
+def estimate_dispatchable(items, concurrency=6, request_timeout_ms=5000, budget_ms=10000):
+    # 基于「实测延迟」的调度估算：贴近客户端真实行为——6 个 worker 流式领取，
+    # 每个接口用实测延迟（缺失时按最坏 5 秒计），而非一律按满额 5 秒。
+    # 高质量低延迟源因此能进更多站点，同时仍受 [request_timeout_ms] 上限与 [budget_ms] 总预算约束。
+    latencies = [
+        (item.get("latency_ms") or request_timeout_ms) for item in items
+    ]
+    # 每个接口的预估耗时：实测延迟向上取整到 0.5s，并封顶单接口预算
+    costs = [
+        min(request_timeout_ms, max(200, int((lat + 499) // 500) * 500))
+        for lat in latencies
+    ]
+    # 模拟 6 个 worker：维护每个 worker 当前累计耗时，流式领取下一个接口
+    workers = [0] * concurrency
+    started = 0
+    for cost in costs:
+        worker = workers.index(min(workers))
+        finish_at = workers[worker] + cost
+        if finish_at > budget_ms:
+            break
+        workers[worker] = finish_at
+        started += 1
+    return started
+
+
 def validate_ranked_order(ranked):
     for item in ranked:
         if (
@@ -618,8 +690,14 @@ def _prune_and_materialize_health(history, now):
 def validate_mytv_config(payload):
     if not isinstance(payload, dict) or set(payload) != {"lives", "sites"}:
         raise ValueError("mytv.json must contain only lives and sites")
-    if payload["lives"] != [LIVE_URL]:
-        raise ValueError("mytv.json lives must contain the configured live playlist URL")
+    lives = payload["lives"]
+    if (
+        not isinstance(lives, list)
+        or not lives
+        or lives[0] != LIVE_URL
+        or not all(isinstance(u, str) and normalize_api_url(u) == u for u in lives)
+    ):
+        raise ValueError("mytv.json lives must be a non-empty list starting with the configured live playlist URL")
     sites = payload["sites"]
     if not isinstance(sites, list) or not MIN_SITES <= len(sites) <= MAX_SITES:
         raise ValueError(f"mytv.json must contain {MIN_SITES}-{MAX_SITES} sites")
@@ -662,6 +740,45 @@ def validate_report(report):
         or not isinstance(report.get("summary"), dict)
     ):
         raise ValueError("mytv report has an invalid shape")
+
+
+def validate_summary(summary):
+    if (
+        not isinstance(summary, dict)
+        or not isinstance(summary.get("updated_at"), str)
+        or not isinstance(summary.get("site_count"), int)
+        or isinstance(summary.get("site_count"), bool)
+        or not isinstance(summary.get("live_url_count"), int)
+        or isinstance(summary.get("live_url_count"), bool)
+        or not isinstance(summary.get("sites"), list)
+    ):
+        raise ValueError("mytv summary has an invalid shape")
+    for site in summary["sites"]:
+        if not isinstance(site, dict) or not isinstance(site.get("name"), str) or not isinstance(site.get("api"), str):
+            raise ValueError("mytv summary contains an invalid site entry")
+
+
+def _build_summary(payload, health, keyword_hit_rate, now):
+    # 极简健康摘要：面向「消费端 / 维护者」的可读性速览，只有几百字节，
+    # 供 App 未来在设置页展示源健康度，或用于判断是否需要刷新缓存。
+    sites = []
+    for site in payload["sites"]:
+        api = site["api"]
+        sites.append(
+            {
+                "name": site["name"],
+                "api": api,
+                # 连续不可用天数：0 表示最近可用，>=3 说明已被剔除（此处仅对入选站保留 0）
+                "unavailable_streak_days": health.get("streak_days", {}).get(api, 0),
+            }
+        )
+    return {
+        "updated_at": _cst_iso(now),
+        "site_count": len(sites),
+        "live_url_count": len(payload["lives"]),
+        "keyword_hit_rate": round(keyword_hit_rate, 4),
+        "sites": sites,
+    }
 
 
 def _render_json(payload, validator, max_bytes=None):
@@ -761,6 +878,7 @@ def generate_mytv_config(
     output_path=OUTPUT_PATH,
     report_path=REPORT_PATH,
     health_path=HEALTH_PATH,
+    summary_path=SUMMARY_PATH,
     now=None,
     workers=MAX_WORKERS,
 ):
@@ -882,12 +1000,17 @@ def generate_mytv_config(
             continue
         qualified.append(item)
 
-    schedule_count = min(len(qualified), MAX_SITES)
-    while schedule_count:
-        schedule = simulate_client_dispatch(schedule_count)
-        if schedule["started"] == schedule["total"]:
-            break
-        schedule_count -= 1
+    # 站点数确定：先用「实测延迟」估算 10 秒预算内能发起的接口数（贴近真实流式 worker 池，
+    # 低延迟源能进更多），再以「最坏情况」模拟作为兜底断言，绝不超出客户端 10 秒预算。
+    schedule_count = min(len(qualified), MAX_SITES, estimate_dispatchable(qualified))
+    worst_case = simulate_client_dispatch(schedule_count)
+    if worst_case["started"] != worst_case["total"]:
+        # 极端情况下实测延迟缺失/偏高，回退到最坏情况裁剪，保证绝不超预算
+        while schedule_count:
+            schedule = simulate_client_dispatch(schedule_count)
+            if schedule["started"] == schedule["total"]:
+                break
+            schedule_count -= 1
     selected = qualified[:schedule_count]
     report_by_api = {
         item["api"]: item
@@ -932,7 +1055,7 @@ def generate_mytv_config(
                 site["key"] = f"{site['key']}_{index}"
         used_keys.add(site["key"])
 
-    payload = {"lives": [LIVE_URL], "sites": sites}
+    payload = {"lives": _build_live_urls(), "sites": sites}
     rendered_config = _render_json(payload, validate_mytv_config, MAX_OUTPUT_BYTES)
     counts = {
         reason: sum(item["reason"] == reason for item in excluded)
@@ -968,15 +1091,26 @@ def generate_mytv_config(
         "sites": report_sites,
     }
     rendered_report = _render_json(report, validate_report)
+    summary = _build_summary(
+        payload,
+        health,
+        round(
+            sum(item["probe"]["keyword_hit_rate"] for item in selected) / len(selected), 4
+        ),
+        now,
+    )
+    rendered_summary = _render_json(summary, validate_summary)
     _atomic_write_outputs(
         [
             (output_path, rendered_config, validate_mytv_config),
             (report_path, rendered_report, validate_report),
             (health_path, _render_json(health, validate_health), validate_health),
+            (summary_path, rendered_summary, validate_summary),
         ]
     )
     print(f"Generated {output_path}: {len(sites)} keyword-verified libraries")
     print(f"Generated {report_path}: {len(report_sites)} probed or excluded records")
+    print(f"Generated {summary_path}: {summary['site_count']} sites health summary")
     return payload, report
 
 
