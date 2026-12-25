@@ -4,31 +4,10 @@
   ],
   "sites": [
     {
-      "key": "tv_back-026_JuLiang",
-      "name": "🍀┃巨量┃资源·1号VIP源",
+      "key": "hnzy",
+      "name": "红牛资源",
       "type": 1,
-      "api": "https://api.juliang.live/api/provide/vod",
-      "searchable": 1
-    },
-    {
-      "key": "非凡",
-      "name": "非凡┃影视",
-      "type": 1,
-      "api": "http://cj.ffzyapi.com/api.php/provide/vod",
-      "searchable": 1
-    },
-    {
-      "key": "金鹰┃资源",
-      "name": "金鹰┃资源",
-      "type": 1,
-      "api": "https://jyzyapi.com/provide/vod",
-      "searchable": 1
-    },
-    {
-      "key": "api_guangsuapi_com",
-      "name": "❤光速资源",
-      "type": 1,
-      "api": "https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8",
+      "api": "https://www.hongniuzy2.com/api.php/provide/vod",
       "searchable": 1
     },
     {
@@ -39,38 +18,52 @@
       "searchable": 1
     },
     {
-      "key": "爬虫影视",
-      "name": "💝分享爬虫",
-      "type": 1,
-      "api": "https://dy.7772888.xyz/api.php/tvbox",
-      "searchable": 1
-    },
-    {
-      "key": "disc_166",
-      "name": "发现站_166",
-      "type": 1,
-      "api": "https://api.zeqaht.com/api.php/provide/vod",
-      "searchable": 1
-    },
-    {
-      "key": "zyz_apixiaojizyliv",
-      "name": "小鸡资源站",
-      "type": 1,
-      "api": "https://api.xiaojizy.live/provide/vod",
-      "searchable": 1
-    },
-    {
-      "key": "opentv_vod_8245528581",
-      "name": "木吉资源",
-      "type": 1,
-      "api": "https://mujiziyuan00.com/api.php/provide/vod",
-      "searchable": 1
-    },
-    {
       "key": "大众-2",
       "name": "大众",
       "type": 1,
       "api": "https://cdn.dzzyapi.com/api.php/provide/vod",
+      "searchable": 1
+    },
+    {
+      "key": "非凡",
+      "name": "非凡┃影视",
+      "type": 1,
+      "api": "http://cj.ffzyapi.com/api.php/provide/vod",
+      "searchable": 1
+    },
+    {
+      "key": "api_guangsuapi_com",
+      "name": "❤光速资源",
+      "type": 1,
+      "api": "https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8",
+      "searchable": 1
+    },
+    {
+      "key": "💥丨爱看2k丨微广",
+      "name": "💥丨爱看2k丨微广",
+      "type": 1,
+      "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8",
+      "searchable": 1
+    },
+    {
+      "key": "金鹰┃资源",
+      "name": "金鹰┃资源",
+      "type": 1,
+      "api": "https://jyzyapi.com/provide/vod",
+      "searchable": 1
+    },
+    {
+      "key": "电影天堂",
+      "name": "影视 | 电影天堂",
+      "type": 1,
+      "api": "http://caiji.dyttzyapi.com/api.php/provide/vod",
+      "searchable": 1
+    },
+    {
+      "key": "zyz_lbapi9com",
+      "name": "乐播资源站",
+      "type": 1,
+      "api": "https://lbapi9.com/api.php/provide/vod",
       "searchable": 1
     },
     {
@@ -81,10 +74,17 @@
       "searchable": 1
     },
     {
-      "key": "zyz_lbapi9com",
-      "name": "乐播资源站",
+      "key": "zyz_jipinvip1com",
+      "name": "新极品资源站",
       "type": 1,
-      "api": "https://lbapi9.com/api.php/provide/vod",
+      "api": "https://jipinvip1.com/api.php/provide/vod",
+      "searchable": 1
+    },
+    {
+      "key": "樱花",
+      "name": "樱花 | 采集",
+      "type": 1,
+      "api": "https://m3u8.apiyhzy.com/api.php/provide/vod",
       "searchable": 1
     }
   ]
