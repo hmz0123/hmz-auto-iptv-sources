@@ -1,20 +1,71 @@
 {
   "lives": [
-    "https://tv.hmz0123.eu.cc/tvbox_live.txt"
+    "https://tv.hmz0123.eu.cc/tvbox_live.txt",
+    "https://gh-proxy.org/https://raw.githubusercontent.com/hmz0123/hmz-auto-iptv-sources/main/tvbox_live.txt",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/hmz0123/hmz-auto-iptv-sources/main/tvbox_live.txt"
   ],
   "sites": [
     {
-      "key": "hnzy",
-      "name": "红牛资源",
+      "key": "tv_back-026_JuLiang",
+      "name": "巨量资源·1号VIP源",
       "type": 1,
-      "api": "https://www.hongniuzy2.com/api.php/provide/vod",
+      "api": "https://api.juliang.live/api/provide/vod",
+      "searchable": 1
+    },
+    {
+      "key": "电影天堂",
+      "name": "影视 电影天堂",
+      "type": 1,
+      "api": "http://caiji.dyttzyapi.com/api.php/provide/vod",
+      "searchable": 1
+    },
+    {
+      "key": "魔都",
+      "name": "魔都 采集",
+      "type": 1,
+      "api": "https://caiji.moduapi.cc/api.php/provide/vod",
+      "searchable": 1
+    },
+    {
+      "key": "影视 | 尤酷[直连]",
+      "name": "影视 尤酷[直连]",
+      "type": 1,
+      "api": "https://api.ukuapi.com/api.php/provide/vod",
+      "searchable": 1
+    },
+    {
+      "key": "金鹰┃资源",
+      "name": "金鹰资源",
+      "type": 1,
+      "api": "https://jyzyapi.com/provide/vod",
+      "searchable": 1
+    },
+    {
+      "key": "jszy",
+      "name": "极速资源",
+      "type": 1,
+      "api": "https://jszyapi.com/api.php/provide/vod",
+      "searchable": 1
+    },
+    {
+      "key": "光速资源",
+      "name": "光速｜采集",
+      "type": 1,
+      "api": "http://api.guangsuapi.com/api.php/provide/vod",
       "searchable": 1
     },
     {
       "key": "虎牙",
-      "name": "🐯虎牙采集",
+      "name": "虎牙采集",
       "type": 1,
       "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
+      "searchable": 1
+    },
+    {
+      "key": "ffzy",
+      "name": "非凡资源",
+      "type": 1,
+      "api": "https://cj.ffzyapi.com/api.php/provide/vod",
       "searchable": 1
     },
     {
@@ -26,65 +77,16 @@
     },
     {
       "key": "非凡",
-      "name": "非凡┃影视",
+      "name": "影视 非凡[直连]",
       "type": 1,
-      "api": "http://cj.ffzyapi.com/api.php/provide/vod",
+      "api": "http://ffzy.tv/api.php/provide/vod",
       "searchable": 1
     },
     {
-      "key": "api_guangsuapi_com",
-      "name": "❤光速资源",
+      "key": "ikun",
+      "name": "ikun资源",
       "type": 1,
-      "api": "https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8",
-      "searchable": 1
-    },
-    {
-      "key": "💥丨爱看2k丨微广",
-      "name": "💥丨爱看2k丨微广",
-      "type": 1,
-      "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8",
-      "searchable": 1
-    },
-    {
-      "key": "金鹰┃资源",
-      "name": "金鹰┃资源",
-      "type": 1,
-      "api": "https://jyzyapi.com/provide/vod",
-      "searchable": 1
-    },
-    {
-      "key": "电影天堂",
-      "name": "影视 | 电影天堂",
-      "type": 1,
-      "api": "http://caiji.dyttzyapi.com/api.php/provide/vod",
-      "searchable": 1
-    },
-    {
-      "key": "zyz_lbapi9com",
-      "name": "乐播资源站",
-      "type": 1,
-      "api": "https://lbapi9.com/api.php/provide/vod",
-      "searchable": 1
-    },
-    {
-      "key": "zyz_apidouapicc",
-      "name": "豆豆资源站",
-      "type": 1,
-      "api": "https://api.douapi.cc/api.php/provide/vod",
-      "searchable": 1
-    },
-    {
-      "key": "zyz_jipinvip1com",
-      "name": "新极品资源站",
-      "type": 1,
-      "api": "https://jipinvip1.com/api.php/provide/vod",
-      "searchable": 1
-    },
-    {
-      "key": "樱花",
-      "name": "樱花 | 采集",
-      "type": 1,
-      "api": "https://m3u8.apiyhzy.com/api.php/provide/vod",
+      "api": "https://ikunzyapi.com/api.php/provide/vod",
       "searchable": 1
     }
   ]

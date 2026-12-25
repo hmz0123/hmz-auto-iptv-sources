@@ -1,0 +1,68 @@
+{
+  "updated_at": "2026-12-26T00:08:16.909620+08:00",
+  "site_count": 12,
+  "live_url_count": 3,
+  "keyword_hit_rate": 0.8167,
+  "sites": [
+    {
+      "name": "巨量资源·1号VIP源",
+      "api": "https://api.juliang.live/api/provide/vod",
+      "unavailable_streak_days": 0
+    },
+    {
+      "name": "影视 电影天堂",
+      "api": "http://caiji.dyttzyapi.com/api.php/provide/vod",
+      "unavailable_streak_days": 0
+    },
+    {
+      "name": "魔都 采集",
+      "api": "https://caiji.moduapi.cc/api.php/provide/vod",
+      "unavailable_streak_days": 0
+    },
+    {
+      "name": "影视 尤酷[直连]",
+      "api": "https://api.ukuapi.com/api.php/provide/vod",
+      "unavailable_streak_days": 0
+    },
+    {
+      "name": "金鹰资源",
+      "api": "https://jyzyapi.com/provide/vod",
+      "unavailable_streak_days": 0
+    },
+    {
+      "name": "极速资源",
+      "api": "https://jszyapi.com/api.php/provide/vod",
+      "unavailable_streak_days": 0
+    },
+    {
+      "name": "光速｜采集",
+      "api": "http://api.guangsuapi.com/api.php/provide/vod",
+      "unavailable_streak_days": 0
+    },
+    {
+      "name": "虎牙采集",
+      "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
+      "unavailable_streak_days": 0
+    },
+    {
+      "name": "非凡资源",
+      "api": "https://cj.ffzyapi.com/api.php/provide/vod",
+      "unavailable_streak_days": 0
+    },
+    {
+      "name": "大众",
+      "api": "https://cdn.dzzyapi.com/api.php/provide/vod",
+      "unavailable_streak_days": 0
+    },
+    {
+      "name": "影视 非凡[直连]",
+      "api": "http://ffzy.tv/api.php/provide/vod",
+      "unavailable_streak_days": 0
+    },
+    {
+      "name": "ikun资源",
+      "api": "https://ikunzyapi.com/api.php/provide/vod",
+      "unavailable_streak_days": 0
+    }
+  ]
+}
