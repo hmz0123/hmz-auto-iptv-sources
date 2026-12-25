@@ -11,15 +11,18 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 
+CST_TZ = timezone(timedelta(hours=8))
 OUTPUT_PATH = "mytv.json"
 REPORT_PATH = "mytv_report.json"
 HEALTH_PATH = "mytv_health.json"
 REGISTRY_PATH = "source_registry.json"
 TVBOX_PATH = "tvbox.json"
 LIVE_URL = "https://tv.hmz0123.eu.cc/tvbox_live.txt"
+RULES_PATH = "config/rules.json"
 MIN_SITES = 8
 MAX_SITES = 20
 MAX_CANDIDATES = 40
+MAX_AVG_LATENCY_MS = 6000
 MAX_OUTPUT_BYTES = 40 * 1024
 CONNECT_TIMEOUT = 5
 READ_TIMEOUT = 10
@@ -33,6 +36,9 @@ POSITIVE_KEYWORDS = (
     ("007", ("007", "邦德", "詹姆斯邦德")),
 )
 NEGATIVE_KEYWORD = "zzz不存在片名9987"
+# 站名门禁词：复用 config/rules.json 里精简版成人词表，并补齐源数据中已被脱敏或未收录的
+# 成人系品牌词（如「大X子资源站」「番号资源站」）；只判定站点身份，不改写内容双证据判定。
+ADULT_BRAND_EXTRA_KEYWORDS = ("番号", "大x子", "naizi")
 USER_AGENT = (
     "Mozilla/5.0 (Linux; Android 11; Android TV) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
@@ -214,6 +220,26 @@ def _candidate_preference(candidate):
     )
 
 
+def _adult_brand_keywords():
+    """复用配置文件里的成人关键词表；文件缺失时退化为内置补充词，保证脚本可独立运行。"""
+    keywords = [word.lower() for word in ADULT_BRAND_EXTRA_KEYWORDS]
+    try:
+        with open(RULES_PATH, "r", encoding="utf-8") as stream:
+            raw = json.load(stream).get("lite_only_adult_keywords")
+        if isinstance(raw, list):
+            keywords.extend(
+                str(item).strip().lower() for item in raw if str(item).strip()
+            )
+    except (OSError, ValueError):
+        pass
+    return tuple(dict.fromkeys(keywords))
+
+
+def _is_adult_brand(candidate, keywords):
+    blob = f"{candidate['name']} {candidate['key']} {candidate['api']}".lower()
+    return any(word in blob for word in keywords)
+
+
 def collect_candidates(registry, tvbox, now):
     records = []
     if isinstance(registry, dict) and isinstance(registry.get("cms_apis"), list):
@@ -221,12 +247,27 @@ def collect_candidates(registry, tvbox, now):
     if isinstance(tvbox, dict) and isinstance(tvbox.get("sites"), list):
         records.extend(tvbox["sites"])
 
+    adult_keywords = _adult_brand_keywords()
     candidates, excluded = [], []
     seen_apis = set()
+    seen_adult_apis = set()
     for index, record in enumerate(records):
         candidate, reason = _candidate_from_record(record, now, index)
         if candidate is None:
             excluded.append({"api": "", "reason": reason})
+            continue
+        # 成人系品牌站按站点身份单列剔除，与内容双证据的 adult_content 互不影响
+        if _is_adult_brand(candidate, adult_keywords):
+            if candidate["api"] in seen_adult_apis:
+                continue
+            seen_adult_apis.add(candidate["api"])
+            excluded.append(
+                {
+                    "api": candidate["api"],
+                    "name": candidate["name"],
+                    "reason": "adult_brand_name",
+                }
+            )
             continue
         if candidate["api"] in seen_apis:
             excluded.append({"api": candidate["api"], "reason": "duplicate_library"})
@@ -529,9 +570,14 @@ def validate_health(value):
         raise ValueError("mytv health contains an invalid unavailable streak")
 
 
+def _cst_iso(value):
+    """按仓库统一时区规范，将时间戳序列化为北京时间（UTC+8）。"""
+    return value.astimezone(CST_TZ).isoformat()
+
+
 def _append_observation(history, api, checked_at, success, latency_ms):
     entry = {
-        "checked_at": checked_at.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
+        "checked_at": _cst_iso(checked_at),
         "success": bool(success),
         "latency_ms": int(latency_ms) if success else 0,
     }
@@ -551,7 +597,7 @@ def _prune_and_materialize_health(history, now):
             checked_at = _parse_timestamp(entry.get("checked_at"))
             if checked_at is None or checked_at < cutoff or checked_at > now:
                 continue
-            kept.append(entry)
+            kept.append(dict(entry, checked_at=_cst_iso(checked_at)))
             day = checked_at.date()
             daily.setdefault(day, []).append(entry)
         if not kept:
@@ -766,7 +812,7 @@ def generate_mytv_config(
     report_sites = [
         {
             "api": item.get("api", ""),
-            "name": "",
+            "name": item.get("name", ""),
             "fingerprint": "",
             "decision": "excluded",
             "exclusion_reason": item["reason"],
@@ -786,15 +832,20 @@ def generate_mytv_config(
             success,
             result["latency_ms"] or 0,
         )
-        report_sites.append(
-            _report_entry(
-                candidate,
-                "excluded" if result["reason"] else "pending",
-                result["reason"],
-                result,
-            )
+        entry = _report_entry(
+            candidate,
+            "excluded" if result["reason"] else "pending",
+            result["reason"],
+            result,
         )
+        report_sites.append(entry)
         if result["reason"] or result["latency_ms"] is None:
+            continue
+        # 客户端单接口只有 5 秒预算，均值延迟超门槛的接口必然先超时再空耗并发，单列一类排除
+        if result["latency_ms"] > MAX_AVG_LATENCY_MS:
+            entry["decision"] = "excluded"
+            entry["exclusion_reason"] = "high_latency"
+            excluded.append({"api": candidate["api"], "reason": "high_latency"})
             continue
         # 排序权重理由：成功率(0.50)决定能不能出结果，命中数占比(0.30)决定一次搜索能拼出几条线路，
         # 延迟得分(0.20)仅影响抢占 10 秒预算的快慢；无探测数据的接口一律排最后，禁止按字母兜底排序。
@@ -890,13 +941,15 @@ def generate_mytv_config(
             "search_disabled",
             "ignores_keyword",
             "adult_content",
+            "adult_brand_name",
+            "high_latency",
             "duplicate_library",
             "client_budget",
             "candidate_limit",
         )
     }
     report = {
-        "generated_at": now.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
+        "generated_at": _cst_iso(now),
         "summary": {
             "eligible_after_dedup": len(candidates),
             "probed": len(probed),
