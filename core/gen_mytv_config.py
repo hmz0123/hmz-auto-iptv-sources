@@ -704,7 +704,8 @@ def validate_mytv_config(payload):
     seen_apis = set()
     for site in sites:
         if not isinstance(site, dict) or not set(site).issubset(
-            {"key", "name", "type", "api", "searchable", "ext"}
+            {"key", "name", "type", "api", "searchable", "ext",
+             "latency", "health_score", "unavailable_days"}
         ):
             raise ValueError("mytv.json site has unsupported fields")
         if not {"key", "name", "type", "api", "searchable"}.issubset(site):
@@ -726,6 +727,23 @@ def validate_mytv_config(payload):
             or SECRET_EXT_RE.search(site["ext"])
         ):
             raise ValueError("mytv.json ext must be a non-empty credential-free string")
+        if "latency" in site and (
+            isinstance(site["latency"], bool)
+            or not isinstance(site["latency"], int)
+            or site["latency"] < 0
+        ):
+            raise ValueError("mytv.json site latency must be a non-negative integer")
+        if "health_score" in site and (
+            isinstance(site["health_score"], bool)
+            or not isinstance(site["health_score"], (int, float))
+        ):
+            raise ValueError("mytv.json site health_score must be a number")
+        if "unavailable_days" in site and (
+            isinstance(site["unavailable_days"], bool)
+            or not isinstance(site["unavailable_days"], int)
+            or site["unavailable_days"] < 0
+        ):
+            raise ValueError("mytv.json site unavailable_days must be a non-negative integer")
         api = normalize_api_url(site["api"])
         if not api or api != site["api"] or api in seen_apis:
             raise ValueError("mytv.json contains an invalid, unnormalized, or duplicate API")
@@ -843,7 +861,7 @@ def _atomic_write_outputs(entries):
                 pass
 
 
-def _make_site(candidate):
+def _make_site(candidate, streak=0):
     key = candidate["key"]
     if not key or key.lower().startswith("csp_"):
         key = re.sub(r"[^A-Za-z0-9_-]+", "_", urllib.parse.urlsplit(candidate["api"]).netloc).strip("_")
@@ -856,6 +874,14 @@ def _make_site(candidate):
     }
     if candidate["ext"]:
         site["ext"] = candidate["ext"]
+    # 富数据下发：消费端据此做初始排序与初始健康分，避免每次从零测速踩坑。
+    # latency 仅在实测值存在时下发；health_score 始终下发；unavailable_days 仅在非 0 时下发
+    latency_ms = candidate.get("latency_ms")
+    if latency_ms is not None:
+        site["latency"] = int(latency_ms)
+    site["health_score"] = round(float(candidate.get("health_score") or 0), 2)
+    if streak:
+        site["unavailable_days"] = int(streak)
     return site
 
 
@@ -1046,7 +1072,13 @@ def generate_mytv_config(
         raise ValueError(
             f"only {len(selected)} distinct searchable libraries passed; at least {MIN_SITES} required"
         )
-    sites = [_make_site(item["candidate"]) for item in selected]
+    sites = [
+        _make_site(
+            item["candidate"],
+            streak=health["streak_days"].get(item["candidate"]["api"], 0),
+        )
+        for item in selected
+    ]
     used_keys = set()
     for index, site in enumerate(sites, 1):
         if site["key"] in used_keys:

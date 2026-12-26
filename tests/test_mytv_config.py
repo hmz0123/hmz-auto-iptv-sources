@@ -84,6 +84,9 @@ class MyTvConfigTests(unittest.TestCase):
         self.assertEqual(payload["lives"], [mytv.LIVE_URL])
         self.assertEqual(len(payload["sites"]), 12)
         self.assertTrue(all("[高清]" not in site["name"] and "极速" not in site["name"] for site in payload["sites"]))
+        # 富数据下发：site 携带实测延迟与健康分（消费端据此做初始排序，避免从零测速）
+        self.assertTrue(all(isinstance(site.get("latency"), int) and site["latency"] >= 0 for site in payload["sites"]))
+        self.assertTrue(all(isinstance(site.get("health_score"), (int, float)) for site in payload["sites"]))
         self.assertEqual(report["summary"]["client_schedule"], {"total": 12, "started": 12})
         self.assertIn("duplicate_library", report["exclusion_counts"])
         for path in ("mytv.json", "mytv_report.json"):
