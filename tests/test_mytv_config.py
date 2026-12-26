@@ -202,8 +202,9 @@ class MyTvConfigTests(unittest.TestCase):
         self.assertEqual(result["reason"], "")
 
     def test_dispatch_simulation_trims_to_all_interfaces_started_before_budget(self):
-        self.assertEqual(mytv.simulate_client_dispatch(12), {"total": 12, "started": 12})
-        self.assertEqual(mytv.simulate_client_dispatch(13), {"total": 13, "started": 12})
+        # 新参数：单接口 3s、总预算 15s，6 并发 → 15s 内最多发起 30 个接口（5 轮 × 6）
+        self.assertEqual(mytv.simulate_client_dispatch(30), {"total": 30, "started": 30})
+        self.assertEqual(mytv.simulate_client_dispatch(31), {"total": 31, "started": 30})
 
     def test_probe_worker_count_is_capped_at_six(self):
         self._write_inputs()

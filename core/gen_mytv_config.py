@@ -31,7 +31,7 @@ MAX_OUTPUT_BYTES = 40 * 1024
 CONNECT_TIMEOUT = 5
 READ_TIMEOUT = 10
 MAX_WORKERS = 6
-SCHEDULER_BUDGET_SECONDS = 10
+SCHEDULER_BUDGET_SECONDS = 15
 POSITIVE_KEYWORDS = (
     ("庆余年", ("庆余年",)),
     ("流浪地球", ("流浪地球",)),
@@ -556,9 +556,9 @@ def _probe_candidate(candidate, timeout=None):
     }
 
 
-def simulate_client_dispatch(site_count, concurrency=6, request_timeout=5, budget=10):
-    # 客户端真实调度模型：6 个 worker 流式领取，单接口 5 秒预算（含空结果再发 ac=detail 共享同一预算），
-    # 全局总预算 10 秒；断言所有接口都能在 10 秒内被发起（started == total），不满足时裁剪尾部数量。
+def simulate_client_dispatch(site_count, concurrency=6, request_timeout=3, budget=15):
+    # 客户端真实调度模型：6 个 worker 流式领取，单接口 3 秒预算（含空结果再发 ac=detail 共享同一预算），
+    # 全局总预算 15 秒；断言所有接口都能在 15 秒内被发起（started == total），不满足时裁剪尾部数量。
     started = min(
         site_count,
         sum(
@@ -570,9 +570,9 @@ def simulate_client_dispatch(site_count, concurrency=6, request_timeout=5, budge
     return {"total": site_count, "started": started}
 
 
-def estimate_dispatchable(items, concurrency=6, request_timeout_ms=5000, budget_ms=10000):
+def estimate_dispatchable(items, concurrency=6, request_timeout_ms=3000, budget_ms=15000):
     # 基于「实测延迟」的调度估算：贴近客户端真实行为——6 个 worker 流式领取，
-    # 每个接口用实测延迟（缺失时按最坏 5 秒计），而非一律按满额 5 秒。
+    # 每个接口用实测延迟（缺失时按最坏 3 秒计），而非一律按满额 3 秒。
     # 高质量低延迟源因此能进更多站点，同时仍受 [request_timeout_ms] 上限与 [budget_ms] 总预算约束。
     latencies = [
         (item.get("latency_ms") or request_timeout_ms) for item in items
