@@ -331,5 +331,49 @@ class MyTvConfigTests(unittest.TestCase):
             self.assertEqual(stream.read(), original_report)
 
 
+    def test_write_actions_summary_includes_mytv_metrics(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            summary_file = os.path.join(temp_dir, "summary.md")
+            with open(summary_file, "w", encoding="utf-8") as stream:
+                stream.write("### 📺 TVBox 自动更新健康简报\n")
+            payload = {
+                "lives": [mytv.LIVE_URL],
+                "sites": [
+                    {"name": "测试资源", "api": "https://cms.example/api", "type": 1}
+                ],
+            }
+            report = {
+                "summary": {
+                    "eligible_after_dedup": 20,
+                    "probed": 20,
+                    "retained": 1,
+                    "client_schedule": {"total": 1, "started": 1},
+                    "keyword_hit_rate": 0.8,
+                },
+                "exclusion_counts": {"duplicate_library": 5, "hard_failure": 3},
+                "sites": [
+                    {
+                        "name": "测试资源",
+                        "api": "https://cms.example/api",
+                        "decision": "retained",
+                        "score": 0.75,
+                        "unavailable_streak_days": 0,
+                        "search": {"latency_ms": 320, "keyword_hit_rate": 0.8},
+                    }
+                ],
+            }
+            with mock.patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": summary_file}):
+                mytv.write_mytv_actions_summary(payload, report, "nonexistent-mytv.json")
+            with open(summary_file, "r", encoding="utf-8") as stream:
+                content = stream.read()
+            self.assertIn("TVBox 自动更新健康简报", content)
+            self.assertIn("mytv.json", content)
+            self.assertIn("保留站点 | **1**", content)
+            self.assertIn("直播镜像 | **1**", content)
+            self.assertIn("80.00%", content)
+            self.assertIn("测试资源", content)
+            self.assertIn("重复片库 5", content)
+
+
 if __name__ == "__main__":
     unittest.main()

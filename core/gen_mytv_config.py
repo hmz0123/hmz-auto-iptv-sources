@@ -1111,7 +1111,77 @@ def generate_mytv_config(
     print(f"Generated {output_path}: {len(sites)} keyword-verified libraries")
     print(f"Generated {report_path}: {len(report_sites)} probed or excluded records")
     print(f"Generated {summary_path}: {summary['site_count']} sites health summary")
+    write_mytv_actions_summary(payload, report, output_path)
     return payload, report
+
+
+def write_mytv_actions_summary(payload, report, output_path=OUTPUT_PATH):
+    """把本轮 mytv.json 实时指标追加到 Actions Summary（与主简报同页，无时序滞后）。"""
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if not summary_path:
+        return
+    try:
+        sites = payload.get("sites", [])
+        lives = payload.get("lives", [])
+        report_summary = report.get("summary", {})
+        counts = report.get("exclusion_counts", {})
+        by_api = {
+            item.get("api"): item
+            for item in report.get("sites", [])
+            if item.get("decision") == "retained"
+        }
+        schedule = report_summary.get("client_schedule", {})
+        try:
+            size_bytes = os.path.getsize(output_path)
+        except OSError:
+            size_bytes = 0
+        lines = [
+            "",
+            "#### 📱 mytv-android 配置 (`mytv.json`)",
+            "",
+            "| 指标 | 数值 |",
+            "| :--- | :--- |",
+            f"| 保留站点 | **{len(sites)}** 个（8~{MAX_SITES} 门禁，{size_bytes} B / {MAX_OUTPUT_BYTES} B） |",
+            f"| 直播镜像 | **{len(lives)}** 条（自有域名 + GitHub raw 灾备） |",
+            f"| 关键词命中率 | **{report_summary.get('keyword_hit_rate', 0):.2%}**（保留站均值） |",
+            f"| 客户端调度模拟 | 6 并发 / 3s 单接口 / {SCHEDULER_BUDGET_SECONDS}s 预算：发起 **{schedule.get('started', 0)}/{schedule.get('total', len(sites))}** |",
+            f"| 候选池 | 去重后 {report_summary.get('eligible_after_dedup', 0)} → 探测 {report_summary.get('probed', 0)} → 保留 {report_summary.get('retained', len(sites))} |",
+            "",
+            "| 优先级 | 站点 | 平均延迟 | 关键词命中 | 评分 | 连续不可用 |",
+            "| ---: | :--- | ---: | ---: | ---: | ---: |",
+        ]
+        for index, site in enumerate(sites, 1):
+            info = by_api.get(site.get("api"), {})
+            search = info.get("search", {})
+            latency = search.get("latency_ms")
+            hit_rate = search.get("keyword_hit_rate")
+            score = info.get("score")
+            streak = info.get("unavailable_streak_days", 0)
+            latency_text = f"{latency} ms" if latency is not None else "-"
+            hit_text = f"{hit_rate:.0%}" if hit_rate is not None else "-"
+            score_text = f"{score:.3f}" if score is not None else "-"
+            lines.append(
+                f"| {index} | {site.get('name', '')} | {latency_text} | {hit_text} | {score_text} | {streak} 天 |"
+            )
+        reason_labels = (
+            ("hard_failure", "硬失败"),
+            ("search_disabled", "不支持搜索"),
+            ("ignores_keyword", "无视关键词"),
+            ("adult_content", "成人内容"),
+            ("adult_brand_name", "成人站名"),
+            ("high_latency", "高延迟"),
+            ("duplicate_library", "重复片库"),
+            ("client_budget", "客户端预算"),
+            ("candidate_limit", "候选上限"),
+        )
+        excluded_text = "、".join(
+            f"{label} {counts[key]}" for key, label in reason_labels if counts.get(key)
+        )
+        lines += ["", "#### 🚫 mytv 排除统计", excluded_text or "无", ""]
+        with open(summary_path, "a", encoding="utf-8") as stream:
+            stream.write("\n".join(lines))
+    except Exception as exc:
+        print(f"写入 mytv Actions Summary 失败: {exc}")
 
 
 def main():
