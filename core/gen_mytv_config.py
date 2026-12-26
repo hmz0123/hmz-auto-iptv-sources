@@ -1120,6 +1120,15 @@ def write_mytv_actions_summary(payload, report, output_path=OUTPUT_PATH):
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if not summary_path:
         return
+    # 幂等保护：同一 job 的 GITHUB_STEP_SUMMARY 可能被重复追加，
+    # 已有本轮 mytv 段落时直接跳过，避免 Summary 出现两份相同表格。
+    marker = "#### 📱 mytv-android 配置 (`mytv.json`)"
+    try:
+        with open(summary_path, "r", encoding="utf-8") as stream:
+            if marker in stream.read():
+                return
+    except OSError:
+        pass
     try:
         sites = payload.get("sites", [])
         lives = payload.get("lives", [])

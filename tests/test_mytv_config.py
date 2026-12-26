@@ -364,6 +364,8 @@ class MyTvConfigTests(unittest.TestCase):
             }
             with mock.patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": summary_file}):
                 mytv.write_mytv_actions_summary(payload, report, "nonexistent-mytv.json")
+                # 同一 job 内重复调用时幂等跳过，避免 Summary 出现两份相同段落
+                mytv.write_mytv_actions_summary(payload, report, "nonexistent-mytv.json")
             with open(summary_file, "r", encoding="utf-8") as stream:
                 content = stream.read()
             self.assertIn("TVBox 自动更新健康简报", content)
@@ -373,6 +375,7 @@ class MyTvConfigTests(unittest.TestCase):
             self.assertIn("80.00%", content)
             self.assertIn("测试资源", content)
             self.assertIn("重复片库 5", content)
+            self.assertEqual(content.count("#### 📱 mytv-android 配置 (`mytv.json`)"), 1)
 
 
 if __name__ == "__main__":
