@@ -1,7 +1,7 @@
 {
   "lives": [
     "https://tv.hmz0123.eu.cc/tvbox_live.txt",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/hmz0123/hmz-auto-iptv-sources/main/tvbox_live.txt",
+    "https://gh-proxy.org/https://raw.githubusercontent.com/hmz0123/hmz-auto-iptv-sources/main/tvbox_live.txt",
     "https://cdn.gh-proxy.org/https://raw.githubusercontent.com/hmz0123/hmz-auto-iptv-sources/main/tvbox_live.txt"
   ],
   "sites": [
@@ -20,24 +20,24 @@
       "searchable": 1
     },
     {
-      "key": "jszy",
-      "name": "极速资源",
+      "key": "大众-2",
+      "name": "大众",
       "type": 1,
-      "api": "https://jszyapi.com/api.php/provide/vod",
+      "api": "https://cdn.dzzyapi.com/api.php/provide/vod",
       "searchable": 1
     },
     {
-      "key": "虎牙",
-      "name": "虎牙采集",
-      "type": 1,
-      "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
-      "searchable": 1
-    },
-    {
-      "key": "影视 | 尤酷[直连]",
-      "name": "影视 尤酷[直连]",
+      "key": "ukzy",
+      "name": "U酷资源",
       "type": 1,
       "api": "https://api.ukuapi.com/api.php/provide/vod",
+      "searchable": 1
+    },
+    {
+      "key": "hhzy",
+      "name": "豪华资源",
+      "type": 1,
+      "api": "https://hhzyapi.com/api.php/provide/vod",
       "searchable": 1
     },
     {
@@ -48,24 +48,38 @@
       "searchable": 1
     },
     {
+      "key": "gszy",
+      "name": "光速资源",
+      "type": 1,
+      "api": "https://api.guangsuapi.com/api.php/provide/vod",
+      "searchable": 1
+    },
+    {
+      "key": "虎牙",
+      "name": "虎牙采集",
+      "type": 1,
+      "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
+      "searchable": 1
+    },
+    {
+      "key": "subocaiji",
+      "name": "速博资源",
+      "type": 1,
+      "api": "https://subocj.com/api.php/provide/vod",
+      "searchable": 1
+    },
+    {
       "key": "非凡",
-      "name": "影视 非凡[直连]",
+      "name": "非凡影视",
       "type": 1,
-      "api": "http://ffzy.tv/api.php/provide/vod",
+      "api": "http://cj.ffzyapi.com/api.php/provide/vod",
       "searchable": 1
     },
     {
-      "key": "大众-2",
-      "name": "大众",
+      "key": "ikunzyapi_com",
+      "name": "ikun资源",
       "type": 1,
-      "api": "https://cdn.dzzyapi.com/api.php/provide/vod",
-      "searchable": 1
-    },
-    {
-      "key": "百度",
-      "name": "百度",
-      "type": 1,
-      "api": "https://api.apibdzy.com/api.php/provide/vod",
+      "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json",
       "searchable": 1
     },
     {
@@ -87,6 +101,13 @@
       "name": "木吉资源",
       "type": 1,
       "api": "https://mujiziyuan00.com/api.php/provide/vod",
+      "searchable": 1
+    },
+    {
+      "key": "bdzy",
+      "name": "百度资源",
+      "type": 1,
+      "api": "https://api.apibdzy.com/api.php/provide/vod",
       "searchable": 1
     },
     {
@@ -118,6 +139,13 @@
       "searchable": 1
     },
     {
+      "key": "zyz_apidouapicc",
+      "name": "豆豆资源站",
+      "type": 1,
+      "api": "https://api.douapi.cc/api.php/provide/vod",
+      "searchable": 1
+    },
+    {
       "key": "zyz_wwwjingpinxcom",
       "name": "精品X资源站",
       "type": 1,
@@ -132,13 +160,6 @@
       "searchable": 1
     },
     {
-      "key": "zyz_thzy1me",
-      "name": "桃花资源站",
-      "type": 1,
-      "api": "https://thzy1.me/api.php/provide/vod",
-      "searchable": 1
-    },
-    {
       "key": "zyz_apiyutucom",
       "name": "玉兔资源站",
       "type": 1,
@@ -146,31 +167,10 @@
       "searchable": 1
     },
     {
-      "key": "zyz_apixiaojizyliv",
-      "name": "小鸡资源站",
+      "key": "zyz_thzy1me",
+      "name": "桃花资源站",
       "type": 1,
-      "api": "https://api.xiaojizy.live/provide/vod",
-      "searchable": 1
-    },
-    {
-      "key": "樱花",
-      "name": "樱花 采集",
-      "type": 1,
-      "api": "https://m3u8.apiyhzy.com/api.php/provide/vod",
-      "searchable": 1
-    },
-    {
-      "key": "zyz_jkunzyapicom",
-      "name": "JKUN资源站",
-      "type": 1,
-      "api": "https://jkunzyapi.com/api.php/provide/vod",
-      "searchable": 1
-    },
-    {
-      "key": "zyz_apidouapicc",
-      "name": "豆豆资源站",
-      "type": 1,
-      "api": "https://api.douapi.cc/api.php/provide/vod",
+      "api": "https://thzy1.me/api.php/provide/vod",
       "searchable": 1
     }
   ]
