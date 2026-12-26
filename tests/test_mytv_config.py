@@ -16,8 +16,13 @@ class MyTvConfigTests(unittest.TestCase):
         self.old_cwd = os.getcwd()
         os.chdir(self.temp_dir.name)
         self.now = datetime(2026, 12, 24, 10, 0, tzinfo=timezone.utc)
+        # 隔离 Actions 的 GITHUB_STEP_SUMMARY：单测调用生成流程时不得污染真实简报
+        self._summary_env = mock.patch.dict(os.environ)
+        self._summary_env.start()
+        os.environ.pop("GITHUB_STEP_SUMMARY", None)
 
     def tearDown(self):
+        self._summary_env.stop()
         os.chdir(self.old_cwd)
         self.temp_dir.cleanup()
 
@@ -364,7 +369,7 @@ class MyTvConfigTests(unittest.TestCase):
             }
             with mock.patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": summary_file}):
                 mytv.write_mytv_actions_summary(payload, report, "nonexistent-mytv.json")
-                # 同一 job 内重复调用时幂等跳过，避免 Summary 出现两份相同段落
+                # 同一 job 内重复调用时幂等替换，避免 Summary 出现两份相同段落
                 mytv.write_mytv_actions_summary(payload, report, "nonexistent-mytv.json")
             with open(summary_file, "r", encoding="utf-8") as stream:
                 content = stream.read()
@@ -376,6 +381,51 @@ class MyTvConfigTests(unittest.TestCase):
             self.assertIn("测试资源", content)
             self.assertIn("重复片库 5", content)
             self.assertEqual(content.count("#### 📱 mytv-android 配置 (`mytv.json`)"), 1)
+
+    def test_generate_config_does_not_leak_into_actions_summary(self):
+        """单测生成假数据时不得暴露真实 GITHUB_STEP_SUMMARY（否则 Summary 混入 12 个 CMS 测试站）。"""
+        self.assertNotIn("GITHUB_STEP_SUMMARY", os.environ)
+        self._write_inputs()
+        with mock.patch.object(mytv, "_probe_candidate", side_effect=self._successful_probe):
+            mytv.generate_mytv_config(
+                registry_path="source_registry.json",
+                tvbox_path="tvbox.json",
+                output_path="mytv.json",
+                report_path="mytv_report.json",
+                health_path="mytv_health.json",
+                now=self.now,
+            )
+        self.assertNotIn("GITHUB_STEP_SUMMARY", os.environ)
+
+    def test_write_actions_summary_replaces_stale_section(self):
+        """旧的/残留的 mytv 段落应被本轮实时数据替换，而非让假数据占先。"""
+        with tempfile.TemporaryDirectory() as temp_dir:
+            summary_file = os.path.join(temp_dir, "summary.md")
+            with open(summary_file, "w", encoding="utf-8") as stream:
+                stream.write(
+                    "### 📺 TVBox 自动更新健康简报\n\n"
+                    "#### 📱 mytv-android 配置 (`mytv.json`)\n\n"
+                    "| 保留站点 | **12** 个 |\n\n"
+                    "#### 🚫 mytv 排除统计\n无\n"
+                )
+            payload = {
+                "lives": [mytv.LIVE_URL],
+                "sites": [{"name": "真实资源", "api": "https://real.example/api", "type": 1}],
+            }
+            report = {
+                "summary": {"keyword_hit_rate": 0.9, "client_schedule": {"total": 1, "started": 1}},
+                "exclusion_counts": {},
+                "sites": [],
+            }
+            with mock.patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": summary_file}):
+                mytv.write_mytv_actions_summary(payload, report, "nonexistent-mytv.json")
+            with open(summary_file, "r", encoding="utf-8") as stream:
+                content = stream.read()
+            self.assertEqual(content.count("#### 📱 mytv-android 配置 (`mytv.json`)"), 1)
+            self.assertIn("保留站点 | **1**", content)
+            self.assertIn("真实资源", content)
+            self.assertNotIn("**12** 个", content)
+            self.assertIn("### 📺 TVBox 自动更新健康简报", content)
 
 
 if __name__ == "__main__":

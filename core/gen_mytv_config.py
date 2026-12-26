@@ -1120,15 +1120,12 @@ def write_mytv_actions_summary(payload, report, output_path=OUTPUT_PATH):
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if not summary_path:
         return
-    # 幂等保护：同一 job 的 GITHUB_STEP_SUMMARY 可能被重复追加，
-    # 已有本轮 mytv 段落时直接跳过，避免 Summary 出现两份相同表格。
     marker = "#### 📱 mytv-android 配置 (`mytv.json`)"
     try:
         with open(summary_path, "r", encoding="utf-8") as stream:
-            if marker in stream.read():
-                return
+            existing = stream.read()
     except OSError:
-        pass
+        existing = ""
     try:
         sites = payload.get("sites", [])
         lives = payload.get("lives", [])
@@ -1187,8 +1184,20 @@ def write_mytv_actions_summary(payload, report, output_path=OUTPUT_PATH):
             f"{label} {counts[key]}" for key, label in reason_labels if counts.get(key)
         )
         lines += ["", "#### 🚫 mytv 排除统计", excluded_text or "无", ""]
-        with open(summary_path, "a", encoding="utf-8") as stream:
-            stream.write("\n".join(lines))
+        section = "\n".join(lines)
+        # 幂等保护：同标题段落已存在时用本轮实时数据替换，避免重复追加或旧数据占先
+        if marker in existing:
+            start = existing.index(marker)
+            end = len(existing)
+            for heading in ("\n## ", "\n### "):
+                pos = existing.find(heading, start + len(marker))
+                if pos != -1 and pos < end:
+                    end = pos
+            with open(summary_path, "w", encoding="utf-8") as stream:
+                stream.write(existing[:start] + section + existing[end:])
+        else:
+            with open(summary_path, "a", encoding="utf-8") as stream:
+                stream.write(section)
     except Exception as exc:
         print(f"写入 mytv Actions Summary 失败: {exc}")
 
