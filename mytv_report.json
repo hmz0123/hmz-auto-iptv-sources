@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-26T08:36:11.114740+08:00",
+  "generated_at": "2026-12-26T13:40:12.962563+08:00",
   "summary": {
     "eligible_after_dedup": 40,
     "probed": 40,
-    "retained": 12,
+    "retained": 24,
     "client_schedule": {
-      "total": 12,
-      "started": 12
+      "total": 24,
+      "started": 24
     },
-    "keyword_hit_rate": 0.7667,
+    "keyword_hit_rate": 0.5833,
     "pinyin_initials": {
       "measured": false,
       "prior_observation": "0/40 (user-provided)",
@@ -16,15 +16,15 @@
     }
   },
   "exclusion_counts": {
-    "hard_failure": 255,
-    "search_disabled": 4,
+    "hard_failure": 258,
+    "search_disabled": 3,
     "ignores_keyword": 7,
     "adult_content": 0,
     "adult_brand_name": 5,
     "high_latency": 0,
-    "duplicate_library": 71,
-    "client_budget": 11,
-    "candidate_limit": 21
+    "duplicate_library": 82,
+    "client_budget": 1,
+    "candidate_limit": 23
   },
   "sites": [
     {
@@ -83,11 +83,33 @@
       "unavailable_streak_days": 0
     },
     {
+      "api": "https://api.wujinapi.me/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_library",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 2
+    },
+    {
       "api": "",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
       "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://bfzyapi.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_library",
       "duplicate_of": "",
       "score": null,
       "search": null,
@@ -160,7 +182,18 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://api.guangsuapi.com/api.php/provide/vod",
+      "api": "http://api.guangsuapi.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_library",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://jszyapi.com/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -182,18 +215,7 @@
       "unavailable_streak_days": 2
     },
     {
-      "api": "https://jszyapi.com/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_library",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8",
+      "api": "http://ffzy.tv/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -215,6 +237,28 @@
       "unavailable_streak_days": 0
     },
     {
+      "api": "https://ikunzyapi.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_library",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://suonizy.net/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_library",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
       "api": "https://suoniapi.com/api.php/provide/vod/at/xml",
       "name": "",
       "fingerprint": "",
@@ -226,11 +270,2277 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://lzzyapi.com/api.php/provide/vod",
+      "api": "",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
-      "exclusion_reason": "duplicate_library",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
       "duplicate_of": "",
       "score": null,
       "search": null,
@@ -248,2284 +2558,7 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "http://ffzy5.tv/api.php/provide/vod",
+      "api": "https://hhzyapi.com/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -2536,7 +2569,7 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://360zy.com/api.php/provide/vod",
+      "api": "http://cj.lziapi.com/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -2547,7 +2580,7 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://cj.lziapi.com/api.php/provide/vod/at/xml",
+      "api": "https://360zy.com/api.php/seaxml/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -2555,7 +2588,7 @@
       "duplicate_of": "",
       "score": null,
       "search": null,
-      "unavailable_streak_days": 2
+      "unavailable_streak_days": 0
     },
     {
       "api": "http://cj.ffzyapi.com/api.php/provide/vod/at/xml",
@@ -2569,7 +2602,7 @@
       "unavailable_streak_days": 1
     },
     {
-      "api": "https://155api.com/api.php/provide/vod",
+      "api": "https://cj.lziapi.com/api.php/provide/vod/at/xml",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -2578,17 +2611,6 @@
       "score": null,
       "search": null,
       "unavailable_streak_days": 2
-    },
-    {
-      "api": "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/xml",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_library",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
     },
     {
       "api": "https://api.wujinapi.me/api.php/provide/vod",
@@ -2602,17 +2624,6 @@
       "unavailable_streak_days": 2
     },
     {
-      "api": "https://jkunzyapi.com/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_library",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
       "api": "https://apiyutu.com/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
@@ -2624,62 +2635,7 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://cdn.dzzyapi.com/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_library",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://m3u8.apiyhzy.com/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_library",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://aosikazy.com/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_library",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 2
-    },
-    {
-      "api": "https://slapibf.com/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_library",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 2
-    },
-    {
-      "api": "http://154.219.117.232:9981/jacloudapi.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_library",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 2
-    },
-    {
-      "api": "https://api.douapi.cc/api.php/provide/vod",
+      "api": "https://jkunzyapi.com/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -2701,7 +2657,117 @@
       "unavailable_streak_days": 0
     },
     {
+      "api": "https://api.douapi.cc/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_library",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://cdn.dzzyapi.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_library",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://sdzyapi.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_library",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 2
+    },
+    {
+      "api": "https://slapibf.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_library",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 2
+    },
+    {
+      "api": "https://aosikazy.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_library",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 2
+    },
+    {
+      "api": "https://www.mdzyapi.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_library",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://m3u8.apiyhzy.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_library",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://155api.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_library",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 2
+    },
+    {
+      "api": "http://154.219.117.232:9981/jacloudapi.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_library",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 2
+    },
+    {
       "api": "https://taopianapi.com/cjapi/mc/vod/json.html",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_library",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/xml",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -2723,7 +2789,7 @@
       "unavailable_streak_days": 2
     },
     {
-      "api": "http://caiji.dyttzyapi.com/api.php/provide/vod/at/xml",
+      "api": "https://api.yzzy-api.com/inc/api.php",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -2731,7 +2797,7 @@
       "duplicate_of": "",
       "score": null,
       "search": null,
-      "unavailable_streak_days": 0
+      "unavailable_streak_days": 2
     },
     {
       "api": "https://jipinvip1.com/api.php/provide/vod",
@@ -2743,17 +2809,6 @@
       "score": null,
       "search": null,
       "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://api.yzzy-api.com/inc/api.php",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_library",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 2
     },
     {
       "api": "https://bhziyuan.com/api.php/provide/vod",
@@ -2768,6 +2823,17 @@
     },
     {
       "api": "https://www.jingpinx.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_library",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://heiliaozyapi.com/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -2800,7 +2866,18 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://heiliaozyapi.com/api.php/provide/vod",
+      "api": "https://apilj.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_library",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 2
+    },
+    {
+      "api": "https://lbapi9.com/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -2811,7 +2888,7 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://apilj.com/api.php/provide/vod",
+      "api": "http://caiji.dyttzyapi.com/api.php/provide/vod/at/xml",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -2819,7 +2896,7 @@
       "duplicate_of": "",
       "score": null,
       "search": null,
-      "unavailable_streak_days": 2
+      "unavailable_streak_days": 0
     },
     {
       "api": "https://dy.7772888.xyz/api.php/tvbox",
@@ -2855,17 +2932,6 @@
       "unavailable_streak_days": 2
     },
     {
-      "api": "https://lbapi9.com/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_library",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
       "api": "https://jyzyapi.com/provide/vod",
       "name": "",
       "fingerprint": "",
@@ -2877,7 +2943,7 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "http://api.xinlangapi.com/xinlangapi.php/provide/vod",
+      "api": "https://api.ukuapi.com/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -2888,7 +2954,18 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://zuida.xyz/api.php/provide/vod",
+      "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_library",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://tyyszy.com/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -2899,7 +2976,7 @@
       "unavailable_streak_days": 1
     },
     {
-      "api": "http://tyyszy.com/api.php/provide/vod",
+      "api": "https://zuida.xyz/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -2921,7 +2998,7 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://sdzyapi.com/api.php/provide/vod",
+      "api": "http://api.xinlangapi.com/xinlangapi.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -2929,10 +3006,10 @@
       "duplicate_of": "",
       "score": null,
       "search": null,
-      "unavailable_streak_days": 2
+      "unavailable_streak_days": 0
     },
     {
-      "api": "http://caiji.dyttzyapi.com/api.php/provide/vod",
+      "api": "https://jinyingzy.com/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -2954,7 +3031,7 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://api.ukuapi88.com/api.php/provide/vod",
+      "api": "https://yayazy2.com/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -2965,7 +3042,7 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://api.wsyzy.net/api.php/provide/vod",
+      "api": "https://api.niuniuzy.me/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -2976,7 +3053,7 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://bfzyapi.com/api.php/provide/vod",
+      "api": "http://caiji.dyttzyapi.com/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -2998,7 +3075,7 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://caiji.moduapi.cc/api.php/provide/vod",
+      "api": "https://api.wsyzy.net/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -3020,6 +3097,17 @@
       "unavailable_streak_days": 0
     },
     {
+      "api": "https://api.changzhang.tv/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_library",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
       "api": "https://www.suboziyuan.net/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
@@ -3031,18 +3119,7 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://www.lovedan.net/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_library",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://mtzy5.com/api.php/provide/vod",
+      "api": "https://caiji.maotaizy.cc/api.php/provide/vod/at/josn",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -3064,7 +3141,7 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://api.juliang.live/api/provide/vod",
+      "api": "https://iqiyizyapi.com/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -3086,17 +3163,6 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://caiji.maotaizy.cc/api.php/provide/vod/from/mtm3u8/at/xml",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_library",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 1
-    },
-    {
       "api": "https://api.zeqaht.com/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
@@ -3108,7 +3174,7 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://mujiziyuan00.com/api.php/provide/vod",
+      "api": "https://api.juliang.live/api/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -3119,7 +3185,18 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://www.iqiyizyapi.com/api.php/provide/vod",
+      "api": "https://caiji.maotaizy.cc/api.php/provide/vod/from/mtm3u8/at/xml",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_library",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 1
+    },
+    {
+      "api": "https://mujiziyuan00.com/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -3135,6 +3212,50 @@
       "fingerprint": "",
       "decision": "excluded",
       "exclusion_reason": "duplicate_library",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
       "duplicate_of": "",
       "score": null,
       "search": null,
@@ -3542,7 +3663,18 @@
       "fingerprint": "",
       "decision": "excluded",
       "exclusion_reason": "duplicate_library",
-      "duplicate_of": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8",
+      "duplicate_of": "https://ikunzyapi.com/api.php/provide/vod",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_library",
+      "duplicate_of": "https://ikunzyapi.com/api.php/provide/vod",
       "score": null,
       "search": null,
       "unavailable_streak_days": 0
@@ -3554,6 +3686,39 @@
       "decision": "excluded",
       "exclusion_reason": "duplicate_library",
       "duplicate_of": "https://jyzyapi.com/provide/vod",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://jyzyapi.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_library",
+      "duplicate_of": "https://jyzyapi.com/provide/vod",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "http://api.guangsuapi.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_library",
+      "duplicate_of": "https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "http://cj.lziapi.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_library",
+      "duplicate_of": "https://cj.lziapi.com/api.php/provide/vod/at/xml",
       "score": null,
       "search": null,
       "unavailable_streak_days": 0
@@ -3575,7 +3740,7 @@
       "fingerprint": "",
       "decision": "excluded",
       "exclusion_reason": "duplicate_library",
-      "duplicate_of": "https://www.iqiyizyapi.com/api.php/provide/vod",
+      "duplicate_of": "https://iqiyizyapi.com/api.php/provide/vod",
       "score": null,
       "search": null,
       "unavailable_streak_days": 0
@@ -3592,18 +3757,18 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://app.bfzyapi.com/api.php/provide/vod",
+      "api": "https://caiji.maotaizy.cc/api.php/provide/vod/from/mtm3u8/at/xml",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
       "exclusion_reason": "duplicate_library",
-      "duplicate_of": "https://bfzyapi.com/api.php/provide/vod",
+      "duplicate_of": "https://caiji.maotaizy.cc/api.php/provide/vod/at/josn",
       "score": null,
       "search": null,
-      "unavailable_streak_days": 0
+      "unavailable_streak_days": 1
     },
     {
-      "api": "http://caiji.dyttzyapi.com/api.php/provide/vod",
+      "api": "https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -3614,7 +3779,29 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8",
+      "api": "https://ikunzyapi.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "candidate_limit",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "http://api.xinlangapi.com/xinlangapi.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "candidate_limit",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://jinyingzy.com/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -3636,7 +3823,7 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://www.hongniuzy2.com/api.php/provide/vod",
+      "api": "https://yayazy2.com/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -3647,7 +3834,7 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://api.ukuapi88.com/api.php/provide/vod",
+      "api": "https://api.niuniuzy.me/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -3658,7 +3845,7 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://bfzyapi.com/api.php/provide/vod",
+      "api": "https://suonizy.net/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -3667,152 +3854,31 @@
       "score": null,
       "search": null,
       "unavailable_streak_days": 0
+    },
+    {
+      "api": "http://caiji.dyttzyapi.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "candidate_limit",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://sdzyapi.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "candidate_limit",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 2
     },
     {
       "api": "https://api.vnzyz.com/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "candidate_limit",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://caiji.moduapi.cc/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "candidate_limit",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://lzzyapi.com/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "candidate_limit",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://taopianapi.com/cjapi/mc/vod/json.html",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "candidate_limit",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://api.yyzy-tv.vip/inc/apijson.php",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "candidate_limit",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "http://ffzy5.tv/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "candidate_limit",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://www.suboziyuan.net/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "candidate_limit",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://www.lovedan.net/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "candidate_limit",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://mtzy5.com/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "candidate_limit",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://bycj.rytvapi.com/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "candidate_limit",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://cj.rycjapi.com/api.php/provide/vod/at/xml",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "candidate_limit",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://www.iqiyizyapi.com/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "candidate_limit",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://360zy.com/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "candidate_limit",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -3834,47 +3900,130 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://155api.com/api.php/provide/vod",
-      "name": "155资源站",
-      "fingerprint": "23420340ee4a2fc1",
+      "api": "https://www.mdzyapi.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
       "decision": "excluded",
-      "exclusion_reason": "ignores_keyword",
+      "exclusion_reason": "candidate_limit",
+      "duplicate_of": "",
       "score": null,
-      "search": {
-        "reason": "ignores_keyword",
-        "search_success_rate": 1.0,
-        "keyword_hit_rate": 0.4,
-        "matched_keywords": [
-          "matrix",
-          "007"
-        ],
-        "positive_nonempty": 5,
-        "positive_total": 5,
-        "negative_result_count": 20,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0208,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 218,
-        "request_latency_ms": [
-          44,
-          243,
-          280,
-          263,
-          238,
-          237
-        ],
-        "error_count": 0,
-        "hit_count": 21
-      },
-      "unavailable_streak_days": 2
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://api.yyzy-tv.vip/inc/apijson.php",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "candidate_limit",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://bfzyapi.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "candidate_limit",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://api.changzhang.tv/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "candidate_limit",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://taopianapi.com/cjapi/mc/vod/json.html",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "candidate_limit",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://www.suboziyuan.net/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "candidate_limit",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://caiji.maotaizy.cc/api.php/provide/vod/at/josn",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "candidate_limit",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://360zy.com/api.php/seaxml/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "candidate_limit",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://bycj.rytvapi.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "candidate_limit",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://iqiyizyapi.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "candidate_limit",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://cj.rycjapi.com/api.php/provide/vod/at/xml",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "candidate_limit",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
     },
     {
       "api": "https://api.wujinapi.me/api.php/provide/vod",
       "name": "无尽资源站",
-      "fingerprint": "c5421c90a7894839",
+      "fingerprint": "41a6a775ef20c7d8",
       "decision": "excluded",
       "exclusion_reason": "ignores_keyword",
       "score": null,
@@ -3892,14 +4041,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 270,
+        "latency_ms": 314,
         "request_latency_ms": [
-          137,
-          197,
-          202,
-          596,
-          260,
-          228
+          377,
+          297,
+          369,
+          338,
+          265,
+          240
         ],
         "error_count": 0,
         "hit_count": 0
@@ -3907,49 +4056,12 @@
       "unavailable_streak_days": 2
     },
     {
-      "api": "https://jkunzyapi.com/api.php/provide/vod",
-      "name": "JKUN资源站",
-      "fingerprint": "9d5a7b53863c4832",
-      "decision": "excluded",
-      "exclusion_reason": "client_budget",
-      "score": 0.3048,
-      "search": {
-        "reason": "",
-        "search_success_rate": 0.2,
-        "keyword_hit_rate": 0.2,
-        "matched_keywords": [
-          "007"
-        ],
-        "positive_nonempty": 1,
-        "positive_total": 5,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.05,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 828,
-        "request_latency_ms": [
-          869,
-          123,
-          1096,
-          954,
-          908,
-          1017
-        ],
-        "error_count": 0,
-        "hit_count": 19
-      },
-      "unavailable_streak_days": 0
-    },
-    {
       "api": "https://apiyutu.com/api.php/provide/vod",
       "name": "玉兔资源站",
       "fingerprint": "b7e862dd7ba81a92",
-      "decision": "excluded",
-      "exclusion_reason": "client_budget",
-      "score": 0.32,
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.374667,
       "search": {
         "reason": "",
         "search_success_rate": 0.4,
@@ -3967,17 +4079,130 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 4738,
+        "latency_ms": 2180,
         "request_latency_ms": [
-          5921,
-          4741,
-          5369,
-          6108,
-          741,
-          5548
+          212,
+          3484,
+          4342,
+          2387,
+          469,
+          2183
         ],
         "error_count": 0,
         "hit_count": 13
+      },
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://jkunzyapi.com/api.php/provide/vod",
+      "name": "JKUN资源站",
+      "fingerprint": "3a36b824a920778a",
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.306867,
+      "search": {
+        "reason": "",
+        "search_success_rate": 0.2,
+        "keyword_hit_rate": 0.2,
+        "matched_keywords": [
+          "007"
+        ],
+        "positive_nonempty": 1,
+        "positive_total": 5,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.05,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 797,
+        "request_latency_ms": [
+          141,
+          137,
+          1134,
+          1684,
+          545,
+          1143
+        ],
+        "error_count": 0,
+        "hit_count": 19
+      },
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://api.ddapi.cc/api.php/provide/vod",
+      "name": "滴滴资源站",
+      "fingerprint": "527a41a357e74c05",
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.6336,
+      "search": {
+        "reason": "",
+        "search_success_rate": 0.6,
+        "keyword_hit_rate": 0.6,
+        "matched_keywords": [
+          "庆余年",
+          "霸王别姬",
+          "007"
+        ],
+        "positive_nonempty": 3,
+        "positive_total": 5,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.1739,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 696,
+        "request_latency_ms": [
+          649,
+          1348,
+          585,
+          545,
+          433,
+          618
+        ],
+        "error_count": 1,
+        "hit_count": 19
+      },
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://api.douapi.cc/api.php/provide/vod",
+      "name": "豆豆资源站",
+      "fingerprint": "6bcb1b92a377a7e1",
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.279267,
+      "search": {
+        "reason": "",
+        "search_success_rate": 0.2,
+        "keyword_hit_rate": 0.2,
+        "matched_keywords": [
+          "庆余年"
+        ],
+        "positive_nonempty": 1,
+        "positive_total": 5,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 1211,
+        "request_latency_ms": [
+          476,
+          460,
+          3213,
+          499,
+          2104,
+          513
+        ],
+        "error_count": 2,
+        "hit_count": 1
       },
       "unavailable_streak_days": 0
     },
@@ -3987,7 +4212,7 @@
       "fingerprint": "0bce6632c4e06320",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.803933,
+      "score": 0.8034,
       "search": {
         "reason": "",
         "search_success_rate": 0.8,
@@ -4007,14 +4232,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 541,
+        "latency_ms": 549,
         "request_latency_ms": [
-          124,
-          107,
-          757,
-          786,
-          666,
-          807
+          191,
+          193,
+          726,
+          723,
+          683,
+          778
         ],
         "error_count": 0,
         "hit_count": 29
@@ -4024,7 +4249,7 @@
     {
       "api": "https://caiji.diyizy.net/api.php/provide/vod",
       "name": "第一资源",
-      "fingerprint": "66fc418e587b687d",
+      "fingerprint": "7c255c03b9178e7e",
       "decision": "excluded",
       "exclusion_reason": "search_disabled",
       "score": null,
@@ -4042,83 +4267,11 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 232,
+        "latency_ms": 203,
         "request_latency_ms": [
-          232
+          203
         ],
         "error_count": 1,
-        "hit_count": 0
-      },
-      "unavailable_streak_days": 2
-    },
-    {
-      "api": "https://m3u8.apiyhzy.com/api.php/provide/vod",
-      "name": "樱花 采集",
-      "fingerprint": "c7f37858ed5c35a5",
-      "decision": "excluded",
-      "exclusion_reason": "client_budget",
-      "score": 0.33,
-      "search": {
-        "reason": "",
-        "search_success_rate": 0.2,
-        "keyword_hit_rate": 0.2,
-        "matched_keywords": [
-          "007"
-        ],
-        "positive_nonempty": 1,
-        "positive_total": 5,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 450,
-        "request_latency_ms": [
-          123,
-          137,
-          127,
-          934,
-          691,
-          687
-        ],
-        "error_count": 3,
-        "hit_count": 20
-      },
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://aosikazy.com/api.php/provide/vod",
-      "name": "奥斯卡资源站",
-      "fingerprint": "c6a9cfc1ed697f99",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "score": null,
-      "search": {
-        "reason": "hard_failure",
-        "search_success_rate": 0.0,
-        "keyword_hit_rate": 0.0,
-        "matched_keywords": [],
-        "positive_nonempty": 0,
-        "positive_total": 5,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 359,
-        "request_latency_ms": [
-          480,
-          276,
-          257,
-          651,
-          241,
-          249
-        ],
-        "error_count": 5,
         "hit_count": 0
       },
       "unavailable_streak_days": 2
@@ -4146,14 +4299,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 199,
+        "latency_ms": 215,
         "request_latency_ms": [
-          180,
-          176,
-          158,
-          210,
-          231,
-          240
+          212,
+          241,
+          232,
+          233,
+          190,
+          181
         ],
         "error_count": 0,
         "hit_count": 19
@@ -4161,160 +4314,9 @@
       "unavailable_streak_days": 2
     },
     {
-      "api": "http://154.219.117.232:9981/jacloudapi.php/provide/vod",
-      "name": "影视 建安",
-      "fingerprint": "c9549ec3e978f584",
-      "decision": "excluded",
-      "exclusion_reason": "ignores_keyword",
-      "score": null,
-      "search": {
-        "reason": "ignores_keyword",
-        "search_success_rate": 1.0,
-        "keyword_hit_rate": 0.0,
-        "matched_keywords": [],
-        "positive_nonempty": 5,
-        "positive_total": 5,
-        "negative_result_count": 20,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 1904,
-        "request_latency_ms": [
-          1891,
-          1992,
-          1898,
-          1873,
-          1872,
-          1895
-        ],
-        "error_count": 0,
-        "hit_count": 0
-      },
-      "unavailable_streak_days": 2
-    },
-    {
-      "api": "https://api.douapi.cc/api.php/provide/vod",
-      "name": "豆豆资源站",
-      "fingerprint": "6bcb1b92a377a7e1",
-      "decision": "retained",
-      "exclusion_reason": "",
-      "score": 0.5948,
-      "search": {
-        "reason": "",
-        "search_success_rate": 0.6,
-        "keyword_hit_rate": 0.6,
-        "matched_keywords": [
-          "庆余年",
-          "霸王别姬",
-          "007"
-        ],
-        "positive_nonempty": 3,
-        "positive_total": 5,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.1739,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 1278,
-        "request_latency_ms": [
-          706,
-          2447,
-          1668,
-          1708,
-          491,
-          648
-        ],
-        "error_count": 0,
-        "hit_count": 19
-      },
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://api.ddapi.cc/api.php/provide/vod",
-      "name": "滴滴资源站",
-      "fingerprint": "527a41a357e74c05",
-      "decision": "excluded",
-      "exclusion_reason": "client_budget",
-      "score": 0.554733,
-      "search": {
-        "reason": "",
-        "search_success_rate": 0.6,
-        "keyword_hit_rate": 0.6,
-        "matched_keywords": [
-          "庆余年",
-          "霸王别姬",
-          "007"
-        ],
-        "positive_nonempty": 3,
-        "positive_total": 5,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.1739,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 1879,
-        "request_latency_ms": [
-          885,
-          1028,
-          1204,
-          4633,
-          1010,
-          2512
-        ],
-        "error_count": 1,
-        "hit_count": 19
-      },
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://jipinvip1.com/api.php/provide/vod",
-      "name": "新极品资源站",
-      "fingerprint": "cbc041b063c434f1",
-      "decision": "excluded",
-      "exclusion_reason": "client_budget",
-      "score": 0.453733,
-      "search": {
-        "reason": "",
-        "search_success_rate": 0.4,
-        "keyword_hit_rate": 0.4,
-        "matched_keywords": [
-          "庆余年",
-          "007"
-        ],
-        "positive_nonempty": 2,
-        "positive_total": 5,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.1111,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 994,
-        "request_latency_ms": [
-          1130,
-          927,
-          1042,
-          1090,
-          737,
-          1040
-        ],
-        "error_count": 0,
-        "hit_count": 24
-      },
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://api.yzzy-api.com/inc/api.php",
-      "name": "柚子资源",
-      "fingerprint": "f086c17171ed12c1",
+      "api": "https://aosikazy.com/api.php/provide/vod",
+      "name": "奥斯卡资源站",
+      "fingerprint": "c6a9cfc1ed697f99",
       "decision": "excluded",
       "exclusion_reason": "hard_failure",
       "score": null,
@@ -4332,14 +4334,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 956,
+        "latency_ms": 285,
         "request_latency_ms": [
-          837,
-          1120,
-          651,
-          1788,
-          467,
-          870
+          275,
+          242,
+          263,
+          466,
+          238,
+          226
         ],
         "error_count": 5,
         "hit_count": 0
@@ -4347,12 +4349,195 @@
       "unavailable_streak_days": 2
     },
     {
+      "api": "https://m3u8.apiyhzy.com/api.php/provide/vod",
+      "name": "樱花 采集",
+      "fingerprint": "21a52c8e5a26c67f",
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.326133,
+      "search": {
+        "reason": "",
+        "search_success_rate": 0.2,
+        "keyword_hit_rate": 0.2,
+        "matched_keywords": [
+          "007"
+        ],
+        "positive_nonempty": 1,
+        "positive_total": 5,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 508,
+        "request_latency_ms": [
+          241,
+          160,
+          310,
+          709,
+          776,
+          849
+        ],
+        "error_count": 3,
+        "hit_count": 20
+      },
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://155api.com/api.php/provide/vod",
+      "name": "155资源站",
+      "fingerprint": "23420340ee4a2fc1",
+      "decision": "excluded",
+      "exclusion_reason": "ignores_keyword",
+      "score": null,
+      "search": {
+        "reason": "ignores_keyword",
+        "search_success_rate": 1.0,
+        "keyword_hit_rate": 0.4,
+        "matched_keywords": [
+          "matrix",
+          "007"
+        ],
+        "positive_nonempty": 5,
+        "positive_total": 5,
+        "negative_result_count": 20,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0208,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 223,
+        "request_latency_ms": [
+          272,
+          53,
+          255,
+          251,
+          251,
+          255
+        ],
+        "error_count": 0,
+        "hit_count": 21
+      },
+      "unavailable_streak_days": 2
+    },
+    {
+      "api": "http://154.219.117.232:9981/jacloudapi.php/provide/vod",
+      "name": "影视 建安",
+      "fingerprint": "d4eb7f6b4b6dfecd",
+      "decision": "excluded",
+      "exclusion_reason": "ignores_keyword",
+      "score": null,
+      "search": {
+        "reason": "ignores_keyword",
+        "search_success_rate": 1.0,
+        "keyword_hit_rate": 0.0,
+        "matched_keywords": [],
+        "positive_nonempty": 5,
+        "positive_total": 5,
+        "negative_result_count": 20,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 1935,
+        "request_latency_ms": [
+          1692,
+          1766,
+          2200,
+          1750,
+          1697,
+          2504
+        ],
+        "error_count": 0,
+        "hit_count": 0
+      },
+      "unavailable_streak_days": 2
+    },
+    {
+      "api": "https://api.yzzy-api.com/inc/api.php",
+      "name": "柚子资源",
+      "fingerprint": "cda4e39a4f0e4fbd",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "score": null,
+      "search": {
+        "reason": "hard_failure",
+        "search_success_rate": 0.0,
+        "keyword_hit_rate": 0.0,
+        "matched_keywords": [],
+        "positive_nonempty": 0,
+        "positive_total": 5,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 1104,
+        "request_latency_ms": [
+          809,
+          2224,
+          683,
+          1214,
+          1202,
+          489
+        ],
+        "error_count": 5,
+        "hit_count": 0
+      },
+      "unavailable_streak_days": 2
+    },
+    {
+      "api": "https://jipinvip1.com/api.php/provide/vod",
+      "name": "新极品资源站",
+      "fingerprint": "cbc041b063c434f1",
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.450067,
+      "search": {
+        "reason": "",
+        "search_success_rate": 0.4,
+        "keyword_hit_rate": 0.4,
+        "matched_keywords": [
+          "庆余年",
+          "007"
+        ],
+        "positive_nonempty": 2,
+        "positive_total": 5,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.1111,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 1049,
+        "request_latency_ms": [
+          1278,
+          1152,
+          1067,
+          956,
+          704,
+          1138
+        ],
+        "error_count": 0,
+        "hit_count": 24
+      },
+      "unavailable_streak_days": 0
+    },
+    {
       "api": "https://bhziyuan.com/api.php/provide/vod",
       "name": "百花资源站",
-      "fingerprint": "8239a2e637f34869",
-      "decision": "excluded",
-      "exclusion_reason": "client_budget",
-      "score": 0.465267,
+      "fingerprint": "753fa347f1a60db4",
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.465,
       "search": {
         "reason": "",
         "search_success_rate": 0.4,
@@ -4370,14 +4555,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 821,
+        "latency_ms": 825,
         "request_latency_ms": [
-          736,
-          791,
-          779,
-          865,
-          995,
-          762
+          780,
+          811,
+          768,
+          788,
+          1013,
+          788
         ],
         "error_count": 0,
         "hit_count": 15
@@ -4387,10 +4572,10 @@
     {
       "api": "https://www.jingpinx.com/api.php/provide/vod",
       "name": "精品X资源站",
-      "fingerprint": "b32f9e12c90d4cfa",
-      "decision": "excluded",
-      "exclusion_reason": "client_budget",
-      "score": 0.443867,
+      "fingerprint": "8ead87267d8c9f52",
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.4414,
       "search": {
         "reason": "",
         "search_success_rate": 0.4,
@@ -4408,14 +4593,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 1142,
+        "latency_ms": 1179,
         "request_latency_ms": [
-          1263,
-          1132,
-          1104,
-          1097,
-          1164,
-          1095
+          1290,
+          1181,
+          1116,
+          1169,
+          1170,
+          1148
         ],
         "error_count": 0,
         "hit_count": 25
@@ -4423,12 +4608,49 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://fqzy.me/api.php/provide/vod",
-      "name": "番茄资源站",
-      "fingerprint": "8f7bb8b09c82c23f",
+      "api": "https://heiliaozyapi.com/api.php/provide/vod",
+      "name": "黑料资源站",
+      "fingerprint": "5eacacd0abd0a0f0",
       "decision": "excluded",
       "exclusion_reason": "client_budget",
-      "score": 0.4244,
+      "score": 0.257067,
+      "search": {
+        "reason": "",
+        "search_success_rate": 0.2,
+        "keyword_hit_rate": 0.2,
+        "matched_keywords": [
+          "007"
+        ],
+        "positive_nonempty": 1,
+        "positive_total": 5,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.04,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 1544,
+        "request_latency_ms": [
+          1535,
+          1565,
+          1471,
+          1298,
+          1973,
+          1425
+        ],
+        "error_count": 0,
+        "hit_count": 48
+      },
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://fqzy.me/api.php/provide/vod",
+      "name": "番茄资源站",
+      "fingerprint": "76f704fc1fd2dacb",
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.4228,
       "search": {
         "reason": "",
         "search_success_rate": 0.4,
@@ -4446,14 +4668,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 1434,
+        "latency_ms": 1458,
         "request_latency_ms": [
-          1632,
-          1402,
-          1481,
-          1423,
-          1263,
-          1403
+          1656,
+          1467,
+          1461,
+          1401,
+          1245,
+          1520
         ],
         "error_count": 0,
         "hit_count": 28
@@ -4463,10 +4685,10 @@
     {
       "api": "https://thzy1.me/api.php/provide/vod",
       "name": "桃花资源站",
-      "fingerprint": "b6fb572b3427d2cf",
-      "decision": "excluded",
-      "exclusion_reason": "client_budget",
-      "score": 0.4134,
+      "fingerprint": "1ba82200ac15620d",
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.4106,
       "search": {
         "reason": "",
         "search_success_rate": 0.4,
@@ -4484,54 +4706,17 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 1599,
+        "latency_ms": 1641,
         "request_latency_ms": [
-          1847,
-          1633,
-          1554,
-          1692,
-          1252,
-          1616
+          1965,
+          1679,
+          1678,
+          1575,
+          1260,
+          1691
         ],
         "error_count": 0,
         "hit_count": 26
-      },
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://heiliaozyapi.com/api.php/provide/vod",
-      "name": "黑料资源站",
-      "fingerprint": "69c9a3f8d55d794f",
-      "decision": "excluded",
-      "exclusion_reason": "client_budget",
-      "score": 0.2594,
-      "search": {
-        "reason": "",
-        "search_success_rate": 0.2,
-        "keyword_hit_rate": 0.2,
-        "matched_keywords": [
-          "007"
-        ],
-        "positive_nonempty": 1,
-        "positive_total": 5,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.04,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 1509,
-        "request_latency_ms": [
-          1668,
-          1513,
-          1474,
-          1338,
-          1572,
-          1491
-        ],
-        "error_count": 0,
-        "hit_count": 48
       },
       "unavailable_streak_days": 0
     },
@@ -4559,14 +4744,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 1203,
+        "latency_ms": 1250,
         "request_latency_ms": [
-          1233,
-          1228,
-          1208,
-          1239,
-          1176,
-          1133
+          1212,
+          1249,
+          1225,
+          1273,
+          1280,
+          1258
         ],
         "error_count": 0,
         "hit_count": 21
@@ -4574,12 +4759,122 @@
       "unavailable_streak_days": 2
     },
     {
-      "api": "https://dy.7772888.xyz/api.php/tvbox",
-      "name": "分享爬虫",
-      "fingerprint": "b3ab063c4420baf9",
+      "api": "http://cj.ffzyapi.com/api.php/provide/vod/at/xml",
+      "name": "非凡采集",
+      "fingerprint": "fe696fee005d2f52",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "score": null,
+      "search": {
+        "reason": "hard_failure",
+        "search_success_rate": 0.0,
+        "keyword_hit_rate": 0.0,
+        "matched_keywords": [],
+        "positive_nonempty": 0,
+        "positive_total": 5,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 710,
+        "request_latency_ms": [
+          830,
+          803,
+          521,
+          706,
+          761,
+          638
+        ],
+        "error_count": 5,
+        "hit_count": 0
+      },
+      "unavailable_streak_days": 1
+    },
+    {
+      "api": "https://lbapi9.com/api.php/provide/vod",
+      "name": "乐播资源站",
+      "fingerprint": "f06f7de7a49d274d",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.761467,
+      "score": 0.574867,
+      "search": {
+        "reason": "",
+        "search_success_rate": 0.6,
+        "keyword_hit_rate": 0.4,
+        "matched_keywords": [
+          "matrix",
+          "007"
+        ],
+        "positive_nonempty": 3,
+        "positive_total": 5,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.2692,
+          "adult_only_keyword_count": 1,
+          "dual_evidence": false
+        },
+        "latency_ms": 677,
+        "request_latency_ms": [
+          347,
+          1010,
+          344,
+          983,
+          373,
+          1003
+        ],
+        "error_count": 0,
+        "hit_count": 19
+      },
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://api.xiaojizy.live/provide/vod",
+      "name": "小鸡资源站",
+      "fingerprint": "03519e67304e3e09",
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.329333,
+      "search": {
+        "reason": "",
+        "search_success_rate": 0.2,
+        "keyword_hit_rate": 0.2,
+        "matched_keywords": [
+          "庆余年"
+        ],
+        "positive_nonempty": 1,
+        "positive_total": 5,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 460,
+        "request_latency_ms": [
+          775,
+          654,
+          651,
+          214,
+          232,
+          231
+        ],
+        "error_count": 0,
+        "hit_count": 3
+      },
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://dy.7772888.xyz/api.php/tvbox",
+      "name": "分享爬虫",
+      "fingerprint": "2bcd6787f521d7ff",
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.763667,
       "search": {
         "reason": "",
         "search_success_rate": 0.8,
@@ -4599,14 +4894,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 1178,
+        "latency_ms": 1145,
         "request_latency_ms": [
-          1173,
-          1168,
-          1228,
-          1341,
-          940,
-          1215
+          1237,
+          1177,
+          1157,
+          1096,
+          956,
+          1248
         ],
         "error_count": 0,
         "hit_count": 37
@@ -4636,17 +4931,52 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 1226,
+        "latency_ms": 1255,
         "request_latency_ms": [
-          1210,
-          1229,
-          1219,
           1231,
-          1215,
-          1249
+          1225,
+          1241,
+          1261,
+          1281,
+          1293
         ],
         "error_count": 0,
         "hit_count": 18
+      },
+      "unavailable_streak_days": 2
+    },
+    {
+      "api": "https://cj.lziapi.com/api.php/provide/vod/at/xml",
+      "name": "量子采集",
+      "fingerprint": "a68a6aaba4bd2d66",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "score": null,
+      "search": {
+        "reason": "hard_failure",
+        "search_success_rate": 0.0,
+        "keyword_hit_rate": 0.0,
+        "matched_keywords": [],
+        "positive_nonempty": 0,
+        "positive_total": 5,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 2131,
+        "request_latency_ms": [
+          1278,
+          1321,
+          1346,
+          1250,
+          1204,
+          6389
+        ],
+        "error_count": 5,
+        "hit_count": 0
       },
       "unavailable_streak_days": 2
     },
@@ -4671,14 +5001,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 983,
+        "latency_ms": 988,
         "request_latency_ms": [
-          856,
-          930,
-          984,
-          1005,
-          1068,
-          1055
+          1060,
+          1020,
+          1048,
+          995,
+          792,
+          1013
         ],
         "error_count": 5,
         "hit_count": 0
@@ -4686,120 +5016,52 @@
       "unavailable_streak_days": 2
     },
     {
-      "api": "https://lbapi9.com/api.php/provide/vod",
-      "name": "乐播资源站",
-      "fingerprint": "3cabcc7973252d5c",
+      "api": "https://api.zeqaht.com/api.php/provide/vod",
+      "name": "发现站_166",
+      "fingerprint": "4b152ccabc6a3b9d",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.574,
+      "score": 0.743,
       "search": {
         "reason": "",
-        "search_success_rate": 0.6,
-        "keyword_hit_rate": 0.4,
+        "search_success_rate": 0.8,
+        "keyword_hit_rate": 0.8,
         "matched_keywords": [
-          "matrix",
+          "庆余年",
+          "流浪地球",
+          "霸王别姬",
           "007"
         ],
-        "positive_nonempty": 3,
+        "positive_nonempty": 4,
         "positive_total": 5,
         "negative_result_count": 0,
         "unsupported_message": false,
         "adult_evidence": {
-          "marked_item_ratio": 0.2692,
-          "adult_only_keyword_count": 1,
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 690,
+        "latency_ms": 1455,
         "request_latency_ms": [
-          1059,
-          374,
-          940,
-          362,
-          345,
-          1057
+          2572,
+          1262,
+          1256,
+          1173,
+          1519,
+          947
         ],
         "error_count": 0,
-        "hit_count": 19
+        "hit_count": 27
       },
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://cj.lziapi.com/api.php/provide/vod/at/xml",
-      "name": "量子采集",
-      "fingerprint": "3e5439848e33823a",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "score": null,
-      "search": {
-        "reason": "hard_failure",
-        "search_success_rate": 0.0,
-        "keyword_hit_rate": 0.0,
-        "matched_keywords": [],
-        "positive_nonempty": 0,
-        "positive_total": 5,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 2059,
-        "request_latency_ms": [
-          6407,
-          1360,
-          1155,
-          1092,
-          1181,
-          1161
-        ],
-        "error_count": 5,
-        "hit_count": 0
-      },
-      "unavailable_streak_days": 2
-    },
-    {
-      "api": "http://cj.ffzyapi.com/api.php/provide/vod/at/xml",
-      "name": "非凡采集",
-      "fingerprint": "4ebaeb535b9839cf",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "score": null,
-      "search": {
-        "reason": "hard_failure",
-        "search_success_rate": 0.0,
-        "keyword_hit_rate": 0.0,
-        "matched_keywords": [],
-        "positive_nonempty": 0,
-        "positive_total": 5,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 628,
-        "request_latency_ms": [
-          765,
-          523,
-          672,
-          398,
-          731,
-          681
-        ],
-        "error_count": 5,
-        "hit_count": 0
-      },
-      "unavailable_streak_days": 1
-    },
-    {
       "api": "https://api.juliang.live/api/provide/vod",
       "name": "巨量资源·1号VIP源",
-      "fingerprint": "0282ed141b2e31f5",
+      "fingerprint": "6fa3aa0fb1f72402",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.8982,
+      "score": 0.8962,
       "search": {
         "reason": "",
         "search_success_rate": 1.0,
@@ -4820,129 +5082,17 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 1527,
+        "latency_ms": 1557,
         "request_latency_ms": [
-          1826,
-          1566,
-          1389,
-          1307,
-          1771,
-          1303
+          1945,
+          1265,
+          1603,
+          1074,
+          1791,
+          1663
         ],
         "error_count": 0,
         "hit_count": 55
-      },
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://api.xiaojizy.live/provide/vod",
-      "name": "小鸡资源站",
-      "fingerprint": "2b2e0fc1c63772ee",
-      "decision": "excluded",
-      "exclusion_reason": "client_budget",
-      "score": 0.3392,
-      "search": {
-        "reason": "",
-        "search_success_rate": 0.2,
-        "keyword_hit_rate": 0.2,
-        "matched_keywords": [
-          "庆余年"
-        ],
-        "positive_nonempty": 1,
-        "positive_total": 5,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 312,
-        "request_latency_ms": [
-          625,
-          874,
-          70,
-          113,
-          88,
-          100
-        ],
-        "error_count": 0,
-        "hit_count": 3
-      },
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://caiji.maotaizy.cc/api.php/provide/vod/from/mtm3u8/at/xml",
-      "name": "茅台｜采集",
-      "fingerprint": "7ba4e6b4da063d6a",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "score": null,
-      "search": {
-        "reason": "hard_failure",
-        "search_success_rate": 0.0,
-        "keyword_hit_rate": 0.0,
-        "matched_keywords": [],
-        "positive_nonempty": 0,
-        "positive_total": 5,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 747,
-        "request_latency_ms": [
-          828,
-          659,
-          959,
-          644,
-          640,
-          751
-        ],
-        "error_count": 5,
-        "hit_count": 0
-      },
-      "unavailable_streak_days": 1
-    },
-    {
-      "api": "https://api.zeqaht.com/api.php/provide/vod",
-      "name": "发现站_166",
-      "fingerprint": "d9aad03d492e9a16",
-      "decision": "retained",
-      "exclusion_reason": "",
-      "score": 0.720667,
-      "search": {
-        "reason": "",
-        "search_success_rate": 0.8,
-        "keyword_hit_rate": 0.8,
-        "matched_keywords": [
-          "庆余年",
-          "流浪地球",
-          "霸王别姬",
-          "007"
-        ],
-        "positive_nonempty": 4,
-        "positive_total": 5,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 1790,
-        "request_latency_ms": [
-          2493,
-          1620,
-          1239,
-          1336,
-          2635,
-          1418
-        ],
-        "error_count": 0,
-        "hit_count": 27
       },
       "unavailable_streak_days": 0
     },
@@ -4952,7 +5102,7 @@
       "fingerprint": "0d5fef09bee2e724",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.7086,
+      "score": 0.703133,
       "search": {
         "reason": "",
         "search_success_rate": 0.8,
@@ -4972,14 +5122,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 1971,
+        "latency_ms": 2053,
         "request_latency_ms": [
-          2194,
-          2165,
-          2158,
-          1571,
-          1911,
-          1825
+          2266,
+          1872,
+          2010,
+          2261,
+          2300,
+          1611
         ],
         "error_count": 0,
         "hit_count": 8
@@ -4987,12 +5137,12 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://api.guangsuapi.com/api.php/provide/vod",
-      "name": "光速资源",
-      "fingerprint": "b12d90eaf40152cf",
+      "api": "https://jyzyapi.com/provide/vod",
+      "name": "金鹰资源",
+      "fingerprint": "823d0d5ddb67646e",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.824,
+      "score": 0.825267,
       "search": {
         "reason": "",
         "search_success_rate": 0.8,
@@ -5012,14 +5162,54 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 240,
+        "latency_ms": 221,
         "request_latency_ms": [
-          108,
-          114,
-          263,
-          326,
-          322,
-          305
+          129,
+          146,
+          135,
+          216,
+          403,
+          296
+        ],
+        "error_count": 0,
+        "hit_count": 34
+      },
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://jszyapi.com/api.php/provide/vod",
+      "name": "极速资源",
+      "fingerprint": "5a240d11ce337f98",
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.824933,
+      "search": {
+        "reason": "",
+        "search_success_rate": 0.8,
+        "keyword_hit_rate": 0.8,
+        "matched_keywords": [
+          "庆余年",
+          "流浪地球",
+          "霸王别姬",
+          "007"
+        ],
+        "positive_nonempty": 4,
+        "positive_total": 5,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 226,
+        "request_latency_ms": [
+          80,
+          88,
+          279,
+          264,
+          346,
+          299
         ],
         "error_count": 0,
         "hit_count": 34
@@ -5029,7 +5219,7 @@
     {
       "api": "https://suoniapi.com/api.php/provide/vod",
       "name": "索尼资源",
-      "fingerprint": "2dd4d9fd849f274b",
+      "fingerprint": "590e2efcdf3ebc38",
       "decision": "excluded",
       "exclusion_reason": "search_disabled",
       "score": null,
@@ -5047,9 +5237,9 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 44,
+        "latency_ms": 257,
         "request_latency_ms": [
-          44
+          257
         ],
         "error_count": 1,
         "hit_count": 0
@@ -5057,12 +5247,12 @@
       "unavailable_streak_days": 2
     },
     {
-      "api": "https://jyzyapi.com/provide/vod",
-      "name": "金鹰资源",
-      "fingerprint": "dc293c57115ec46c",
+      "api": "http://ffzy.tv/api.php/provide/vod",
+      "name": "影视 非凡[直连]",
+      "fingerprint": "e096a21912464a38",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.824267,
+      "score": 0.8076,
       "search": {
         "reason": "",
         "search_success_rate": 0.8,
@@ -5082,104 +5272,174 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 236,
+        "latency_ms": 486,
         "request_latency_ms": [
-          121,
-          274,
-          110,
-          254,
-          334,
-          324
-        ],
-        "error_count": 0,
-        "hit_count": 34
-      },
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://jszyapi.com/api.php/provide/vod",
-      "name": "影视 极速[直连]",
-      "fingerprint": "57c97210d6c99422",
-      "decision": "retained",
-      "exclusion_reason": "",
-      "score": 0.8264,
-      "search": {
-        "reason": "",
-        "search_success_rate": 0.8,
-        "keyword_hit_rate": 0.8,
-        "matched_keywords": [
-          "庆余年",
-          "流浪地球",
-          "霸王别姬",
-          "007"
-        ],
-        "positive_nonempty": 4,
-        "positive_total": 5,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 204,
-        "request_latency_ms": [
-          196,
-          237,
-          170,
-          161,
-          261,
-          199
-        ],
-        "error_count": 0,
-        "hit_count": 34
-      },
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "http://api.xinlangapi.com/xinlangapi.php/provide/vod",
-      "name": "新浪资源(切)",
-      "fingerprint": "52d1d014cd2a76d8",
-      "decision": "retained",
-      "exclusion_reason": "",
-      "score": 0.814,
-      "search": {
-        "reason": "",
-        "search_success_rate": 0.8,
-        "keyword_hit_rate": 0.8,
-        "matched_keywords": [
-          "庆余年",
-          "流浪地球",
-          "霸王别姬",
-          "007"
-        ],
-        "positive_nonempty": 4,
-        "positive_total": 5,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 390,
-        "request_latency_ms": [
-          407,
           397,
-          360,
-          330,
-          534,
-          314
+          255,
+          208,
+          209,
+          1209,
+          641
+        ],
+        "error_count": 0,
+        "hit_count": 33
+      },
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://api.ukuapi.com/api.php/provide/vod",
+      "name": "影视 尤酷[直连]",
+      "fingerprint": "12182da68e7a14e9",
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.8196,
+      "search": {
+        "reason": "",
+        "search_success_rate": 0.8,
+        "keyword_hit_rate": 0.8,
+        "matched_keywords": [
+          "庆余年",
+          "流浪地球",
+          "霸王别姬",
+          "007"
+        ],
+        "positive_nonempty": 4,
+        "positive_total": 5,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 306,
+        "request_latency_ms": [
+          394,
+          395,
+          174,
+          186,
+          303,
+          382
+        ],
+        "error_count": 0,
+        "hit_count": 29
+      },
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://www.hongniuzy2.com/api.php/provide/vod",
+      "name": "红牛资源",
+      "fingerprint": "672750db270925a1",
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.8188,
+      "search": {
+        "reason": "",
+        "search_success_rate": 0.8,
+        "keyword_hit_rate": 0.8,
+        "matched_keywords": [
+          "庆余年",
+          "流浪地球",
+          "霸王别姬",
+          "007"
+        ],
+        "positive_nonempty": 4,
+        "positive_total": 5,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 318,
+        "request_latency_ms": [
+          208,
+          187,
+          313,
+          306,
+          548,
+          347
         ],
         "error_count": 0,
         "hit_count": 34
       },
       "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
+      "name": "虎牙采集",
+      "fingerprint": "e5c26e08c2e69da9",
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.823733,
+      "search": {
+        "reason": "",
+        "search_success_rate": 0.8,
+        "keyword_hit_rate": 0.8,
+        "matched_keywords": [
+          "庆余年",
+          "流浪地球",
+          "霸王别姬",
+          "007"
+        ],
+        "positive_nonempty": 4,
+        "positive_total": 5,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 244,
+        "request_latency_ms": [
+          247,
+          118,
+          255,
+          264,
+          338,
+          245
+        ],
+        "error_count": 0,
+        "hit_count": 34
+      },
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://tyyszy.com/api.php/provide/vod",
+      "name": "天涯资源",
+      "fingerprint": "01e075ae4cb5fd6c",
+      "decision": "excluded",
+      "exclusion_reason": "search_disabled",
+      "score": null,
+      "search": {
+        "reason": "search_disabled",
+        "search_success_rate": 0.0,
+        "keyword_hit_rate": 0.0,
+        "matched_keywords": [],
+        "positive_nonempty": 0,
+        "positive_total": 5,
+        "negative_result_count": 0,
+        "unsupported_message": true,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 154,
+        "request_latency_ms": [
+          154
+        ],
+        "error_count": 1,
+        "hit_count": 0
+      },
+      "unavailable_streak_days": 1
     },
     {
       "api": "https://zuida.xyz/api.php/provide/vod",
       "name": "最大｜采集",
-      "fingerprint": "5374562dd3486d2a",
+      "fingerprint": "089fc372cf481c72",
       "decision": "excluded",
       "exclusion_reason": "ignores_keyword",
       "score": null,
@@ -5197,14 +5457,14 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 266,
+        "latency_ms": 329,
         "request_latency_ms": [
-          339,
-          289,
-          338,
-          166,
-          313,
-          151
+          327,
+          318,
+          357,
+          293,
+          364,
+          314
         ],
         "error_count": 0,
         "hit_count": 0
@@ -5212,42 +5472,12 @@
       "unavailable_streak_days": 1
     },
     {
-      "api": "http://tyyszy.com/api.php/provide/vod",
-      "name": "影视 天涯",
-      "fingerprint": "d6c9a83aa5f5fc36",
-      "decision": "excluded",
-      "exclusion_reason": "search_disabled",
-      "score": null,
-      "search": {
-        "reason": "search_disabled",
-        "search_success_rate": 0.0,
-        "keyword_hit_rate": 0.0,
-        "matched_keywords": [],
-        "positive_nonempty": 0,
-        "positive_total": 5,
-        "negative_result_count": 0,
-        "unsupported_message": true,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 125,
-        "request_latency_ms": [
-          125
-        ],
-        "error_count": 1,
-        "hit_count": 0
-      },
-      "unavailable_streak_days": 1
-    },
-    {
       "api": "https://api.apibdzy.com/api.php/provide/vod",
-      "name": "百度资源",
-      "fingerprint": "9ef50b7b6bf212d7",
+      "name": "百度",
+      "fingerprint": "573f0c83c719fd80",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.776333,
+      "score": 0.770067,
       "search": {
         "reason": "",
         "search_success_rate": 0.8,
@@ -5267,49 +5497,19 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 955,
+        "latency_ms": 1049,
         "request_latency_ms": [
-          831,
+          880,
+          1149,
           1085,
-          906,
-          1098,
-          937,
-          872
+          1109,
+          1125,
+          947
         ],
         "error_count": 0,
         "hit_count": 25
       },
       "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://sdzyapi.com/api.php/provide/vod",
-      "name": "闪电资源",
-      "fingerprint": "1464c6f2e6730469",
-      "decision": "excluded",
-      "exclusion_reason": "search_disabled",
-      "score": null,
-      "search": {
-        "reason": "search_disabled",
-        "search_success_rate": 0.0,
-        "keyword_hit_rate": 0.0,
-        "matched_keywords": [],
-        "positive_nonempty": 0,
-        "positive_total": 5,
-        "negative_result_count": 0,
-        "unsupported_message": true,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 222,
-        "request_latency_ms": [
-          222
-        ],
-        "error_count": 1,
-        "hit_count": 0
-      },
-      "unavailable_streak_days": 2
     }
   ]
 }
