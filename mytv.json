@@ -13,24 +13,10 @@
       "searchable": 1
     },
     {
-      "key": "电影天堂",
-      "name": "影视 电影天堂",
+      "key": "极速资源",
+      "name": "影视 极速[直连]",
       "type": 1,
-      "api": "http://caiji.dyttzyapi.com/api.php/provide/vod",
-      "searchable": 1
-    },
-    {
-      "key": "魔都",
-      "name": "魔都 采集",
-      "type": 1,
-      "api": "https://caiji.moduapi.cc/api.php/provide/vod",
-      "searchable": 1
-    },
-    {
-      "key": "影视 | 尤酷[直连]",
-      "name": "影视 尤酷[直连]",
-      "type": 1,
-      "api": "https://api.ukuapi.com/api.php/provide/vod",
+      "api": "https://jszyapi.com/api.php/provide/vod",
       "searchable": 1
     },
     {
@@ -41,31 +27,17 @@
       "searchable": 1
     },
     {
-      "key": "jszy",
-      "name": "极速资源",
+      "key": "gszy",
+      "name": "光速资源",
       "type": 1,
-      "api": "https://jszyapi.com/api.php/provide/vod",
+      "api": "https://api.guangsuapi.com/api.php/provide/vod",
       "searchable": 1
     },
     {
-      "key": "光速资源",
-      "name": "光速｜采集",
+      "key": "新浪资源",
+      "name": "新浪资源(切)",
       "type": 1,
-      "api": "http://api.guangsuapi.com/api.php/provide/vod",
-      "searchable": 1
-    },
-    {
-      "key": "虎牙",
-      "name": "虎牙采集",
-      "type": 1,
-      "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
-      "searchable": 1
-    },
-    {
-      "key": "ffzy",
-      "name": "非凡资源",
-      "type": 1,
-      "api": "https://cj.ffzyapi.com/api.php/provide/vod",
+      "api": "http://api.xinlangapi.com/xinlangapi.php/provide/vod",
       "searchable": 1
     },
     {
@@ -76,17 +48,45 @@
       "searchable": 1
     },
     {
-      "key": "非凡",
-      "name": "影视 非凡[直连]",
+      "key": "bdzy",
+      "name": "百度资源",
       "type": 1,
-      "api": "http://ffzy.tv/api.php/provide/vod",
+      "api": "https://api.apibdzy.com/api.php/provide/vod",
       "searchable": 1
     },
     {
-      "key": "ikun",
-      "name": "ikun资源",
+      "key": "爬虫影视",
+      "name": "分享爬虫",
       "type": 1,
-      "api": "https://ikunzyapi.com/api.php/provide/vod",
+      "api": "https://dy.7772888.xyz/api.php/tvbox",
+      "searchable": 1
+    },
+    {
+      "key": "disc_166",
+      "name": "发现站_166",
+      "type": 1,
+      "api": "https://api.zeqaht.com/api.php/provide/vod",
+      "searchable": 1
+    },
+    {
+      "key": "opentv_vod_8245528581",
+      "name": "木吉资源",
+      "type": 1,
+      "api": "https://mujiziyuan00.com/api.php/provide/vod",
+      "searchable": 1
+    },
+    {
+      "key": "zyz_apidouapicc",
+      "name": "豆豆资源站",
+      "type": 1,
+      "api": "https://api.douapi.cc/api.php/provide/vod",
+      "searchable": 1
+    },
+    {
+      "key": "zyz_lbapi9com",
+      "name": "乐播资源站",
+      "type": 1,
+      "api": "https://lbapi9.com/api.php/provide/vod",
       "searchable": 1
     }
   ]
