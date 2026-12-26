@@ -2,7 +2,11 @@ name: Daily IPTV Source Update & Speedtest
 
 on:
   schedule:
+    # 直播源几小时即失效，日内 4 次巡检（UTC 时间对应北京时间 04:17 / 10:17 / 16:17 / 22:17）
     - cron: '17 20 * * *'
+    - cron: '17 2 * * *'
+    - cron: '17 8 * * *'
+    - cron: '17 14 * * *'
   workflow_dispatch:
     inputs:
       compact_history:
