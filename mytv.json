@@ -2,7 +2,7 @@
   "lives": [
     "https://tv.hmz0123.eu.cc/tvbox_live.txt",
     "https://gh-proxy.com/https://raw.githubusercontent.com/hmz0123/hmz-auto-iptv-sources/main/tvbox_live.txt",
-    "https://gh-proxy.org/https://raw.githubusercontent.com/hmz0123/hmz-auto-iptv-sources/main/tvbox_live.txt"
+    "https://cdn.gh-proxy.org/https://raw.githubusercontent.com/hmz0123/hmz-auto-iptv-sources/main/tvbox_live.txt"
   ],
   "sites": [
     {
@@ -11,7 +11,7 @@
       "type": 1,
       "api": "https://api.juliang.live/api/provide/vod",
       "searchable": 1,
-      "latency": 1330,
+      "latency": 1594,
       "health_score": 57.2
     },
     {
@@ -20,35 +20,17 @@
       "type": 1,
       "api": "https://jszyapi.com/api.php/provide/vod",
       "searchable": 1,
-      "latency": 198,
+      "latency": 161,
       "health_score": 85.0
     },
     {
-      "key": "电影天堂",
-      "name": "天堂采集",
+      "key": "seed_dytt",
+      "name": "电影天堂",
       "type": 1,
-      "api": "http://caiji.dyttzyapi.com/api.php/provide/vod/from/dyttm3u8/at/m3u8",
+      "api": "http://caiji.dyttzyapi.com/api.php/provide/vod",
       "searchable": 1,
-      "latency": 117,
+      "latency": 240,
       "health_score": 60.0
-    },
-    {
-      "key": "api_43",
-      "name": "金鹰",
-      "type": 1,
-      "api": "https://jyzyapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "latency": 81,
-      "health_score": 60.0
-    },
-    {
-      "key": "gszy",
-      "name": "光速资源",
-      "type": 1,
-      "api": "https://api.guangsuapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "latency": 135,
-      "health_score": 85.0
     },
     {
       "key": "hnzy",
@@ -56,7 +38,7 @@
       "type": 1,
       "api": "https://www.hongniuzy2.com/api.php/provide/vod",
       "searchable": 1,
-      "latency": 223,
+      "latency": 194,
       "health_score": 85.0
     },
     {
@@ -65,34 +47,7 @@
       "type": 1,
       "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
       "searchable": 1,
-      "latency": 221,
-      "health_score": 60.0
-    },
-    {
-      "key": "大众-2",
-      "name": "大众",
-      "type": 1,
-      "api": "https://cdn.dzzyapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "latency": 262,
-      "health_score": 78.7
-    },
-    {
-      "key": "api_xinlangapi_com",
-      "name": "新浪资源",
-      "type": 1,
-      "api": "https://api.xinlangapi.com/xinlangapi.php/provide//vod",
-      "searchable": 1,
-      "latency": 137,
-      "health_score": 60.0
-    },
-    {
-      "key": "影视 | 尤酷[直连]",
-      "name": "影视 尤酷[直连]",
-      "type": 1,
-      "api": "https://api.ukuapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "latency": 207,
+      "latency": 183,
       "health_score": 60.0
     },
     {
@@ -101,25 +56,43 @@
       "type": 1,
       "api": "http://ffzy1.tv/api.php/provide/vod",
       "searchable": 1,
-      "latency": 178,
+      "latency": 183,
       "health_score": 78.0
     },
     {
-      "key": "🥣爱坤┃影视",
-      "name": "爱坤影视",
+      "key": "光速资源",
+      "name": "光速｜采集",
       "type": 1,
-      "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json",
+      "api": "http://api.guangsuapi.com/api.php/provide/vod",
       "searchable": 1,
-      "latency": 140,
+      "latency": 85,
       "health_score": 78.0
+    },
+    {
+      "key": "seed_xlzy",
+      "name": "新浪资源",
+      "type": 1,
+      "api": "http://api.xinlangapi.com/xinlangapi.php/provide/vod",
+      "searchable": 1,
+      "latency": 127,
+      "health_score": 60.0
+    },
+    {
+      "key": "大众-2",
+      "name": "大众",
+      "type": 1,
+      "api": "https://cdn.dzzyapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "latency": 238,
+      "health_score": 78.7
     },
     {
       "key": "百度",
-      "name": "百度采集",
+      "name": "百度",
       "type": 1,
       "api": "https://api.apibdzy.com/api.php/provide/vod",
       "searchable": 1,
-      "latency": 186,
+      "latency": 191,
       "health_score": 60.0
     },
     {
@@ -128,7 +101,7 @@
       "type": 1,
       "api": "https://dy.7772888.xyz/api.php/tvbox",
       "searchable": 1,
-      "latency": 1875,
+      "latency": 1258,
       "health_score": 67.6
     },
     {
@@ -137,7 +110,7 @@
       "type": 1,
       "api": "https://mujiziyuan00.com/api.php/provide/vod",
       "searchable": 1,
-      "latency": 1856,
+      "latency": 1962,
       "health_score": 56.0
     },
     {
@@ -146,7 +119,7 @@
       "type": 1,
       "api": "https://api.zeqaht.com/api.php/provide/vod",
       "searchable": 1,
-      "latency": 2480,
+      "latency": 2400,
       "health_score": 55.2
     },
     {
@@ -155,7 +128,7 @@
       "type": 1,
       "api": "https://api.douapi.cc/api.php/provide/vod",
       "searchable": 1,
-      "latency": 289,
+      "latency": 767,
       "health_score": 80.7
     },
     {
@@ -164,7 +137,7 @@
       "type": 1,
       "api": "https://lbapi9.com/api.php/provide/vod",
       "searchable": 1,
-      "latency": 433,
+      "latency": 994,
       "health_score": 67.0
     },
     {
@@ -173,7 +146,7 @@
       "type": 1,
       "api": "https://bhziyuan.com/api.php/provide/vod",
       "searchable": 1,
-      "latency": 723,
+      "latency": 758,
       "health_score": 70.6
     },
     {
@@ -182,7 +155,7 @@
       "type": 1,
       "api": "https://api.ddapi.cc/api.php/provide/vod",
       "searchable": 1,
-      "latency": 269,
+      "latency": 546,
       "health_score": 80.7
     },
     {
@@ -191,7 +164,7 @@
       "type": 1,
       "api": "https://www.jingpinx.com/api.php/provide/vod",
       "searchable": 1,
-      "latency": 906,
+      "latency": 803,
       "health_score": 69.5
     },
     {
@@ -200,7 +173,7 @@
       "type": 1,
       "api": "https://fqzy.me/api.php/provide/vod",
       "searchable": 1,
-      "latency": 981,
+      "latency": 859,
       "health_score": 67.8
     },
     {
@@ -209,7 +182,7 @@
       "type": 1,
       "api": "https://thzy1.me/api.php/provide/vod",
       "searchable": 1,
-      "latency": 1002,
+      "latency": 818,
       "health_score": 67.7
     },
     {
@@ -218,8 +191,35 @@
       "type": 1,
       "api": "https://api.vnzyz.com/api.php/provide/vod",
       "searchable": 1,
-      "latency": 212,
+      "latency": 255,
       "health_score": 65.0
+    },
+    {
+      "key": "樱花",
+      "name": "樱花 采集",
+      "type": 1,
+      "api": "https://m3u8.apiyhzy.com/api.php/provide/vod",
+      "searchable": 1,
+      "latency": 517,
+      "health_score": 75.4
+    },
+    {
+      "key": "zyz_jkunzyapicom",
+      "name": "JKUN资源站",
+      "type": 1,
+      "api": "https://jkunzyapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "latency": 222,
+      "health_score": 80.9
+    },
+    {
+      "key": "zyz_heiliaozyapico",
+      "name": "黑料资源站",
+      "type": 1,
+      "api": "https://heiliaozyapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "latency": 1038,
+      "health_score": 67.3
     }
   ]
 }
