@@ -1,0 +1,262 @@
+name: Daily IPTV Source Update & Speedtest
+
+on:
+  schedule:
+    # 直播源几小时即失效，日内 4 次巡检（UTC 时间对应北京时间 04:17 / 10:17 / 16:17 / 22:17）
+    - cron: '17 20 * * *'
+    - cron: '17 2 * * *'
+    - cron: '17 8 * * *'
+    - cron: '17 14 * * *'
+  workflow_dispatch:
+    inputs:
+      compact_history:
+        description: '立即压缩 Git 历史体积（保留最近 15 次提交）'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-update-main
+  cancel-in-progress: false
+
+jobs:
+  update-and-test:
+    runs-on: ubuntu-latest
+    # 聚合与测速实测 32~36 分钟，长尾源波动时 45 分钟会被取消（近 3 次运行均如此）；
+    # 放宽到 120 分钟让工作流走完，但不直接取消限制（默认 360 分钟），
+    # 以免卡死运行长时间占用 concurrency 组、阻塞后续巡检
+    timeout-minutes: 120
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Restore upstream snapshot cache
+        uses: actions/cache@v4
+        with:
+          path: cache
+          key: vod-snapshot-cache-${{ github.run_id }}
+          restore-keys: |
+            vod-snapshot-cache-
+
+      - name: Syntax check
+        run: python -m py_compile update_sources.py core/*.py
+
+      - name: Run offline unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Run source aggregation and speedtest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -u update_sources.py
+
+      - name: Generate Android TV mytv config
+        id: generate-mytv
+        run: python -u core/gen_mytv_config.py
+        continue-on-error: true
+
+      - name: Report mytv config generation failure
+        if: steps.generate-mytv.outcome == 'failure'
+        run: |
+          echo "::warning::mytv.json was not refreshed; the previous file is preserved."
+          echo "- Android TV config: generation failed its validation/probe gate; previous \`mytv.json\` was preserved." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit and push updated sources
+        env:
+          FORCE_COMPACT: ${{ github.event.inputs.compact_history }}
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          # 必须在暂存/提交之前记录检出基线，否则会被本步骤自己新造的提交误判为「远端已更新」
+          CHECKOUT_SHA=$(git rev-parse HEAD)
+
+          # 确保历史遗留的 cache 或 pycache 不再被 Git 追踪（实际文件保留在本地）
+          git rm -rf --cached --ignore-unmatch __pycache__ core/__pycache__ cache || true
+
+          # 显式暂存产物与配置，避免意外提交运行期生成的临时文件（替代 git add -A）
+          ADD_TARGETS="tvbox.json tvbox_lite.json tvbox_pan.json tvbox_cf_abs.json \
+            tvbox_proxy_abs.json tvbox_proxy_abs2.json token_template.json \
+            tvbox_live.txt dc.json home.json \
+            source_registry.json \
+            active_proxies.json active_proxies_lite.json \
+            mytv.json mytv_report.json mytv_health.json mytv_summary.json \
+            config/ jars/"
+          git add $ADD_TARGETS 2>/dev/null || true
+
+          if ! git diff --staged --quiet; then
+            CURRENT_TIME=$(TZ='Asia/Shanghai' date +'%Y-%m-%d %H:%M:%S')
+            git commit -m "chore: 自动更新测速视频源 ${CURRENT_TIME}"
+          else
+            echo "源与配置无实质变化，跳过提交。"
+          fi
+
+          # 并发推送保护（对应 AGENTS.md §3「并发推送须 rebase 重试」）：
+          # 本次测速耗时约 30 分钟，运行期间 main 可能被代码提交或另一轮更新推进。
+          # 先核对远端变化性质：代码/配置变化则本轮产物基于旧代码已过时，主动作废，
+          # 避免旧规则产物覆盖新代码；仅产物/文档变化则 rebase 后重新暂存推送。
+          BASE_SHA="$CHECKOUT_SHA"
+          git fetch origin main
+          REMOTE_SHA=$(git rev-parse origin/main)
+          SKIP_PUSH=false
+          SKIP_COMPACT=false
+          if [ "$BASE_SHA" != "$REMOTE_SHA" ]; then
+            if ! git diff --quiet "$BASE_SHA" "$REMOTE_SHA" -- core/ config/ .github/workflows/ update_sources.py; then
+              echo "远端 main 在本次运行期间更新了代码/配置，本轮产物基于旧代码已过时，跳过推送。" >> "$GITHUB_STEP_SUMMARY"
+              echo "远端代码已更新，本轮产物作废，等待后续运行。"
+              SKIP_PUSH=true
+            else
+              echo "远端 main 仅产物/文档更新，本轮改为 rebase 后推送，并跳过历史压缩。"
+              SKIP_COMPACT=true
+            fi
+          fi
+
+          REPO_SIZE_MB=$(du -sm .git | cut -f1)
+          DAY_OF_MONTH=$(TZ='Asia/Shanghai' date +'%d')
+          TOTAL_COMMITS=$(git rev-list --count HEAD)
+          CURRENT_JAR_MB=$(git ls-tree -r -l HEAD -- jars | awk '$4 ~ /^[0-9]+$/ { total += $4 } END { printf "%.1f", total / 1024 / 1024 }')
+          HISTORY_JAR_MB=$(git rev-list --objects HEAD | git cat-file --batch-check='%(objecttype) %(objectsize) %(rest)' | awk '$1 == "blob" && $NF ~ /\.jar$/ { total += $2 } END { printf "%.1f", total / 1024 / 1024 }')
+          echo "当前 .git 体积: ${REPO_SIZE_MB}MB；当前 JAR ${CURRENT_JAR_MB}MB / 历史唯一 JAR 对象估算 ${HISTORY_JAR_MB}MB；提交数 ${TOTAL_COMMITS}，日期 ${DAY_OF_MONTH} 号"
+
+          COMPACT_BY_POLICY=false
+          if [ "$FORCE_COMPACT" != "false" ] && { [ "$REPO_SIZE_MB" -gt 35 ] || [ "$DAY_OF_MONTH" = "01" ]; }; then
+            COMPACT_BY_POLICY=true
+          fi
+
+          KEEP_COMMITS=15
+          if [ "$REPO_SIZE_MB" -gt 35 ] && [ "$FORCE_COMPACT" != "true" ]; then
+            KEEP_COMMITS=5
+          fi
+
+          if { [ "$FORCE_COMPACT" = "true" ] || [ "$COMPACT_BY_POLICY" = "true" ]; } \
+            && [ "$TOTAL_COMMITS" -gt 20 ] \
+            && [ "$SKIP_PUSH" != "true" ] && [ "$SKIP_COMPACT" != "true" ]; then
+            echo "触发历史瘦身：保留最近 ${KEEP_COMMITS} 次提交并清理旧 JAR 对象..."
+
+            # 1. 备份忽略目录 cache 到 /tmp，供后续 actions/cache 保存最新快照
+            rm -rf /tmp/vod_cache_backup
+            if [ -d "cache" ]; then
+              cp -r cache /tmp/vod_cache_backup
+            fi
+
+            # 2. 确保工作区干净（保留被 .gitignore 忽略的 cache）
+            git reset --hard HEAD
+
+            KEEP_BASE=$(git rev-parse "HEAD~$((KEEP_COMMITS - 1))")
+            git checkout --orphan temp_branch "$KEEP_BASE"
+            git commit -m "chore: 保留近${KEEP_COMMITS}次提交并压缩仓库历史 ${CURRENT_TIME:-$(TZ='Asia/Shanghai' date +'%Y-%m-%d %H:%M:%S')}"
+
+            # 3. 逐条应用保留窗口内的后续提交，遇到空提交或重复补丁自动跳过
+            for COMMIT_HASH in $(git rev-list --reverse "${KEEP_BASE}..main"); do
+              git cherry-pick --allow-empty --keep-redundant-commits "$COMMIT_HASH" || git cherry-pick --skip
+            done
+
+            git branch -M temp_branch main
+            git reflog expire --expire=now --all
+            # 历史压缩使用 --force-with-lease 保护远端；若并发推送导致租约失效，重新同步 SHA 后重试
+            EXPECTED_MAIN_SHA=$(git rev-parse refs/remotes/origin/main)
+            for attempt in 1 2 3; do
+              if git push --force-with-lease="refs/heads/main:${EXPECTED_MAIN_SHA}" origin main; then
+                break
+              fi
+              if [ "$attempt" = "3" ]; then
+                echo "历史压缩推送重试 3 次仍失败，需人工处理。"
+                exit 1
+              fi
+              git fetch origin main
+              EXPECTED_MAIN_SHA=$(git rev-parse refs/remotes/origin/main)
+              sleep 3
+            done
+            git update-ref refs/remotes/origin/main main
+            git gc --prune=now --aggressive
+
+            # 4. 还原 cache 目录供 Post Cache 步骤保存
+            if [ -d "/tmp/vod_cache_backup" ]; then
+              rm -rf cache
+              mv /tmp/vod_cache_backup cache
+            fi
+
+            echo "历史压缩完成，当前 .git 体积: $(du -sm .git | cut -f1)MB，提交数: $(git rev-list --count HEAD)"
+          elif [ "$SKIP_PUSH" = "true" ]; then
+            echo "已跳过本次推送（远端代码已更新，本轮产物作废）。"
+          else
+            if [ "$SKIP_COMPACT" = "true" ]; then
+              # 远端仅有产物/文档更新：先收起未暂存改动，再 rebase 并重新暂存推送
+              for attempt in 1 2 3; do
+                STASHED=false
+                if ! git diff --quiet; then
+                  git stash push -m "daily-update-rebase" >/dev/null
+                  STASHED=true
+                fi
+                if ! git pull --rebase origin main; then
+                  git rebase --abort || true
+                  if [ "$STASHED" = "true" ]; then git stash pop || true; fi
+                  echo "并发 rebase 出现内容冲突，需人工处理，不执行强推。"
+                  exit 1
+                fi
+                if [ "$STASHED" = "true" ]; then git stash pop || true; fi
+                git add $ADD_TARGETS 2>/dev/null || true
+                if ! git diff --staged --quiet; then
+                  git commit -m "chore: 自动更新测速视频源 $(TZ='Asia/Shanghai' date +'%Y-%m-%d %H:%M:%S')"
+                fi
+                if git push origin main; then
+                  break
+                fi
+                if [ "$attempt" = "3" ]; then
+                  echo "并发推送重试 3 次仍失败，需人工处理。"
+                  exit 1
+                fi
+                sleep 3
+              done
+            else
+              # 常规路径：先尝试快进推送；仅在推送被拒时收起改动并 rebase 重试
+              for attempt in 1 2 3; do
+                if git push origin main; then
+                  break
+                fi
+                if [ "$attempt" = "3" ]; then
+                  echo "常规推送重试 3 次仍失败，需人工处理。"
+                  exit 1
+                fi
+                STASHED=false
+                if ! git diff --quiet; then
+                  git stash push -m "daily-update-rebase" >/dev/null
+                  STASHED=true
+                fi
+                if ! git pull --rebase origin main; then
+                  git rebase --abort || true
+                  if [ "$STASHED" = "true" ]; then git stash pop || true; fi
+                  echo "并发 rebase 出现内容冲突，需人工处理，不执行强推。"
+                  exit 1
+                fi
+                if [ "$STASHED" = "true" ]; then git stash pop || true; fi
+                git add $ADD_TARGETS 2>/dev/null || true
+                if ! git diff --staged --quiet; then
+                  git commit -m "chore: 自动更新测速视频源 $(TZ='Asia/Shanghai' date +'%Y-%m-%d %H:%M:%S')"
+                fi
+                sleep 3
+              done
+            fi
+          fi
+
+          FINAL_REPO_SIZE_MB=$(du -sm .git | cut -f1)
+          FINAL_COMMITS=$(git rev-list --count HEAD)
+          FINAL_HISTORY_JAR_MB=$(git rev-list --objects HEAD | git cat-file --batch-check='%(objecttype) %(objectsize) %(rest)' | awk '$1 == "blob" && $NF ~ /\.jar$/ { total += $2 } END { printf "%.1f", total / 1024 / 1024 }')
+          if [ "$FORCE_COMPACT" = "false" ]; then
+            HISTORY_ACTION="手动关闭压缩"
+          elif [ "$FINAL_COMMITS" -lt "$TOTAL_COMMITS" ]; then
+            HISTORY_ACTION="已压缩，保留 ${KEEP_COMMITS} 次提交"
+          else
+            HISTORY_ACTION="本次未压缩"
+          fi
+          echo "- Git 智能维护：${HISTORY_ACTION}；体积 ${REPO_SIZE_MB}MB → ${FINAL_REPO_SIZE_MB}MB；提交数 ${TOTAL_COMMITS} → ${FINAL_COMMITS}；历史 JAR 对象估算 ${HISTORY_JAR_MB}MB → ${FINAL_HISTORY_JAR_MB}MB（当前 JAR ${CURRENT_JAR_MB}MB）。" >> "$GITHUB_STEP_SUMMARY"

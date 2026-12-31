@@ -1,0 +1,77 @@
+name: Archive Root Docs
+
+# 自动将误放根目录的分析/优化/变更说明类 Markdown 归档到 docs/optimization/
+# 第一道防线是 AGENTS.md 的文档归档规范，本工作流负责兜底（任何途径推上来的根目录 MD 都会归位）
+on:
+  push:
+    branches: [main]
+    paths:
+      - "*.md"
+      - "!README.md"
+      - "!AGENTS.md"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-main-write
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Move root docs into docs/optimization/
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p docs/optimization
+          moved=0
+          for f in *.md; do
+            [ -e "$f" ] || continue
+            case "$f" in
+              README.md|AGENTS.md) continue ;;
+            esac
+            target="docs/optimization/$f"
+            if [ -e "$target" ]; then
+              stamp="$(date -u +%Y%m%d-%H%M%S)"
+              target="docs/optimization/${f%.md}-${stamp}.md"
+            fi
+            git mv "$f" "$target"
+            echo "Archived: $f -> $target"
+            moved=1
+          done
+          if [ "$moved" -eq 0 ]; then
+            echo "No root docs to archive."
+          fi
+
+      - name: Commit and push archived docs
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --cached --quiet; then
+            echo "No staged changes, nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "docs: 自动归档根目录说明文档至 docs/optimization/ [skip ci]"
+          # 与 daily_update 可能并发推送，冲突时 rebase 后重试
+          for i in 1 2 3; do
+            if git push origin main; then
+              echo "Archive pushed successfully."
+              exit 0
+            fi
+            echo "Push attempt $i failed, rebasing..."
+            git pull --rebase origin main
+          done
+          echo "Failed to push archived docs after 3 attempts."
+          exit 1
