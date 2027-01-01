@@ -324,6 +324,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": true,
         "latency_ms": 177
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 294
       }
     ],
     "https://ikunzyapi.com/api.php/provide/vod": [
@@ -547,6 +552,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": false,
         "latency_ms": 0
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": false,
+        "latency_ms": 0
       }
     ],
     "https://hongniuzy2.com/api.php/provide/vod": [
@@ -576,6 +586,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": true,
         "latency_ms": 169
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 213
       }
     ],
     "https://hhzyapi.com/api.php/provide/vod": [
@@ -618,6 +633,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": true,
         "latency_ms": 249
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 353
       }
     ],
     "https://api.ukuapi.com/api.php/provide/vod": [
@@ -705,6 +725,11 @@
         "checked_at": "2027-01-01T09:46:36.129900+08:00",
         "success": true,
         "latency_ms": 148
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 247
       }
     ],
     "https://taopianapi.com/cjapi/mc10/vod/json.html": [
@@ -761,6 +786,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": true,
         "latency_ms": 407
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 207
       }
     ],
     "https://bfzyapi.com/api.php/provide/vod": [
@@ -776,6 +806,11 @@
       },
       {
         "checked_at": "2026-12-24T20:55:06.995704+08:00",
+        "success": false,
+        "latency_ms": 0
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
         "success": false,
         "latency_ms": 0
       }
@@ -807,6 +842,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": true,
         "latency_ms": 164
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 365
       }
     ],
     "https://api.1080zyku.com/inc/apijson.php": [
@@ -1001,6 +1041,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": true,
         "latency_ms": 210
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 214
       }
     ],
     "https://api.ffzyapi.com/api.php/provide/vod": [
@@ -1035,6 +1080,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": true,
         "latency_ms": 314
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 578
       }
     ],
     "https://cj.lziapi.com/api.php/provide/vod": [
@@ -1266,6 +1316,11 @@
         "checked_at": "2026-12-31T17:54:24.724383+08:00",
         "success": true,
         "latency_ms": 206
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 212
       }
     ],
     "https://jyzyapi.com/provide/vod": [
@@ -1610,6 +1665,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": false,
         "latency_ms": 0
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": false,
+        "latency_ms": 0
       }
     ],
     "https://api.wujinapi.me/api.php/provide/vod": [
@@ -1817,6 +1877,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": false,
         "latency_ms": 0
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": false,
+        "latency_ms": 0
       }
     ],
     "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8": [
@@ -1941,6 +2006,11 @@
         "checked_at": "2027-01-01T05:14:12.746902+08:00",
         "success": true,
         "latency_ms": 596
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 599
       }
     ],
     "https://ckzy.me/api.php/provide/vod": [
@@ -2056,6 +2126,11 @@
       },
       {
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
+        "success": false,
+        "latency_ms": 0
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
         "success": false,
         "latency_ms": 0
       }
@@ -2503,6 +2578,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": true,
         "latency_ms": 714
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 751
       }
     ],
     "https://tyyszyapi.com/api.php/provide/vod": [
@@ -2552,6 +2632,11 @@
       },
       {
         "checked_at": "2026-12-31T17:54:24.724383+08:00",
+        "success": false,
+        "latency_ms": 0
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
         "success": false,
         "latency_ms": 0
       }
@@ -2766,6 +2851,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": true,
         "latency_ms": 886
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 1621
       }
     ],
     "https://api.douapi.cc/api.php/provide/vod": [
@@ -2978,6 +3068,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": true,
         "latency_ms": 757
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 1121
       }
     ],
     "http://api.xinlangapi.com/xinlangapi.php/provide/vod": [
@@ -3040,6 +3135,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": true,
         "latency_ms": 431
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 364
       }
     ],
     "https://apilsbzy1.com/api.php/provide/vod": [
@@ -3138,6 +3238,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": true,
         "latency_ms": 73
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 118
       }
     ],
     "https://yayazy2.com/api.php/provide/vod": [
@@ -3245,6 +3350,11 @@
       },
       {
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
+        "success": false,
+        "latency_ms": 0
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
         "success": false,
         "latency_ms": 0
       }
@@ -3387,6 +3497,11 @@
       },
       {
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
+        "success": false,
+        "latency_ms": 0
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
         "success": false,
         "latency_ms": 0
       }
@@ -3778,6 +3893,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": false,
         "latency_ms": 0
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": false,
+        "latency_ms": 0
       }
     ],
     "https://cdn.dzzyapi.com/api.php/provide/vod": [
@@ -3990,6 +4110,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": true,
         "latency_ms": 302
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 382
       }
     ],
     "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8": [
@@ -4152,6 +4277,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": true,
         "latency_ms": 252
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 285
       }
     ],
     "https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8": [
@@ -4443,6 +4573,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": false,
         "latency_ms": 0
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": false,
+        "latency_ms": 0
       }
     ],
     "http://caiji.dyttzyapi.com/api.php/provide/vod": [
@@ -4555,6 +4690,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": true,
         "latency_ms": 176
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 206
       }
     ],
     "https://lzzyapi.com/api.php/provide/vod": [
@@ -4633,6 +4773,11 @@
         "checked_at": "2027-01-01T05:14:12.746902+08:00",
         "success": true,
         "latency_ms": 300
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 333
       }
     ],
     "https://apibfzy.com/api.php/provide/vod": [
@@ -4862,6 +5007,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": false,
         "latency_ms": 0
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": false,
+        "latency_ms": 0
       }
     ],
     "https://caiji.moduapi.cc/api.php/provide/vod": [
@@ -4931,6 +5081,11 @@
         "checked_at": "2026-12-24T19:14:43.394845+08:00",
         "success": true,
         "latency_ms": 228
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": false,
+        "latency_ms": 0
       }
     ],
     "https://m3u8.apiyhzy.com/api.php/provide/vod": [
@@ -5143,6 +5298,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": true,
         "latency_ms": 398
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 1046
       }
     ],
     "https://haohuazy.com/api.php/provide/vod": [
@@ -5180,6 +5340,11 @@
       },
       {
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
+        "success": false,
+        "latency_ms": 0
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
         "success": false,
         "latency_ms": 0
       }
@@ -5360,6 +5525,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": true,
         "latency_ms": 819
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 965
       }
     ],
     "https://lzizy1.com/api.php/provide/vod": [
@@ -5395,6 +5565,11 @@
       },
       {
         "checked_at": "2026-12-25T20:42:59.703832+08:00",
+        "success": false,
+        "latency_ms": 0
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
         "success": false,
         "latency_ms": 0
       }
@@ -5548,6 +5723,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": false,
         "latency_ms": 0
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": false,
+        "latency_ms": 0
       }
     ],
     "http://cj.ffzyapi.com/api.php/provide/vod": [
@@ -5632,6 +5812,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": true,
         "latency_ms": 152
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 467
       }
     ],
     "https://www.suboziyuan.net/api.php/provide/vod": [
@@ -5649,6 +5834,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": true,
         "latency_ms": 390
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 456
       }
     ],
     "http://caiji.dyttzyapi.com/api.php/provide/vod/at/xml": [
@@ -5883,6 +6073,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": true,
         "latency_ms": 658
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 778
       }
     ],
     "http://ffzy.tv/api.php/provide/vod": [
@@ -5955,6 +6150,11 @@
         "checked_at": "2027-01-01T00:51:55.814392+08:00",
         "success": true,
         "latency_ms": 460
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 274
       }
     ],
     "http://caiji.dyttzyapi.com/api.php/provide/vod/from/dyttm3u8/at/m3u8": [
@@ -6209,6 +6409,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": true,
         "latency_ms": 1486
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 1342
       }
     ],
     "http://cj.lziapi.com/api.php/provide/vod": [
@@ -6428,6 +6633,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": false,
         "latency_ms": 0
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": false,
+        "latency_ms": 0
       }
     ],
     "https://subocj.com/api.php/provide/vod": [
@@ -6467,6 +6677,11 @@
         "checked_at": "2026-12-24T19:14:43.394845+08:00",
         "success": true,
         "latency_ms": 645
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 6496
       }
     ],
     "https://caiji.diyizy.net/api.php/provide/vod": [
@@ -6679,6 +6894,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": false,
         "latency_ms": 0
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": false,
+        "latency_ms": 0
       }
     ],
     "https://fqzy.me/api.php/provide/vod": [
@@ -6886,6 +7106,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": true,
         "latency_ms": 1727
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 1596
       }
     ],
     "https://thzy1.me/api.php/provide/vod": [
@@ -7093,6 +7318,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": true,
         "latency_ms": 1886
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 1772
       }
     ],
     "https://dy.7772888.xyz/api.php/tvbox": [
@@ -7300,6 +7530,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": true,
         "latency_ms": 964
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 1167
       }
     ],
     "http://cj.ffzyapi.com/api.php/provide/vod/at/xml": [
@@ -7604,6 +7839,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": false,
         "latency_ms": 0
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": false,
+        "latency_ms": 0
       }
     ],
     "https://api.xiaojizy.live/provide/vod": [
@@ -7669,6 +7909,11 @@
       },
       {
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
+        "success": false,
+        "latency_ms": 0
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
         "success": false,
         "latency_ms": 0
       }
@@ -7900,6 +8145,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": true,
         "latency_ms": 1328
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 1410
       }
     ],
     "https://naixxzy.com/api.php/provide/vod": [
@@ -8095,6 +8345,11 @@
       },
       {
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
+        "success": false,
+        "latency_ms": 0
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
         "success": false,
         "latency_ms": 0
       }
@@ -8304,6 +8559,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": true,
         "latency_ms": 408
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 728
       }
     ],
     "https://360zy.com/api.php/seaxml/vod": [
@@ -8545,6 +8805,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": false,
         "latency_ms": 0
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": false,
+        "latency_ms": 0
       }
     ],
     "https://mtzy5.com/api.php/provide/vod": [
@@ -8720,6 +8985,11 @@
         "checked_at": "2027-01-01T05:14:12.746902+08:00",
         "success": true,
         "latency_ms": 210
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 286
       }
     ],
     "http://hongniuzy2.com/api.php/provide/vod": [
@@ -8844,6 +9114,11 @@
       },
       {
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
+        "success": false,
+        "latency_ms": 0
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
         "success": false,
         "latency_ms": 0
       }
@@ -9092,6 +9367,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": true,
         "latency_ms": 1292
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 1358
       }
     ],
     "https://www.iqiyizyapi.com/api.php/provide/vod": [
@@ -9104,6 +9384,11 @@
         "checked_at": "2026-12-24T19:14:43.394845+08:00",
         "success": true,
         "latency_ms": 1164
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 9440
       }
     ],
     "https://www.lovedan.net/api.php/provide/vod": [
@@ -9337,6 +9622,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": true,
         "latency_ms": 1616
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 2030
       }
     ],
     "https://lovedan.net/api.php/provide/vod": [
@@ -9546,6 +9836,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": true,
         "latency_ms": 1984
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 2275
       }
     ],
     "https://api.maoyanapi.top/api.php/provide/vod": [
@@ -9623,6 +9918,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": false,
         "latency_ms": 0
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": false,
+        "latency_ms": 0
       }
     ],
     "https://caiji.qhzyapi.com/api.php/provide/vod": [
@@ -9662,6 +9962,11 @@
       },
       {
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
+        "success": false,
+        "latency_ms": 0
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
         "success": false,
         "latency_ms": 0
       }
@@ -10022,6 +10327,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": true,
         "latency_ms": 522
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 1324
       }
     ],
     "https://api.dyttcj.com/api.php/provide/vod/at/json": [
@@ -10053,6 +10363,11 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": true,
         "latency_ms": 150
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 332
       }
     ],
     "https://bycj.rytvapi.com/api.php/provide/vod": [
@@ -10060,11 +10375,21 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": true,
         "latency_ms": 272
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 447
       }
     ],
     "https://cj.rycjapi.com/api.php/provide/vod/at/xml": [
       {
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
+        "success": false,
+        "latency_ms": 0
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
         "success": false,
         "latency_ms": 0
       }
@@ -10074,6 +10399,25 @@
         "checked_at": "2027-01-01T13:29:35.165166+08:00",
         "success": true,
         "latency_ms": 1836
+      },
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": true,
+        "latency_ms": 2028
+      }
+    ],
+    "https://caiji.maotaizy.cc/api.php/provide/vod": [
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": false,
+        "latency_ms": 0
+      }
+    ],
+    "https://video.adminqt.cn/api.php/provide/vod": [
+      {
+        "checked_at": "2027-01-01T18:22:28.532331+08:00",
+        "success": false,
+        "latency_ms": 0
       }
     ]
   },
@@ -10092,7 +10436,7 @@
     "https://taopianapi.com/cjapi/mc10/vod/json.html": 0,
     "https://mdzyapi.com/api.php/provide/vod": 0,
     "https://www.mdzyapi.com/api.php/provide/vod": 0,
-    "https://bfzyapi.com/api.php/provide/vod": 0,
+    "https://bfzyapi.com/api.php/provide/vod": 1,
     "https://subocaiji.com/api.php/provide/vod": 0,
     "https://taopianapi.com/cjapi/mc/vod/json.html": 0,
     "https://api.1080zyku.com/inc/apijson.php": 0,
@@ -10115,7 +10459,7 @@
     "https://jkunzyapi.com/api.php/provide/vod": 0,
     "https://tyyszyapi.com/api.php/provide/vod": 0,
     "https://api.niuniuzy.me/api.php/provide/vod": 0,
-    "https://suonizy.net/api.php/provide/vod": 0,
+    "https://suonizy.net/api.php/provide/vod": 3,
     "https://api.ddapi.cc/api.php/provide/vod": 0,
     "https://api.douapi.cc/api.php/provide/vod": 0,
     "http://api.xinlangapi.com/xinlangapi.php/provide/vod": 0,
@@ -10146,7 +10490,7 @@
     "https://apibfzy.com/api.php/provide/vod": 1,
     "http://154.219.117.232:9981/jacloudapi.php/provide/vod": 8,
     "https://caiji.moduapi.cc/api.php/provide/vod": 0,
-    "https://api.wsyzy.net/api.php/provide/vod": 0,
+    "https://api.wsyzy.net/api.php/provide/vod": 1,
     "https://m3u8.apiyhzy.com/api.php/provide/vod": 0,
     "https://haohuazy.com/api.php/provide/vod": 0,
     "https://api.1080zyku.com/inc/api_mac10.php": 1,
@@ -10154,7 +10498,7 @@
     "https://apidanaizi.com/api.php/provide/vod": 0,
     "https://api.yzzy-api.com/inc/api.php/provide/vod": 0,
     "https://jipinvip1.com/api.php/provide/vod": 0,
-    "https://lzizy1.com/api.php/provide/vod": 0,
+    "https://lzizy1.com/api.php/provide/vod": 1,
     "https://api.yyzy-tv.vip/inc/apijson.php": 0,
     "http://fhapi9.com/api.php/provide/vod": 0,
     "https://api.yzzy-api.com/inc/api.php": 1,
@@ -10245,6 +10589,8 @@
     "https://caiji.xgzyapi.com/api.php/provide/vod": 0,
     "https://bycj.rytvapi.com/api.php/provide/vod": 0,
     "https://cj.rycjapi.com/api.php/provide/vod/at/xml": 1,
-    "https://caiji.jjzyapi.com/api.php/provide/vod": 0
+    "https://caiji.jjzyapi.com/api.php/provide/vod": 0,
+    "https://caiji.maotaizy.cc/api.php/provide/vod": 1,
+    "https://video.adminqt.cn/api.php/provide/vod": 1
   }
 }
