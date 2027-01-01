@@ -87,7 +87,8 @@ class MyTvConfigTests(unittest.TestCase):
         # 富数据下发：site 携带实测延迟与健康分（消费端据此做初始排序，避免从零测速）
         self.assertTrue(all(isinstance(site.get("latency"), int) and site["latency"] >= 0 for site in payload["sites"]))
         self.assertTrue(all(isinstance(site.get("health_score"), (int, float)) for site in payload["sites"]))
-        self.assertEqual(report["summary"]["client_schedule"], {"total": 12, "started": 12})
+        self.assertEqual(report["summary"]["client_schedule"]["total"], 12)
+        self.assertEqual(report["summary"]["client_schedule"]["started"], 12)
         self.assertIn("duplicate_library", report["exclusion_counts"])
         for path in ("mytv.json", "mytv_report.json"):
             raw = self._read_bytes(path)
@@ -123,7 +124,8 @@ class MyTvConfigTests(unittest.TestCase):
         self.assertEqual([item[1] for item in requested], [term for term, _ in mytv.POSITIVE_KEYWORDS] + [mytv.NEGATIVE_KEYWORD])
         self.assertTrue(all(item[2] == "videolist" for item in requested))
         self.assertEqual(result["matched_keywords"], ["庆余年", "流浪地球", "matrix"])
-        self.assertEqual(result["keyword_hit_rate"], 0.6)
+        self.assertEqual(result["keyword_hit_rate"], 0.5)
+        self.assertIn("狂飙", [term for term, _ in mytv.POSITIVE_KEYWORDS])
         self.assertEqual(mytv._build_search_url(candidate["api"], "流浪地球"), candidate["api"] + "?ac=videolist&wd=%E6%B5%81%E6%B5%AA%E5%9C%B0%E7%90%83&pg=1")
 
     def test_unsupported_search_message_is_detected_even_on_error_status(self):
@@ -209,10 +211,104 @@ class MyTvConfigTests(unittest.TestCase):
             result = mytv._probe_candidate(candidate)
         self.assertEqual(result["reason"], "")
 
-    def test_dispatch_simulation_trims_to_all_interfaces_started_before_budget(self):
-        # 新参数：单接口 3s、总预算 15s，6 并发 → 15s 内最多发起 30 个接口（5 轮 × 6）
-        self.assertEqual(mytv.simulate_client_dispatch(30), {"total": 30, "started": 30})
-        self.assertEqual(mytv.simulate_client_dispatch(31), {"total": 31, "started": 30})
+    def test_dispatch_simulation_matches_two_phase_client_budgets(self):
+        # 消费端：首轮最多 40 站 / 15s、尾部最多 25 站 / 8s；6 并发、单接口 3s 最坏模型
+        self.assertEqual(mytv.simulate_client_dispatch(30)["started"], 30)
+        schedule40 = mytv.simulate_client_dispatch(40)
+        self.assertEqual(schedule40["total"], 40)
+        self.assertEqual(schedule40["first_round"], {"total": 40, "started": 30, "budget": 15})
+        self.assertEqual(schedule40["tail"], {"total": 0, "started": 0, "budget": 8})
+        self.assertEqual(schedule40["started"], 30)
+        schedule60 = mytv.simulate_client_dispatch(60)
+        self.assertEqual(schedule60["total"], 60)
+        self.assertEqual(schedule60["first_round"], {"total": 40, "started": 30, "budget": 15})
+        self.assertEqual(schedule60["tail"], {"total": 20, "started": 18, "budget": 8})
+        self.assertEqual(schedule60["started"], 48)
+        schedule90 = mytv.simulate_client_dispatch(90)
+        self.assertEqual(schedule90["tail"]["total"], 25)
+        self.assertEqual(schedule90["started"], 48)
+
+    def test_estimate_dispatchable_covers_first_round_and_tail_wave(self):
+        fast = [{"latency_ms": 500} for _ in range(60)]
+        self.assertEqual(mytv.estimate_dispatchable(fast), 60)
+        slow = [{"latency_ms": 3000} for _ in range(60)]
+        # 首轮 30 个 + 尾部 8s 内最多跑完 12 个（3000ms × 2 轮 × 6 并发）
+        self.assertEqual(mytv.estimate_dispatchable(slow), 42)
+        # 只比 40 多 10 个时，尾部只覆盖超出的 10 个
+        self.assertEqual(mytv.estimate_dispatchable([{"latency_ms": 3000}] * 50), 40)
+
+    def test_duplicate_record_is_split_from_duplicate_library(self):
+        records = [
+            {"type": 1, "key": "a", "name": "A", "api": "https://a.example/api"},
+            {"type": 1, "key": "mirror1", "name": "M1", "api": "https://m1.example/api", "fingerprint": "same"},
+        ]
+        tvbox_sites = [
+            {"type": 1, "key": "a2", "name": "A2", "api": "https://a.example/api"},
+            {"type": 1, "key": "mirror2", "name": "M2", "api": "https://m2.example/api", "fingerprint": "same"},
+        ]
+        candidates, excluded = mytv.collect_candidates(
+            {"cms_apis": records}, {"sites": tvbox_sites}, self.now
+        )
+        self.assertEqual(len(candidates), 2)
+        reasons = [item["reason"] for item in excluded]
+        self.assertEqual(reasons.count("duplicate_record"), 1)
+        self.assertEqual(reasons.count("duplicate_library"), 1)
+        library_dup = next(item for item in excluded if item["reason"] == "duplicate_library")
+        self.assertTrue(library_dup["duplicate_of"])
+
+    def test_candidate_pool_keeps_up_to_ninety_libraries(self):
+        records = [
+            {
+                "type": 1,
+                "key": f"cms{index}",
+                "name": f"S{index}",
+                "api": f"https://site{index}.example{index}.com/api.php/provide/vod",
+                "fingerprint": f"fp-{index}",
+                "latency": index,
+            }
+            for index in range(95)
+        ]
+        candidates, excluded = mytv.collect_candidates({"cms_apis": records}, {}, self.now)
+        self.assertEqual(len(candidates), 90)
+        self.assertEqual(sum(item["reason"] == "candidate_limit" for item in excluded), 5)
+
+    def test_validate_mytv_config_allows_up_to_sixty_sites(self):
+        def build(count):
+            return {
+                "lives": [mytv.LIVE_URL],
+                "sites": [
+                    {
+                        "key": f"k{index}",
+                        "name": f"S{index}",
+                        "type": 1,
+                        "api": f"https://cms{index}.example/api",
+                        "searchable": 1,
+                    }
+                    for index in range(count)
+                ],
+            }
+
+        mytv.validate_mytv_config(build(60))
+        with self.assertRaisesRegex(ValueError, "8-60"):
+            mytv.validate_mytv_config(build(61))
+
+    def test_generation_retains_all_sixty_qualified_sites(self):
+        self._write_inputs(count=60)
+        with mock.patch.object(mytv, "_probe_candidate", side_effect=self._successful_probe):
+            payload, report = mytv.generate_mytv_config(
+                registry_path="source_registry.json",
+                tvbox_path="tvbox.json",
+                output_path="mytv.json",
+                report_path="mytv_report.json",
+                health_path="mytv_health.json",
+                now=self.now,
+            )
+        self.assertEqual(len(payload["sites"]), 60)
+        schedule = report["summary"]["client_schedule"]
+        self.assertEqual(schedule["total"], 60)
+        self.assertEqual(schedule["first_round"]["total"], 40)
+        self.assertEqual(schedule["tail"]["total"], 20)
+        self.assertEqual(report["exclusion_counts"]["client_budget"], 0)
 
     def test_probe_worker_count_is_capped_at_six(self):
         self._write_inputs()

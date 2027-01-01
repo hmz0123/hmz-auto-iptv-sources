@@ -24,20 +24,25 @@ LIVE_GITHUB_RAW = "https://raw.githubusercontent.com/hmz0123/hmz-auto-iptv-sourc
 ACTIVE_PROXIES_PATH = "active_proxies.json"
 RULES_PATH = "config/rules.json"
 MIN_SITES = 8
-MAX_SITES = 24
-MAX_CANDIDATES = 40
+MAX_SITES = 60
+MAX_CANDIDATES = 90
 MAX_AVG_LATENCY_MS = 6000
 MAX_OUTPUT_BYTES = 40 * 1024
 CONNECT_TIMEOUT = 5
 READ_TIMEOUT = 10
 MAX_WORKERS = 6
 SCHEDULER_BUDGET_SECONDS = 15
+# 与消费端 mytv-android 搜索调度对齐：首轮 40 站 / 15s，补搜尾部波最多 25 站 / 8s 独立预算
+SCHEDULER_FIRST_ROUND_SITES = 40
+SCHEDULER_TAIL_MAX_SITES = 25
+SCHEDULER_TAIL_BUDGET_SECONDS = 8
 POSITIVE_KEYWORDS = (
     ("庆余年", ("庆余年",)),
     ("流浪地球", ("流浪地球",)),
     ("霸王别姬", ("霸王别姬",)),
     ("matrix", ("matrix", "黑客帝国")),
     ("007", ("007", "邦德", "詹姆斯邦德")),
+    ("狂飙", ("狂飙",)),
 )
 NEGATIVE_KEYWORD = "zzz不存在片名9987"
 # 站名门禁词：复用 config/rules.json 里精简版成人词表，并补齐源数据中已被脱敏或未收录的
@@ -317,7 +322,8 @@ def collect_candidates(registry, tvbox, now):
             )
             continue
         if candidate["api"] in seen_apis:
-            excluded.append({"api": candidate["api"], "reason": "duplicate_library"})
+            # 仅记录级重复：同一 API 同时出现在注册表与 tvbox 配置中，不是独立片库被误杀
+            excluded.append({"api": candidate["api"], "reason": "duplicate_record"})
             continue
         seen_apis.add(candidate["api"])
         candidates.append(candidate)
@@ -556,10 +562,9 @@ def _probe_candidate(candidate, timeout=None):
     }
 
 
-def simulate_client_dispatch(site_count, concurrency=6, request_timeout=3, budget=15):
-    # 客户端真实调度模型：6 个 worker 流式领取，单接口 3 秒预算（含空结果再发 ac=detail 共享同一预算），
-    # 全局总预算 15 秒；断言所有接口都能在 15 秒内被发起（started == total），不满足时裁剪尾部数量。
-    started = min(
+def _worst_case_started(site_count, concurrency=6, request_timeout=3, budget=15):
+    # 最坏情况：每个接口都吃满单接口超时，worker 流式领取，按开始时刻是否仍在预算内计发起数
+    return min(
         site_count,
         sum(
             1
@@ -567,22 +572,37 @@ def simulate_client_dispatch(site_count, concurrency=6, request_timeout=3, budge
             if (index // concurrency) * request_timeout < budget
         ),
     )
-    return {"total": site_count, "started": started}
 
 
-def estimate_dispatchable(items, concurrency=6, request_timeout_ms=3000, budget_ms=15000):
-    # 基于「实测延迟」的调度估算：贴近客户端真实行为——6 个 worker 流式领取，
-    # 每个接口用实测延迟（缺失时按最坏 3 秒计），而非一律按满额 3 秒。
-    # 高质量低延迟源因此能进更多站点，同时仍受 [request_timeout_ms] 上限与 [budget_ms] 总预算约束。
-    latencies = [
-        (item.get("latency_ms") or request_timeout_ms) for item in items
-    ]
-    # 每个接口的预估耗时：实测延迟向上取整到 0.5s，并封顶单接口预算
+def simulate_client_dispatch(
+    site_count,
+    concurrency=6,
+    request_timeout=3,
+    budget=SCHEDULER_BUDGET_SECONDS,
+    first_round_sites=SCHEDULER_FIRST_ROUND_SITES,
+    tail_max_sites=SCHEDULER_TAIL_MAX_SITES,
+    tail_budget=SCHEDULER_TAIL_BUDGET_SECONDS,
+):
+    # 客户端两阶段调度最坏模型：首轮最多 40 站 / 15 秒预算，超出部分进入尾部覆盖波，
+    # 最多再补 25 站 / 8 秒预算；两段均 6 并发、单接口 3 秒超时，仅作分段预算校验与报告展示。
+    first_total = min(site_count, first_round_sites)
+    tail_total = min(max(site_count - first_total, 0), tail_max_sites)
+    first_started = _worst_case_started(first_total, concurrency, request_timeout, budget)
+    tail_started = _worst_case_started(tail_total, concurrency, request_timeout, tail_budget)
+    return {
+        "total": site_count,
+        "started": first_started + tail_started,
+        "first_round": {"total": first_total, "started": first_started, "budget": budget},
+        "tail": {"total": tail_total, "started": tail_started, "budget": tail_budget},
+    }
+
+
+def _estimate_pool_started(items, concurrency=6, request_timeout_ms=3000, budget_ms=15000):
+    # 单阶段实测延迟估算：6 个 worker 流式领取，实测延迟向上取整到 0.5s 并封顶单接口预算
     costs = [
-        min(request_timeout_ms, max(200, int((lat + 499) // 500) * 500))
-        for lat in latencies
+        min(request_timeout_ms, max(200, int(((item.get("latency_ms") or request_timeout_ms) + 499) // 500) * 500))
+        for item in items
     ]
-    # 模拟 6 个 worker：维护每个 worker 当前累计耗时，流式领取下一个接口
     workers = [0] * concurrency
     started = 0
     for cost in costs:
@@ -593,6 +613,28 @@ def estimate_dispatchable(items, concurrency=6, request_timeout_ms=3000, budget_
         workers[worker] = finish_at
         started += 1
     return started
+
+
+def estimate_dispatchable(
+    items,
+    concurrency=6,
+    request_timeout_ms=3000,
+    budget_ms=15000,
+    first_round_sites=SCHEDULER_FIRST_ROUND_SITES,
+    tail_max_sites=SCHEDULER_TAIL_MAX_SITES,
+    tail_budget_ms=SCHEDULER_TAIL_BUDGET_SECONDS * 1000,
+):
+    # 基于「实测延迟」的两阶段调度估算：首轮取前 40 站按 15 秒预算估算，
+    # 尾部覆盖波仅对超出首轮的后续最多 25 站按独立 8 秒预算估算。
+    first_items = items[:first_round_sites]
+    tail_items = items[first_round_sites:first_round_sites + tail_max_sites]
+    first_started = _estimate_pool_started(
+        first_items, concurrency, request_timeout_ms, budget_ms
+    )
+    tail_started = _estimate_pool_started(
+        tail_items, concurrency, request_timeout_ms, tail_budget_ms
+    )
+    return first_started + tail_started
 
 
 def validate_ranked_order(ranked):
@@ -992,7 +1034,7 @@ def generate_mytv_config(
             excluded.append({"api": candidate["api"], "reason": "high_latency"})
             continue
         # 排序权重理由：成功率(0.50)决定能不能出结果，命中数占比(0.30)决定一次搜索能拼出几条线路，
-        # 延迟得分(0.20)仅影响抢占 10 秒预算的快慢；无探测数据的接口一律排最后，禁止按字母兜底排序。
+        # 延迟得分(0.20)仅影响抢占 15 秒预算的快慢；无探测数据的接口一律排最后，禁止按字母兜底排序。
         score = (
             0.50 * result["search_success_rate"]
             + 0.30 * result["keyword_hit_rate"]
@@ -1026,17 +1068,9 @@ def generate_mytv_config(
             continue
         qualified.append(item)
 
-    # 站点数确定：先用「实测延迟」估算 10 秒预算内能发起的接口数（贴近真实流式 worker 池，
-    # 低延迟源能进更多），再以「最坏情况」模拟作为兜底断言，绝不超出客户端 10 秒预算。
+    # 站点数确定：用「实测延迟」按客户端两阶段模型（首轮 40 站/15s + 尾部 25 站/8s）估算
+    # 可发起的接口数；最坏情况仅作分段预算校验与报告展示，不再反向裁剪站点数。
     schedule_count = min(len(qualified), MAX_SITES, estimate_dispatchable(qualified))
-    worst_case = simulate_client_dispatch(schedule_count)
-    if worst_case["started"] != worst_case["total"]:
-        # 极端情况下实测延迟缺失/偏高，回退到最坏情况裁剪，保证绝不超预算
-        while schedule_count:
-            schedule = simulate_client_dispatch(schedule_count)
-            if schedule["started"] == schedule["total"]:
-                break
-            schedule_count -= 1
     selected = qualified[:schedule_count]
     report_by_api = {
         item["api"]: item
@@ -1098,6 +1132,7 @@ def generate_mytv_config(
             "adult_content",
             "adult_brand_name",
             "high_latency",
+            "duplicate_record",
             "duplicate_library",
             "client_budget",
             "candidate_limit",
@@ -1169,6 +1204,19 @@ def write_mytv_actions_summary(payload, report, output_path=OUTPUT_PATH):
             if item.get("decision") == "retained"
         }
         schedule = report_summary.get("client_schedule", {})
+        first_round = schedule.get("first_round") if isinstance(schedule.get("first_round"), dict) else {}
+        tail = schedule.get("tail") if isinstance(schedule.get("tail"), dict) else {}
+        first_total = first_round.get(
+            "total", min(len(sites), SCHEDULER_FIRST_ROUND_SITES)
+        )
+        tail_total = tail.get(
+            "total",
+            max(
+                min(len(sites), SCHEDULER_FIRST_ROUND_SITES + SCHEDULER_TAIL_MAX_SITES)
+                - SCHEDULER_FIRST_ROUND_SITES,
+                0,
+            ),
+        )
         try:
             size_bytes = os.path.getsize(output_path)
         except OSError:
@@ -1182,7 +1230,7 @@ def write_mytv_actions_summary(payload, report, output_path=OUTPUT_PATH):
             f"| 保留站点 | **{len(sites)}** 个（8~{MAX_SITES} 门禁，{size_bytes} B / {MAX_OUTPUT_BYTES} B） |",
             f"| 直播镜像 | **{len(lives)}** 条（自有域名 + GitHub raw 灾备） |",
             f"| 关键词命中率 | **{report_summary.get('keyword_hit_rate', 0):.2%}**（保留站均值） |",
-            f"| 客户端调度模拟 | 6 并发 / 3s 单接口 / {SCHEDULER_BUDGET_SECONDS}s 预算：发起 **{schedule.get('started', 0)}/{schedule.get('total', len(sites))}** |",
+            f"| 客户端调度模拟 | 首轮 {first_total} 站/{SCHEDULER_BUDGET_SECONDS}s + 尾部 {tail_total} 站/{SCHEDULER_TAIL_BUDGET_SECONDS}s（6 并发 / 3s 单接口），最坏发起 **{schedule.get('started', 0)}/{schedule.get('total', len(sites))}** |",
             f"| 候选池 | 去重后 {report_summary.get('eligible_after_dedup', 0)} → 探测 {report_summary.get('probed', 0)} → 保留 {report_summary.get('retained', len(sites))} |",
             "",
             "| 优先级 | 站点 | 平均延迟 | 关键词命中 | 评分 | 连续不可用 |",
@@ -1208,6 +1256,7 @@ def write_mytv_actions_summary(payload, report, output_path=OUTPUT_PATH):
             ("adult_content", "成人内容"),
             ("adult_brand_name", "成人站名"),
             ("high_latency", "高延迟"),
+            ("duplicate_record", "重复记录"),
             ("duplicate_library", "重复片库"),
             ("client_budget", "客户端预算"),
             ("candidate_limit", "候选上限"),
