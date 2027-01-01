@@ -1,24 +1,24 @@
 {
-  "generated_at": "2027-01-02T01:03:39.220182+08:00",
+  "generated_at": "2027-01-02T05:38:18.205924+08:00",
   "summary": {
-    "eligible_after_dedup": 67,
-    "probed": 67,
-    "retained": 41,
+    "eligible_after_dedup": 66,
+    "probed": 66,
+    "retained": 39,
     "client_schedule": {
-      "total": 41,
-      "started": 31,
+      "total": 39,
+      "started": 30,
       "first_round": {
-        "total": 40,
+        "total": 39,
         "started": 30,
         "budget": 15
       },
       "tail": {
-        "total": 1,
-        "started": 1,
+        "total": 0,
+        "started": 0,
         "budget": 8
       }
     },
-    "keyword_hit_rate": 0.7439,
+    "keyword_hit_rate": 0.7393,
     "pinyin_initials": {
       "measured": false,
       "prior_observation": "0/40 (user-provided)",
@@ -26,14 +26,14 @@
     }
   },
   "exclusion_counts": {
-    "hard_failure": 252,
-    "search_disabled": 4,
+    "hard_failure": 251,
+    "search_disabled": 6,
     "ignores_keyword": 11,
     "adult_content": 0,
     "adult_brand_name": 5,
     "high_latency": 0,
-    "duplicate_record": 68,
-    "duplicate_library": 13,
+    "duplicate_record": 67,
+    "duplicate_library": 14,
     "client_budget": 0,
     "candidate_limit": 0
   },
@@ -105,7 +105,7 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://apibfzy.com/api.php/provide/vod",
+      "api": "https://bfzyapi.com/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -171,62 +171,7 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://api.guangsuapi.com/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_record",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://suoniapi.com/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_record",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 8
-    },
-    {
-      "api": "http://ffzy.tv/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_record",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_record",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "http://hongniuzy2.com/api.php/provide/vod",
+      "api": "http://api.guangsuapi.com/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -248,6 +193,28 @@
       "unavailable_streak_days": 0
     },
     {
+      "api": "https://www.hongniuzy2.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_record",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://suonizy.net/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_record",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 3
+    },
+    {
       "api": "https://suoniapi.com/api.php/provide/vod/at/xml",
       "name": "",
       "fingerprint": "",
@@ -259,7 +226,29 @@
       "unavailable_streak_days": 7
     },
     {
-      "api": "https://lzzyapi.com/api.php/provide/vod",
+      "api": "https://ikunzyapi.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_record",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "http://by.bfzyapi.com/api.php/provide/vod/at/xml",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_record",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://lzizy1.com/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -268,6 +257,94 @@
       "score": null,
       "search": null,
       "unavailable_streak_days": 1
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
     },
     {
       "api": "",
@@ -2415,18 +2492,7 @@
       "unavailable_streak_days": 1
     },
     {
-      "api": "http://by.bfzyapi.com/api.php/provide/vod/at/xml",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_record",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://360zy.com/api.php/seaxml/vod",
+      "api": "https://360zy.com/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -2470,28 +2536,6 @@
       "unavailable_streak_days": 8
     },
     {
-      "api": "https://cdn.dzzyapi.com/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_record",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://api.ukuapi.com/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_record",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
       "api": "https://jkunzyapi.com/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
@@ -2514,29 +2558,7 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://api.zuidapi.com/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_record",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 3
-    },
-    {
-      "api": "https://aosikazy.com/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_record",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 8
-    },
-    {
-      "api": "https://www.mdzyapi.com/api.php/provide/vod",
+      "api": "https://cdn.dzzyapi.com/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -2547,7 +2569,7 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://taopianapi.com/cjapi/mc/vod/json.html",
+      "api": "https://m3u8.apiyhzy.com/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -2591,7 +2613,7 @@
       "unavailable_streak_days": 8
     },
     {
-      "api": "https://m3u8.apiyhzy.com/api.php/provide/vod",
+      "api": "https://api.douapi.cc/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -2602,7 +2624,7 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://api.douapi.cc/api.php/provide/vod",
+      "api": "https://taopianapi.com/cjapi/mc/vod/json.html",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -2611,6 +2633,17 @@
       "score": null,
       "search": null,
       "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://aosikazy.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_record",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 8
     },
     {
       "api": "https://caiji.diyizy.net/api.php/provide/vod",
@@ -2624,17 +2657,6 @@
       "unavailable_streak_days": 8
     },
     {
-      "api": "https://lbapi9.com/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_record",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
       "api": "http://caiji.dyttzyapi.com/api.php/provide/vod/at/xml",
       "name": "",
       "fingerprint": "",
@@ -2643,76 +2665,10 @@
       "duplicate_of": "",
       "score": null,
       "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://dy.7772888.xyz/api.php/tvbox",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_record",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://heiliaozyapi.com/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_record",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://apilj.com/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_record",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 8
-    },
-    {
-      "api": "https://bhziyuan.com/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_record",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://shayuapi.com/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_record",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 8
+      "unavailable_streak_days": 2
     },
     {
       "api": "https://www.jingpinx.com/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_record",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://thzy1.me/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -2734,18 +2690,7 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://naixxzy.com/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_record",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 8
-    },
-    {
-      "api": "https://jyzyapi.com/provide/vod",
+      "api": "https://thzy1.me/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -2756,7 +2701,73 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://api.wujinapi.me/api.php/provide/vod",
+      "api": "https://dy.7772888.xyz/api.php/tvbox",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_record",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://bhziyuan.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_record",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://apilj.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_record",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 8
+    },
+    {
+      "api": "https://lbapi9.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_record",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://shayuapi.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_record",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 8
+    },
+    {
+      "api": "https://heiliaozyapi.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_record",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://naixxzy.com/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -2778,7 +2789,7 @@
       "unavailable_streak_days": 8
     },
     {
-      "api": "http://caiji.dyttzyapi.com/api.php/provide/vod",
+      "api": "http://api.xinlangapi.com/xinlangapi.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -2789,7 +2800,7 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://tyyszy.com/api.php/provide/vod",
+      "api": "https://zuida.xyz/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -2797,10 +2808,32 @@
       "duplicate_of": "",
       "score": null,
       "search": null,
-      "unavailable_streak_days": 5
+      "unavailable_streak_days": 1
     },
     {
-      "api": "https://hhzyapi.com/api.php/provide/vod",
+      "api": "http://tyyszy.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_record",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 4
+    },
+    {
+      "api": "https://api.wujinapi.me/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_record",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 8
+    },
+    {
+      "api": "https://apiyutu.com/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -2812,17 +2845,6 @@
     },
     {
       "api": "https://api.apibdzy.com/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_record",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://apiyutu.com/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -2855,7 +2877,40 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://api.yyzy-tv.vip/inc/apijson.php",
+      "api": "https://cj.yayazy.net/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_record",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 1
+    },
+    {
+      "api": "https://caiji.moduapi.cc/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_record",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://api.wsyzy.net/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_record",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 1
+    },
+    {
+      "api": "https://api.ukuapi88.com/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -2875,6 +2930,17 @@
       "score": null,
       "search": null,
       "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://api.1080zyku.com/inc/api_mac10.php",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_record",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 1
     },
     {
       "api": "https://jipinvip1.com/api.php/provide/vod",
@@ -2899,6 +2965,17 @@
       "unavailable_streak_days": 0
     },
     {
+      "api": "https://caiji.maotaizy.cc/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_record",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 1
+    },
+    {
       "api": "https://api.yzzy-api.com/inc/api.php",
       "name": "",
       "fingerprint": "",
@@ -2921,7 +2998,7 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://bycj.rytvapi.com/api.php/provide/vod",
+      "api": "https://cj.rycjapi.com/api.php/provide/vod/at/json",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -2943,17 +3020,6 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://dd.jzcbed.xyz/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_record",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 1
-    },
-    {
       "api": "https://iqiyizyapi.com/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
@@ -2965,7 +3031,7 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://mtzy5.com/api.php/provide/vod",
+      "api": "https://dd.jzcbed.xyz/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -2974,39 +3040,6 @@
       "score": null,
       "search": null,
       "unavailable_streak_days": 1
-    },
-    {
-      "api": "https://cj.rycjapi.com/api.php/provide/vod/at/xml",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_record",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 1
-    },
-    {
-      "api": "https://caiji.jjzyapi.com/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_record",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://api.juliang.live/api/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_record",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
     },
     {
       "api": "https://caiji.maotaizy.cc/api.php/provide/vod/from/mtm3u8/at/xml",
@@ -3020,7 +3053,18 @@
       "unavailable_streak_days": 1
     },
     {
-      "api": "https://mujiziyuan00.com/api.php/provide/vod",
+      "api": "https://api.juliang.live/api/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_record",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://caiji.jjzyapi.com/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -3032,6 +3076,17 @@
     },
     {
       "api": "https://iqiyizyapi.com/api.php/provide/vod/at/xml",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_record",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://mujiziyuan00.com/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
@@ -3053,6 +3108,17 @@
       "unavailable_streak_days": 0
     },
     {
+      "api": "https://cj.rycjapi.com/api.php/provide/vod/at/xml",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_record",
+      "duplicate_of": "",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 1
+    },
+    {
       "api": "",
       "name": "",
       "fingerprint": "",
@@ -3414,105 +3480,6 @@
       "score": null,
       "search": null,
       "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "duplicate_of": "",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_library",
-      "duplicate_of": "https://api.guangsuapi.com/api.php/provide/vod",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://suoniapi.com/api.php/provide/vod/at/xml",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_library",
-      "duplicate_of": "https://suoniapi.com/api.php/provide/vod",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 7
     },
     {
       "api": "https://ikunzyapi.com/api.php/provide/vod/at/xml",
@@ -3520,43 +3487,10 @@
       "fingerprint": "",
       "decision": "excluded",
       "exclusion_reason": "duplicate_library",
-      "duplicate_of": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8",
+      "duplicate_of": "https://ikunzyapi.com/api.php/provide/vod",
       "score": null,
       "search": null,
       "unavailable_streak_days": 1
-    },
-    {
-      "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_library",
-      "duplicate_of": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/xml",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_library",
-      "duplicate_of": "https://jyzyapi.com/provide/vod",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://jyzyapi.com/api.php/provide/vod",
-      "name": "",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "duplicate_library",
-      "duplicate_of": "https://jyzyapi.com/provide/vod",
-      "score": null,
-      "search": null,
-      "unavailable_streak_days": 0
     },
     {
       "api": "http://by.bfzyapi.com/api.php/provide/vod/at/xml",
@@ -3570,34 +3504,45 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://360zy.com/api.php/provide/vod",
+      "api": "https://suoniapi.com/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
       "exclusion_reason": "duplicate_library",
-      "duplicate_of": "https://360zy.com/api.php/seaxml/vod",
+      "duplicate_of": "https://suoniapi.com/api.php/provide/vod/at/xml",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 8
+    },
+    {
+      "api": "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/xml",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_library",
+      "duplicate_of": "https://jyzyapi.com/api.php/provide/vod",
       "score": null,
       "search": null,
       "unavailable_streak_days": 0
     },
     {
-      "api": "http://caiji.dyttzyapi.com/api.php/provide/vod/at/xml",
+      "api": "https://jyzyapi.com/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
       "exclusion_reason": "duplicate_library",
-      "duplicate_of": "http://caiji.dyttzyapi.com/api.php/provide/vod",
+      "duplicate_of": "https://jyzyapi.com/api.php/provide/vod",
       "score": null,
       "search": null,
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://cj.lziapi.com/api.php/provide/vod",
+      "api": "http://cj.ffzyapi.com/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
       "exclusion_reason": "duplicate_library",
-      "duplicate_of": "https://cj.lziapi.com/api.php/provide/vod/at/xml",
+      "duplicate_of": "https://cj.ffzyapi.com/api.php/provide/vod",
       "score": null,
       "search": null,
       "unavailable_streak_days": 0
@@ -3614,6 +3559,28 @@
       "unavailable_streak_days": 0
     },
     {
+      "api": "http://caiji.dyttzyapi.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_library",
+      "duplicate_of": "http://caiji.dyttzyapi.com/api.php/provide/vod/at/xml",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://cj.lziapi.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_library",
+      "duplicate_of": "https://cj.lziapi.com/api.php/provide/vod/at/xml",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 0
+    },
+    {
       "api": "https://iqiyizyapi.com/api.php/provide/vod/at/xml",
       "name": "",
       "fingerprint": "",
@@ -3625,15 +3592,48 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "http://api.xinlangapi.com/xinlangapi.php/provide/vod",
+      "api": "https://api.wsyzy.net/api.php/provide/vod",
       "name": "",
       "fingerprint": "",
       "decision": "excluded",
       "exclusion_reason": "duplicate_library",
-      "duplicate_of": "https://api.xinlangapi.com/xinlangapi.php/provide//vod",
+      "duplicate_of": "https://zuida.xyz/api.php/provide/vod",
       "score": null,
       "search": null,
-      "unavailable_streak_days": 0
+      "unavailable_streak_days": 1
+    },
+    {
+      "api": "https://api.zuidapi.com/api.php/provide/vod",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_library",
+      "duplicate_of": "https://zuida.xyz/api.php/provide/vod",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 3
+    },
+    {
+      "api": "https://caiji.maotaizy.cc/api.php/provide/vod/from/mtm3u8/at/xml",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_library",
+      "duplicate_of": "https://caiji.maotaizy.cc/api.php/provide/vod",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 1
+    },
+    {
+      "api": "https://cj.rycjapi.com/api.php/provide/vod/at/xml",
+      "name": "",
+      "fingerprint": "",
+      "decision": "excluded",
+      "exclusion_reason": "duplicate_library",
+      "duplicate_of": "https://cj.rycjapi.com/api.php/provide/vod/at/json",
+      "score": null,
+      "search": null,
+      "unavailable_streak_days": 1
     },
     {
       "api": "https://155api.com/api.php/provide/vod",
@@ -3660,15 +3660,15 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 125,
+        "latency_ms": 202,
         "request_latency_ms": [
-          50,
-          161,
-          122,
-          155,
-          129,
-          115,
-          143
+          39,
+          219,
+          233,
+          255,
+          221,
+          211,
+          239
         ],
         "error_count": 0,
         "hit_count": 28
@@ -3676,12 +3676,51 @@
       "unavailable_streak_days": 8
     },
     {
+      "api": "https://jkunzyapi.com/api.php/provide/vod",
+      "name": "JKUN资源站",
+      "fingerprint": "cf7ea452bcb3b225",
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.418533,
+      "search": {
+        "reason": "",
+        "search_success_rate": 0.3333333333333333,
+        "keyword_hit_rate": 0.3333333333333333,
+        "matched_keywords": [
+          "007",
+          "狂飙"
+        ],
+        "positive_nonempty": 2,
+        "positive_total": 6,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0303,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 722,
+        "request_latency_ms": [
+          119,
+          127,
+          933,
+          948,
+          489,
+          1399,
+          1042
+        ],
+        "error_count": 0,
+        "hit_count": 32
+      },
+      "unavailable_streak_days": 0
+    },
+    {
       "api": "https://cdn.dzzyapi.com/api.php/provide/vod",
       "name": "大众",
       "fingerprint": "0bce6632c4e06320",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.8474,
+      "score": 0.835133,
       "search": {
         "reason": "",
         "search_success_rate": 0.8333333333333334,
@@ -3702,15 +3741,15 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 289,
+        "latency_ms": 473,
         "request_latency_ms": [
-          61,
-          46,
-          60,
-          662,
-          430,
-          66,
-          696
+          175,
+          190,
+          524,
+          813,
+          610,
+          253,
+          749
         ],
         "error_count": 0,
         "hit_count": 49
@@ -3718,84 +3757,9 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://jkunzyapi.com/api.php/provide/vod",
-      "name": "JKUN资源站",
-      "fingerprint": "cf7ea452bcb3b225",
-      "decision": "retained",
-      "exclusion_reason": "",
-      "score": 0.422467,
-      "search": {
-        "reason": "",
-        "search_success_rate": 0.3333333333333333,
-        "keyword_hit_rate": 0.3333333333333333,
-        "matched_keywords": [
-          "007",
-          "狂飙"
-        ],
-        "positive_nonempty": 2,
-        "positive_total": 6,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0303,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 663,
-        "request_latency_ms": [
-          75,
-          53,
-          923,
-          891,
-          444,
-          908,
-          1345
-        ],
-        "error_count": 0,
-        "hit_count": 32
-      },
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://aosikazy.com/api.php/provide/vod",
-      "name": "奥斯卡资源站",
-      "fingerprint": "8fd32a3e1ba9fa25",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "score": null,
-      "search": {
-        "reason": "hard_failure",
-        "search_success_rate": 0.0,
-        "keyword_hit_rate": 0.0,
-        "matched_keywords": [],
-        "positive_nonempty": 0,
-        "positive_total": 6,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 66,
-        "request_latency_ms": [
-          74,
-          78,
-          89,
-          56,
-          54,
-          54,
-          60
-        ],
-        "error_count": 6,
-        "hit_count": 0
-      },
-      "unavailable_streak_days": 8
-    },
-    {
-      "api": "https://caiji.diyizy.net/api.php/provide/vod",
-      "name": "第一资源",
-      "fingerprint": "c429322eec9e34aa",
+      "api": "https://suoniapi.com/api.php/provide/vod/at/xml",
+      "name": "影视 索尼[直连]",
+      "fingerprint": "1ac3579d4a97dd11",
       "decision": "excluded",
       "exclusion_reason": "search_disabled",
       "score": null,
@@ -3813,14 +3777,82 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 135,
+        "latency_ms": 195,
         "request_latency_ms": [
-          135
+          195
+        ],
+        "error_count": 1,
+        "hit_count": 0
+      },
+      "unavailable_streak_days": 7
+    },
+    {
+      "api": "https://caiji.diyizy.net/api.php/provide/vod",
+      "name": "第一资源",
+      "fingerprint": "eeb68dd9ecd2da78",
+      "decision": "excluded",
+      "exclusion_reason": "search_disabled",
+      "score": null,
+      "search": {
+        "reason": "search_disabled",
+        "search_success_rate": 0.0,
+        "keyword_hit_rate": 0.0,
+        "matched_keywords": [],
+        "positive_nonempty": 0,
+        "positive_total": 6,
+        "negative_result_count": 0,
+        "unsupported_message": true,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 147,
+        "request_latency_ms": [
+          147
         ],
         "error_count": 1,
         "hit_count": 0
       },
       "unavailable_streak_days": 8
+    },
+    {
+      "api": "https://m3u8.apiyhzy.com/api.php/provide/vod",
+      "name": "樱花 采集",
+      "fingerprint": "7ba2281d91d221a9",
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.306067,
+      "search": {
+        "reason": "",
+        "search_success_rate": 0.16666666666666666,
+        "keyword_hit_rate": 0.16666666666666666,
+        "matched_keywords": [
+          "007"
+        ],
+        "positive_nonempty": 1,
+        "positive_total": 6,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 409,
+        "request_latency_ms": [
+          223,
+          232,
+          218,
+          709,
+          544,
+          227,
+          710
+        ],
+        "error_count": 4,
+        "hit_count": 20
+      },
+      "unavailable_streak_days": 0
     },
     {
       "api": "https://slapibf.com/api.php/provide/vod",
@@ -3846,15 +3878,15 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 136,
+        "latency_ms": 194,
         "request_latency_ms": [
-          136,
-          147,
-          125,
-          152,
-          105,
-          140,
-          148
+          172,
+          161,
+          246,
+          172,
+          229,
+          209,
+          169
         ],
         "error_count": 0,
         "hit_count": 27
@@ -3862,12 +3894,48 @@
       "unavailable_streak_days": 8
     },
     {
+      "api": "http://caiji.dyttzyapi.com/api.php/provide/vod/at/xml",
+      "name": "天堂｜采集",
+      "fingerprint": "8c44015fb9a61c09",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "score": null,
+      "search": {
+        "reason": "hard_failure",
+        "search_success_rate": 0.0,
+        "keyword_hit_rate": 0.0,
+        "matched_keywords": [],
+        "positive_nonempty": 0,
+        "positive_total": 6,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 208,
+        "request_latency_ms": [
+          288,
+          191,
+          141,
+          145,
+          253,
+          299,
+          138
+        ],
+        "error_count": 6,
+        "hit_count": 0
+      },
+      "unavailable_streak_days": 2
+    },
+    {
       "api": "https://api.ddapi.cc/api.php/provide/vod",
       "name": "滴滴资源站",
-      "fingerprint": "3c0b53a6544cf097",
+      "fingerprint": "c4936e805f9d8cb4",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.689067,
+      "score": 0.692867,
       "search": {
         "reason": "",
         "search_success_rate": 0.6666666666666666,
@@ -3887,15 +3955,15 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 664,
+        "latency_ms": 607,
         "request_latency_ms": [
-          752,
-          665,
-          669,
-          667,
-          541,
-          657,
-          697
+          624,
+          646,
+          666,
+          598,
+          460,
+          630,
+          624
         ],
         "error_count": 0,
         "hit_count": 31
@@ -3905,7 +3973,7 @@
     {
       "api": "http://154.219.117.232:9981/jacloudapi.php/provide/vod",
       "name": "影视 建安",
-      "fingerprint": "ec4500945db1bc32",
+      "fingerprint": "4f227ac1fed46f19",
       "decision": "excluded",
       "exclusion_reason": "ignores_keyword",
       "score": null,
@@ -3923,15 +3991,15 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 2760,
+        "latency_ms": 3525,
         "request_latency_ms": [
-          2244,
-          2664,
-          2687,
-          2468,
-          2088,
-          2554,
-          4616
+          1780,
+          1911,
+          1907,
+          6638,
+          4684,
+          3877,
+          3881
         ],
         "error_count": 0,
         "hit_count": 0
@@ -3939,90 +4007,12 @@
       "unavailable_streak_days": 8
     },
     {
-      "api": "https://lbapi9.com/api.php/provide/vod",
-      "name": "乐播资源站",
-      "fingerprint": "a07ffa1deee08079",
-      "decision": "retained",
-      "exclusion_reason": "",
-      "score": 0.663667,
-      "search": {
-        "reason": "",
-        "search_success_rate": 0.6666666666666666,
-        "keyword_hit_rate": 0.5,
-        "matched_keywords": [
-          "matrix",
-          "007",
-          "狂飙"
-        ],
-        "positive_nonempty": 4,
-        "positive_total": 6,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.1522,
-          "adult_only_keyword_count": 1,
-          "dual_evidence": false
-        },
-        "latency_ms": 295,
-        "request_latency_ms": [
-          266,
-          271,
-          247,
-          320,
-          312,
-          263,
-          384
-        ],
-        "error_count": 0,
-        "hit_count": 39
-      },
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://m3u8.apiyhzy.com/api.php/provide/vod",
-      "name": "樱花 采集",
-      "fingerprint": "7ba2281d91d221a9",
-      "decision": "retained",
-      "exclusion_reason": "",
-      "score": 0.306333,
-      "search": {
-        "reason": "",
-        "search_success_rate": 0.16666666666666666,
-        "keyword_hit_rate": 0.16666666666666666,
-        "matched_keywords": [
-          "007"
-        ],
-        "positive_nonempty": 1,
-        "positive_total": 6,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 405,
-        "request_latency_ms": [
-          183,
-          178,
-          199,
-          692,
-          700,
-          188,
-          694
-        ],
-        "error_count": 4,
-        "hit_count": 20
-      },
-      "unavailable_streak_days": 0
-    },
-    {
       "api": "https://api.douapi.cc/api.php/provide/vod",
       "name": "豆豆资源站",
-      "fingerprint": "bd3c48c32ef8ab88",
+      "fingerprint": "1a315d042ebbd45c",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.677533,
+      "score": 0.664733,
       "search": {
         "reason": "",
         "search_success_rate": 0.6666666666666666,
@@ -4042,15 +4032,15 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 837,
+        "latency_ms": 1029,
         "request_latency_ms": [
-          876,
-          875,
-          814,
-          935,
-          551,
-          899,
-          907
+          825,
+          760,
+          787,
+          759,
+          531,
+          741,
+          2801
         ],
         "error_count": 0,
         "hit_count": 33
@@ -4058,12 +4048,132 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://dy.7772888.xyz/api.php/tvbox",
-      "name": "分享爬虫",
-      "fingerprint": "3f699e8589fb54f6",
+      "api": "https://www.jingpinx.com/api.php/provide/vod",
+      "name": "精品X资源站",
+      "fingerprint": "41995c82cab52486",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.8058,
+      "score": 0.523933,
+      "search": {
+        "reason": "",
+        "search_success_rate": 0.5,
+        "keyword_hit_rate": 0.5,
+        "matched_keywords": [
+          "庆余年",
+          "007",
+          "狂飙"
+        ],
+        "positive_nonempty": 3,
+        "positive_total": 6,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0976,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 1141,
+        "request_latency_ms": [
+          1257,
+          1153,
+          1045,
+          1041,
+          1117,
+          1293,
+          1081
+        ],
+        "error_count": 0,
+        "hit_count": 37
+      },
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://fqzy.me/api.php/provide/vod",
+      "name": "番茄资源站",
+      "fingerprint": "24f3a1c240deed06",
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.505933,
+      "search": {
+        "reason": "",
+        "search_success_rate": 0.5,
+        "keyword_hit_rate": 0.5,
+        "matched_keywords": [
+          "庆余年",
+          "007",
+          "狂飙"
+        ],
+        "positive_nonempty": 3,
+        "positive_total": 6,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 1411,
+        "request_latency_ms": [
+          1597,
+          1416,
+          1353,
+          1411,
+          1185,
+          1569,
+          1343
+        ],
+        "error_count": 0,
+        "hit_count": 43
+      },
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://thzy1.me/api.php/provide/vod",
+      "name": "桃花资源站",
+      "fingerprint": "a47d9de54226e9ab",
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.496067,
+      "search": {
+        "reason": "",
+        "search_success_rate": 0.5,
+        "keyword_hit_rate": 0.5,
+        "matched_keywords": [
+          "庆余年",
+          "007",
+          "狂飙"
+        ],
+        "positive_nonempty": 3,
+        "positive_total": 6,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0816,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 1559,
+        "request_latency_ms": [
+          1798,
+          1504,
+          1557,
+          1555,
+          1194,
+          1792,
+          1511
+        ],
+        "error_count": 0,
+        "hit_count": 45
+      },
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://dy.7772888.xyz/api.php/tvbox",
+      "name": "分享爬虫",
+      "fingerprint": "7d5feac3e7eb424a",
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.799,
       "search": {
         "reason": "",
         "search_success_rate": 0.8333333333333334,
@@ -4084,15 +4194,15 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 913,
+        "latency_ms": 1015,
         "request_latency_ms": [
-          1204,
-          1193,
-          951,
-          948,
-          656,
-          478,
-          959
+          1209,
+          1080,
+          1168,
+          992,
+          886,
+          621,
+          1147
         ],
         "error_count": 0,
         "hit_count": 57
@@ -4100,43 +4210,80 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://heiliaozyapi.com/api.php/provide/vod",
-      "name": "黑料资源站",
-      "fingerprint": "bfe2cdd8f425cf9b",
+      "api": "https://bhziyuan.com/api.php/provide/vod",
+      "name": "百花资源站",
+      "fingerprint": "bf741f0017d14388",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.377533,
+      "score": 0.545933,
       "search": {
         "reason": "",
-        "search_success_rate": 0.3333333333333333,
-        "keyword_hit_rate": 0.3333333333333333,
+        "search_success_rate": 0.5,
+        "keyword_hit_rate": 0.5,
         "matched_keywords": [
+          "庆余年",
           "007",
           "狂飙"
         ],
-        "positive_nonempty": 2,
+        "positive_nonempty": 3,
         "positive_total": 6,
         "negative_result_count": 0,
         "unsupported_message": false,
         "adult_evidence": {
-          "marked_item_ratio": 0.0345,
+          "marked_item_ratio": 0.0,
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 1337,
+        "latency_ms": 811,
         "request_latency_ms": [
-          1328,
-          1381,
-          1270,
-          1342,
-          1318,
-          1383,
-          1339
+          787,
+          768,
+          755,
+          777,
+          990,
+          829,
+          770
         ],
         "error_count": 0,
-        "hit_count": 56
+        "hit_count": 21
       },
       "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://aosikazy.com/api.php/provide/vod",
+      "name": "奥斯卡资源站",
+      "fingerprint": "8fd32a3e1ba9fa25",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "score": null,
+      "search": {
+        "reason": "hard_failure",
+        "search_success_rate": 0.0,
+        "keyword_hit_rate": 0.0,
+        "matched_keywords": [],
+        "positive_nonempty": 0,
+        "positive_total": 6,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 214,
+        "request_latency_ms": [
+          231,
+          213,
+          204,
+          205,
+          228,
+          210,
+          209
+        ],
+        "error_count": 6,
+        "hit_count": 0
+      },
+      "unavailable_streak_days": 8
     },
     {
       "api": "https://apilj.com/api.php/provide/vod",
@@ -4163,15 +4310,15 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 927,
+        "latency_ms": 1184,
         "request_latency_ms": [
-          927,
-          944,
-          971,
-          884,
-          922,
-          924,
-          914
+          1195,
+          1185,
+          1199,
+          1155,
+          1210,
+          1169,
+          1175
         ],
         "error_count": 0,
         "hit_count": 40
@@ -4179,42 +4326,42 @@
       "unavailable_streak_days": 8
     },
     {
-      "api": "https://bhziyuan.com/api.php/provide/vod",
-      "name": "百花资源站",
-      "fingerprint": "bf741f0017d14388",
+      "api": "https://lbapi9.com/api.php/provide/vod",
+      "name": "乐播资源站",
+      "fingerprint": "a07ffa1deee08079",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.542133,
+      "score": 0.6412,
       "search": {
         "reason": "",
-        "search_success_rate": 0.5,
+        "search_success_rate": 0.6666666666666666,
         "keyword_hit_rate": 0.5,
         "matched_keywords": [
-          "庆余年",
+          "matrix",
           "007",
           "狂飙"
         ],
-        "positive_nonempty": 3,
+        "positive_nonempty": 4,
         "positive_total": 6,
         "negative_result_count": 0,
         "unsupported_message": false,
         "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
+          "marked_item_ratio": 0.1522,
+          "adult_only_keyword_count": 1,
           "dual_evidence": false
         },
-        "latency_ms": 868,
+        "latency_ms": 632,
         "request_latency_ms": [
-          827,
-          844,
-          818,
-          765,
-          1047,
-          882,
-          893
+          344,
+          1045,
+          966,
+          398,
+          335,
+          358,
+          978
         ],
         "error_count": 0,
-        "hit_count": 21
+        "hit_count": 39
       },
       "unavailable_streak_days": 0
     },
@@ -4242,15 +4389,15 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 945,
+        "latency_ms": 1194,
         "request_latency_ms": [
-          934,
-          944,
-          918,
-          947,
-          958,
-          928,
-          987
+          1215,
+          1164,
+          1179,
+          1221,
+          1202,
+          1194,
+          1183
         ],
         "error_count": 0,
         "hit_count": 38
@@ -4258,58 +4405,64 @@
       "unavailable_streak_days": 8
     },
     {
-      "api": "https://www.jingpinx.com/api.php/provide/vod",
-      "name": "精品X资源站",
-      "fingerprint": "854e3b39aa5a98ba",
+      "api": "https://heiliaozyapi.com/api.php/provide/vod",
+      "name": "黑料资源站",
+      "fingerprint": "bfe2cdd8f425cf9b",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.500667,
+      "score": 0.368067,
       "search": {
         "reason": "",
-        "search_success_rate": 0.5,
-        "keyword_hit_rate": 0.5,
+        "search_success_rate": 0.3333333333333333,
+        "keyword_hit_rate": 0.3333333333333333,
         "matched_keywords": [
-          "庆余年",
           "007",
           "狂飙"
         ],
-        "positive_nonempty": 3,
+        "positive_nonempty": 2,
         "positive_total": 6,
         "negative_result_count": 0,
         "unsupported_message": false,
         "adult_evidence": {
-          "marked_item_ratio": 0.0976,
+          "marked_item_ratio": 0.0345,
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 1490,
+        "latency_ms": 1479,
         "request_latency_ms": [
-          1641,
-          1335,
-          1422,
-          1497,
-          1468,
-          1725,
-          1344
+          1452,
+          1445,
+          1391,
+          1437,
+          1606,
+          1677,
+          1343
         ],
         "error_count": 0,
-        "hit_count": 37
+        "hit_count": 56
       },
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://cj.lziapi.com/api.php/provide/vod/at/xml",
-      "name": "量子采集",
-      "fingerprint": "bae585d2a78d1ae6",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "score": null,
+      "api": "https://api.juliang.live/api/provide/vod",
+      "name": "巨量资源·1号VIP源",
+      "fingerprint": "c2992b2426c9ead4",
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.908867,
       "search": {
-        "reason": "hard_failure",
-        "search_success_rate": 0.0,
-        "keyword_hit_rate": 0.0,
-        "matched_keywords": [],
-        "positive_nonempty": 0,
+        "reason": "",
+        "search_success_rate": 1.0,
+        "keyword_hit_rate": 1.0,
+        "matched_keywords": [
+          "庆余年",
+          "流浪地球",
+          "霸王别姬",
+          "matrix",
+          "007",
+          "狂飙"
+        ],
+        "positive_nonempty": 6,
         "positive_total": 6,
         "negative_result_count": 0,
         "unsupported_message": false,
@@ -4318,98 +4471,18 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 945,
+        "latency_ms": 1367,
         "request_latency_ms": [
-          1021,
-          964,
-          930,
-          866,
-          873,
-          1064,
-          897
-        ],
-        "error_count": 6,
-        "hit_count": 0
-      },
-      "unavailable_streak_days": 8
-    },
-    {
-      "api": "https://thzy1.me/api.php/provide/vod",
-      "name": "桃花资源站",
-      "fingerprint": "ae737c0bae05b7c4",
-      "decision": "retained",
-      "exclusion_reason": "",
-      "score": 0.475667,
-      "search": {
-        "reason": "",
-        "search_success_rate": 0.5,
-        "keyword_hit_rate": 0.5,
-        "matched_keywords": [
-          "庆余年",
-          "007",
-          "狂飙"
-        ],
-        "positive_nonempty": 3,
-        "positive_total": 6,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0816,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 1865,
-        "request_latency_ms": [
-          2073,
-          1795,
-          1811,
-          1767,
-          1661,
-          2230,
-          1716
+          1778,
+          1124,
+          1247,
+          986,
+          1393,
+          2054,
+          990
         ],
         "error_count": 0,
-        "hit_count": 45
-      },
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://fqzy.me/api.php/provide/vod",
-      "name": "番茄资源站",
-      "fingerprint": "d3fd643c149f25b8",
-      "decision": "retained",
-      "exclusion_reason": "",
-      "score": 0.482733,
-      "search": {
-        "reason": "",
-        "search_success_rate": 0.5,
-        "keyword_hit_rate": 0.5,
-        "matched_keywords": [
-          "庆余年",
-          "007",
-          "狂飙"
-        ],
-        "positive_nonempty": 3,
-        "positive_total": 6,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 1759,
-        "request_latency_ms": [
-          1847,
-          1711,
-          1731,
-          1789,
-          1646,
-          2014,
-          1572
-        ],
-        "error_count": 0,
-        "hit_count": 43
+        "hit_count": 75
       },
       "unavailable_streak_days": 0
     },
@@ -4434,15 +4507,15 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 733,
+        "latency_ms": 865,
         "request_latency_ms": [
-          737,
-          707,
-          1186,
-          769,
-          614,
-          564,
-          554
+          734,
+          753,
+          734,
+          747,
+          1015,
+          975,
+          1094
         ],
         "error_count": 6,
         "hit_count": 0
@@ -4450,25 +4523,24 @@
       "unavailable_streak_days": 8
     },
     {
-      "api": "https://api.juliang.live/api/provide/vod",
-      "name": "巨量资源·1号VIP源",
-      "fingerprint": "4296b0849f631009",
+      "api": "https://mujiziyuan00.com/api.php/provide/vod",
+      "name": "木吉资源",
+      "fingerprint": "0d5fef09bee2e724",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.914267,
+      "score": 0.749067,
       "search": {
         "reason": "",
-        "search_success_rate": 1.0,
-        "keyword_hit_rate": 1.0,
+        "search_success_rate": 0.8333333333333334,
+        "keyword_hit_rate": 0.8333333333333334,
         "matched_keywords": [
           "庆余年",
           "流浪地球",
           "霸王别姬",
-          "matrix",
           "007",
           "狂飙"
         ],
-        "positive_nonempty": 6,
+        "positive_nonempty": 5,
         "positive_total": 6,
         "negative_result_count": 0,
         "unsupported_message": false,
@@ -4477,25 +4549,25 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 1286,
+        "latency_ms": 1764,
         "request_latency_ms": [
-          1522,
-          1121,
-          1250,
-          1024,
-          1426,
-          1658,
-          1002
+          1870,
+          1626,
+          1599,
+          1588,
+          1722,
+          2062,
+          1881
         ],
         "error_count": 0,
-        "hit_count": 75
+        "hit_count": 20
       },
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://caiji.maotaizy.cc/api.php/provide/vod/from/mtm3u8/at/xml",
-      "name": "茅台｜采集",
-      "fingerprint": "e716791ae5ac6848",
+      "api": "https://cj.lziapi.com/api.php/provide/vod/at/xml",
+      "name": "量子采集",
+      "fingerprint": "b3b4ff50b1c8a7d9",
       "decision": "excluded",
       "exclusion_reason": "hard_failure",
       "score": null,
@@ -4513,70 +4585,28 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 1000,
+        "latency_ms": 1235,
         "request_latency_ms": [
-          1232,
-          973,
-          942,
-          883,
-          1026,
-          1044,
-          903
+          1517,
+          1452,
+          1126,
+          1166,
+          1004,
+          1329,
+          1050
         ],
         "error_count": 6,
         "hit_count": 0
       },
-      "unavailable_streak_days": 1
-    },
-    {
-      "api": "https://mujiziyuan00.com/api.php/provide/vod",
-      "name": "木吉资源",
-      "fingerprint": "0d5fef09bee2e724",
-      "decision": "retained",
-      "exclusion_reason": "",
-      "score": 0.751067,
-      "search": {
-        "reason": "",
-        "search_success_rate": 0.8333333333333334,
-        "keyword_hit_rate": 0.8333333333333334,
-        "matched_keywords": [
-          "庆余年",
-          "流浪地球",
-          "霸王别姬",
-          "007",
-          "狂飙"
-        ],
-        "positive_nonempty": 5,
-        "positive_total": 6,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 1734,
-        "request_latency_ms": [
-          1851,
-          1765,
-          1701,
-          1818,
-          1740,
-          1948,
-          1317
-        ],
-        "error_count": 0,
-        "hit_count": 20
-      },
-      "unavailable_streak_days": 0
+      "unavailable_streak_days": 8
     },
     {
       "api": "https://api.zeqaht.com/api.php/provide/vod",
       "name": "发现站_166",
-      "fingerprint": "eb7b8ec541a91c59",
+      "fingerprint": "24cde75a3c97e8c3",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.726867,
+      "score": 0.7312,
       "search": {
         "reason": "",
         "search_success_rate": 0.8333333333333334,
@@ -4597,15 +4627,15 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 2097,
+        "latency_ms": 2032,
         "request_latency_ms": [
-          2816,
-          2159,
-          1722,
-          1705,
-          2107,
-          2786,
-          1386
+          3360,
+          1931,
+          1377,
+          1349,
+          2463,
+          2422,
+          1319
         ],
         "error_count": 0,
         "hit_count": 38
@@ -4613,12 +4643,12 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://jyzyapi.com/provide/vod",
-      "name": "金鹰资源",
-      "fingerprint": "9a9ed5f602ffc3f0",
+      "api": "http://api.guangsuapi.com/api.php/provide/vod",
+      "name": "光速｜采集",
+      "fingerprint": "7615d3eabd39ca65",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.857467,
+      "score": 0.846,
       "search": {
         "reason": "",
         "search_success_rate": 0.8333333333333334,
@@ -4639,15 +4669,15 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 138,
+        "latency_ms": 310,
         "request_latency_ms": [
-          83,
-          48,
-          41,
-          220,
-          285,
-          52,
-          235
+          134,
+          219,
+          404,
+          362,
+          431,
+          205,
+          416
         ],
         "error_count": 0,
         "hit_count": 54
@@ -4655,12 +4685,12 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://api.guangsuapi.com/api.php/provide/vod",
-      "name": "光速资源",
-      "fingerprint": "267984d7b3ca7b16",
+      "api": "https://jszyapi.com/api.php/provide/vod",
+      "name": "极速资源",
+      "fingerprint": "1052c752ab2a5639",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.852533,
+      "score": 0.854867,
       "search": {
         "reason": "",
         "search_success_rate": 0.8333333333333334,
@@ -4681,132 +4711,24 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 212,
+        "latency_ms": 177,
         "request_latency_ms": [
-          44,
-          55,
-          355,
-          225,
-          322,
-          260,
-          224
+          70,
+          188,
+          202,
+          175,
+          243,
+          174,
+          189
         ],
         "error_count": 0,
         "hit_count": 54
-      },
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://suoniapi.com/api.php/provide/vod",
-      "name": "索尼资源",
-      "fingerprint": "84830c384b479e17",
-      "decision": "excluded",
-      "exclusion_reason": "search_disabled",
-      "score": null,
-      "search": {
-        "reason": "search_disabled",
-        "search_success_rate": 0.0,
-        "keyword_hit_rate": 0.0,
-        "matched_keywords": [],
-        "positive_nonempty": 0,
-        "positive_total": 6,
-        "negative_result_count": 0,
-        "unsupported_message": true,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 159,
-        "request_latency_ms": [
-          159
-        ],
-        "error_count": 1,
-        "hit_count": 0
-      },
-      "unavailable_streak_days": 8
-    },
-    {
-      "api": "https://api.wujinapi.me/api.php/provide/vod",
-      "name": "无尽资源",
-      "fingerprint": "0056f6e02ad7dc9c",
-      "decision": "excluded",
-      "exclusion_reason": "ignores_keyword",
-      "score": null,
-      "search": {
-        "reason": "ignores_keyword",
-        "search_success_rate": 1.0,
-        "keyword_hit_rate": 0.0,
-        "matched_keywords": [],
-        "positive_nonempty": 6,
-        "positive_total": 6,
-        "negative_result_count": 20,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 134,
-        "request_latency_ms": [
-          75,
-          99,
-          144,
-          189,
-          156,
-          139,
-          134
-        ],
-        "error_count": 0,
-        "hit_count": 0
-      },
-      "unavailable_streak_days": 8
-    },
-    {
-      "api": "http://ffzy.tv/api.php/provide/vod",
-      "name": "影视 非凡[直连]",
-      "fingerprint": "f0d26af877dfc247",
-      "decision": "retained",
-      "exclusion_reason": "",
-      "score": 0.852067,
-      "search": {
-        "reason": "",
-        "search_success_rate": 0.8333333333333334,
-        "keyword_hit_rate": 0.8333333333333334,
-        "matched_keywords": [
-          "庆余年",
-          "流浪地球",
-          "霸王别姬",
-          "007",
-          "狂飙"
-        ],
-        "positive_nonempty": 5,
-        "positive_total": 6,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 219,
-        "request_latency_ms": [
-          83,
-          649,
-          498,
-          51,
-          83,
-          112,
-          54
-        ],
-        "error_count": 0,
-        "hit_count": 46
       },
       "unavailable_streak_days": 0
     },
     {
       "api": "https://ckzy.me/api.php/provide/vod",
-      "name": "ckzy",
+      "name": "CK 资源",
       "fingerprint": "a2e24d6c6ab9d1b0",
       "decision": "excluded",
       "exclusion_reason": "search_disabled",
@@ -4825,15 +4747,15 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 116,
+        "latency_ms": 189,
         "request_latency_ms": [
-          112,
-          135,
-          117,
-          95,
-          121,
-          117,
-          112
+          238,
+          250,
+          241,
+          143,
+          144,
+          144,
+          162
         ],
         "error_count": 0,
         "hit_count": 0
@@ -4841,12 +4763,12 @@
       "unavailable_streak_days": 8
     },
     {
-      "api": "http://caiji.dyttzyapi.com/api.php/provide/vod",
-      "name": "电影天堂",
-      "fingerprint": "596f8024b9562293",
+      "api": "https://jyzyapi.com/api.php/provide/vod",
+      "name": "金鹰",
+      "fingerprint": "0df97162fdae14a4",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.8562,
+      "score": 0.850933,
       "search": {
         "reason": "",
         "search_success_rate": 0.8333333333333334,
@@ -4867,99 +4789,15 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 157,
+        "latency_ms": 236,
         "request_latency_ms": [
-          177,
-          52,
-          204,
-          196,
-          207,
-          88,
-          178
-        ],
-        "error_count": 0,
-        "hit_count": 43
-      },
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8",
-      "name": "爱看2k微广",
-      "fingerprint": "e3791b620688cb3d",
-      "decision": "retained",
-      "exclusion_reason": "",
-      "score": 0.831733,
-      "search": {
-        "reason": "",
-        "search_success_rate": 0.8333333333333334,
-        "keyword_hit_rate": 0.8333333333333334,
-        "matched_keywords": [
-          "庆余年",
-          "流浪地球",
-          "霸王别姬",
-          "007",
-          "狂飙"
-        ],
-        "positive_nonempty": 5,
-        "positive_total": 6,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 524,
-        "request_latency_ms": [
-          670,
-          112,
-          607,
-          575,
-          491,
-          671,
-          539
-        ],
-        "error_count": 0,
-        "hit_count": 42
-      },
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "http://hongniuzy2.com/api.php/provide/vod",
-      "name": "红牛资源站",
-      "fingerprint": "1bbaba1dcc2c5fde",
-      "decision": "retained",
-      "exclusion_reason": "",
-      "score": 0.856333,
-      "search": {
-        "reason": "",
-        "search_success_rate": 0.8333333333333334,
-        "keyword_hit_rate": 0.8333333333333334,
-        "matched_keywords": [
-          "庆余年",
-          "流浪地球",
-          "霸王别姬",
-          "007",
-          "狂飙"
-        ],
-        "positive_nonempty": 5,
-        "positive_total": 6,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 155,
-        "request_latency_ms": [
-          153,
-          149,
-          99,
-          164,
-          143,
-          147,
-          230
+          141,
+          114,
+          273,
+          288,
+          362,
+          120,
+          352
         ],
         "error_count": 0,
         "hit_count": 54
@@ -4967,9 +4805,129 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://tyyszy.com/api.php/provide/vod",
-      "name": "天涯资源",
-      "fingerprint": "0a8f7f06b6870218",
+      "api": "http://api.xinlangapi.com/xinlangapi.php/provide/vod",
+      "name": "新浪资源",
+      "fingerprint": "a96be8db04622435",
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.846,
+      "search": {
+        "reason": "",
+        "search_success_rate": 0.8333333333333334,
+        "keyword_hit_rate": 0.8333333333333334,
+        "matched_keywords": [
+          "庆余年",
+          "流浪地球",
+          "霸王别姬",
+          "007",
+          "狂飙"
+        ],
+        "positive_nonempty": 5,
+        "positive_total": 6,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 310,
+        "request_latency_ms": [
+          152,
+          313,
+          309,
+          274,
+          443,
+          342,
+          336
+        ],
+        "error_count": 0,
+        "hit_count": 54
+      },
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://www.hongniuzy2.com/api.php/provide/vod",
+      "name": "红牛资源",
+      "fingerprint": "1bbaba1dcc2c5fde",
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.845667,
+      "search": {
+        "reason": "",
+        "search_success_rate": 0.8333333333333334,
+        "keyword_hit_rate": 0.8333333333333334,
+        "matched_keywords": [
+          "庆余年",
+          "流浪地球",
+          "霸王别姬",
+          "007",
+          "狂飙"
+        ],
+        "positive_nonempty": 5,
+        "positive_total": 6,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 315,
+        "request_latency_ms": [
+          429,
+          237,
+          216,
+          313,
+          435,
+          246,
+          331
+        ],
+        "error_count": 0,
+        "hit_count": 54
+      },
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://zuida.xyz/api.php/provide/vod",
+      "name": "最大｜采集",
+      "fingerprint": "306e584a40f4bf26",
+      "decision": "excluded",
+      "exclusion_reason": "ignores_keyword",
+      "score": null,
+      "search": {
+        "reason": "ignores_keyword",
+        "search_success_rate": 1.0,
+        "keyword_hit_rate": 0.0,
+        "matched_keywords": [],
+        "positive_nonempty": 6,
+        "positive_total": 6,
+        "negative_result_count": 20,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 178,
+        "request_latency_ms": [
+          159,
+          210,
+          213,
+          160,
+          152,
+          209,
+          146
+        ],
+        "error_count": 0,
+        "hit_count": 0
+      },
+      "unavailable_streak_days": 1
+    },
+    {
+      "api": "http://tyyszy.com/api.php/provide/vod",
+      "name": "影视 天涯",
+      "fingerprint": "2258b0ce1d1cb56c",
       "decision": "excluded",
       "exclusion_reason": "search_disabled",
       "score": null,
@@ -4987,120 +4945,30 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 102,
+        "latency_ms": 135,
         "request_latency_ms": [
-          102
+          135
         ],
         "error_count": 1,
         "hit_count": 0
       },
-      "unavailable_streak_days": 5
+      "unavailable_streak_days": 4
     },
     {
-      "api": "https://api.ukuapi.com/api.php/provide/vod",
-      "name": "U酷资源",
-      "fingerprint": "3c29565adb09ea1d",
-      "decision": "retained",
-      "exclusion_reason": "",
-      "score": 0.859467,
+      "api": "https://api.wujinapi.me/api.php/provide/vod",
+      "name": "无尽资源",
+      "fingerprint": "462bee526c567c56",
+      "decision": "excluded",
+      "exclusion_reason": "ignores_keyword",
+      "score": null,
       "search": {
-        "reason": "",
-        "search_success_rate": 0.8333333333333334,
-        "keyword_hit_rate": 0.8333333333333334,
-        "matched_keywords": [
-          "庆余年",
-          "流浪地球",
-          "霸王别姬",
-          "007",
-          "狂飙"
-        ],
-        "positive_nonempty": 5,
+        "reason": "ignores_keyword",
+        "search_success_rate": 1.0,
+        "keyword_hit_rate": 0.0,
+        "matched_keywords": [],
+        "positive_nonempty": 6,
         "positive_total": 6,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 108,
-        "request_latency_ms": [
-          95,
-          112,
-          94,
-          94,
-          167,
-          76,
-          115
-        ],
-        "error_count": 0,
-        "hit_count": 36
-      },
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://api.apibdzy.com/api.php/provide/vod",
-      "name": "百度",
-      "fingerprint": "0b777d08881abcd0",
-      "decision": "retained",
-      "exclusion_reason": "",
-      "score": 0.811067,
-      "search": {
-        "reason": "",
-        "search_success_rate": 0.8333333333333334,
-        "keyword_hit_rate": 0.8333333333333334,
-        "matched_keywords": [
-          "庆余年",
-          "流浪地球",
-          "霸王别姬",
-          "007",
-          "狂飙"
-        ],
-        "positive_nonempty": 5,
-        "positive_total": 6,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 834,
-        "request_latency_ms": [
-          700,
-          852,
-          754,
-          816,
-          803,
-          1059,
-          851
-        ],
-        "error_count": 0,
-        "hit_count": 35
-      },
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://jszyapi.com/api.php/provide/vod",
-      "name": "影视 极速[直连]",
-      "fingerprint": "bdba92b17f6d588f",
-      "decision": "retained",
-      "exclusion_reason": "",
-      "score": 0.852933,
-      "search": {
-        "reason": "",
-        "search_success_rate": 0.8333333333333334,
-        "keyword_hit_rate": 0.8333333333333334,
-        "matched_keywords": [
-          "庆余年",
-          "流浪地球",
-          "霸王别姬",
-          "007",
-          "狂飙"
-        ],
-        "positive_nonempty": 5,
-        "positive_total": 6,
-        "negative_result_count": 0,
+        "negative_result_count": 20,
         "unsupported_message": false,
         "adult_evidence": {
           "marked_item_ratio": 0.0,
@@ -5109,18 +4977,18 @@
         },
         "latency_ms": 206,
         "request_latency_ms": [
-          179,
-          148,
-          249,
-          217,
-          236,
-          187,
-          225
+          207,
+          198,
+          191,
+          190,
+          218,
+          233,
+          207
         ],
         "error_count": 0,
-        "hit_count": 54
+        "hit_count": 0
       },
-      "unavailable_streak_days": 0
+      "unavailable_streak_days": 8
     },
     {
       "api": "https://apiyutu.com/api.php/provide/vod",
@@ -5147,18 +5015,90 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 5598,
+        "latency_ms": 5791,
         "request_latency_ms": [
-          123,
-          87,
-          10032,
-          10027,
-          4323,
-          4547,
-          10045
+          6909,
+          8796,
+          6754,
+          4466,
+          695,
+          4474,
+          8445
         ],
-        "error_count": 2,
+        "error_count": 0,
         "hit_count": 22
+      },
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://suonizy.net/api.php/provide/vod",
+      "name": "索尼采集站",
+      "fingerprint": "e887a183c4640300",
+      "decision": "excluded",
+      "exclusion_reason": "search_disabled",
+      "score": null,
+      "search": {
+        "reason": "search_disabled",
+        "search_success_rate": 0.0,
+        "keyword_hit_rate": 0.0,
+        "matched_keywords": [],
+        "positive_nonempty": 0,
+        "positive_total": 6,
+        "negative_result_count": 0,
+        "unsupported_message": true,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 184,
+        "request_latency_ms": [
+          184
+        ],
+        "error_count": 1,
+        "hit_count": 0
+      },
+      "unavailable_streak_days": 3
+    },
+    {
+      "api": "https://api.apibdzy.com/api.php/provide/vod",
+      "name": "百度采集",
+      "fingerprint": "25f7388ec5dc6e5d",
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.8094,
+      "search": {
+        "reason": "",
+        "search_success_rate": 0.8333333333333334,
+        "keyword_hit_rate": 0.8333333333333334,
+        "matched_keywords": [
+          "庆余年",
+          "流浪地球",
+          "霸王别姬",
+          "007",
+          "狂飙"
+        ],
+        "positive_nonempty": 5,
+        "positive_total": 6,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 859,
+        "request_latency_ms": [
+          953,
+          914,
+          877,
+          876,
+          798,
+          774,
+          820
+        ],
+        "error_count": 0,
+        "hit_count": 35
       },
       "unavailable_streak_days": 0
     },
@@ -5183,25 +5123,265 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 60,
+        "latency_ms": 201,
         "request_latency_ms": [
-          68,
-          36,
-          86,
-          62,
-          55,
-          37,
-          73
+          267,
+          191,
+          195,
+          189,
+          188,
+          188,
+          188
         ],
-        "error_count": 6,
+        "error_count": 5,
         "hit_count": 0
       },
       "unavailable_streak_days": 1
     },
     {
-      "api": "https://api.zuidapi.com/api.php/provide/vod",
-      "name": "最大资源",
-      "fingerprint": "32f284a3d4ed2480",
+      "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
+      "name": "虎牙采集",
+      "fingerprint": "4b56243fb86dfde7",
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.846267,
+      "search": {
+        "reason": "",
+        "search_success_rate": 0.8333333333333334,
+        "keyword_hit_rate": 0.8333333333333334,
+        "matched_keywords": [
+          "庆余年",
+          "流浪地球",
+          "霸王别姬",
+          "007",
+          "狂飙"
+        ],
+        "positive_nonempty": 5,
+        "positive_total": 6,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 306,
+        "request_latency_ms": [
+          242,
+          315,
+          297,
+          277,
+          428,
+          263,
+          322
+        ],
+        "error_count": 0,
+        "hit_count": 54
+      },
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://cj.yayazy.net/api.php/provide/vod",
+      "name": "鸭鸭 采集",
+      "fingerprint": "d1fc531d16545f75",
+      "decision": "excluded",
+      "exclusion_reason": "search_disabled",
+      "score": null,
+      "search": {
+        "reason": "search_disabled",
+        "search_success_rate": 0.0,
+        "keyword_hit_rate": 0.0,
+        "matched_keywords": [],
+        "positive_nonempty": 0,
+        "positive_total": 6,
+        "negative_result_count": 0,
+        "unsupported_message": true,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 190,
+        "request_latency_ms": [
+          190
+        ],
+        "error_count": 1,
+        "hit_count": 0
+      },
+      "unavailable_streak_days": 1
+    },
+    {
+      "api": "https://caiji.moduapi.cc/api.php/provide/vod",
+      "name": "魔都｜采集",
+      "fingerprint": "8d9b3a7d876a9682",
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.848,
+      "search": {
+        "reason": "",
+        "search_success_rate": 0.8333333333333334,
+        "keyword_hit_rate": 0.8333333333333334,
+        "matched_keywords": [
+          "庆余年",
+          "流浪地球",
+          "霸王别姬",
+          "007",
+          "狂飙"
+        ],
+        "positive_nonempty": 5,
+        "positive_total": 6,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 280,
+        "request_latency_ms": [
+          303,
+          328,
+          313,
+          167,
+          323,
+          359,
+          169
+        ],
+        "error_count": 0,
+        "hit_count": 43
+      },
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://ikunzyapi.com/api.php/provide/vod",
+      "name": "ikun资源",
+      "fingerprint": "4076d83b0a413b96",
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.8018,
+      "search": {
+        "reason": "",
+        "search_success_rate": 0.8333333333333334,
+        "keyword_hit_rate": 0.8333333333333334,
+        "matched_keywords": [
+          "庆余年",
+          "流浪地球",
+          "霸王别姬",
+          "007",
+          "狂飙"
+        ],
+        "positive_nonempty": 5,
+        "positive_total": 6,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 973,
+        "request_latency_ms": [
+          350,
+          377,
+          1074,
+          655,
+          493,
+          2977,
+          882
+        ],
+        "error_count": 0,
+        "hit_count": 42
+      },
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://api.ukuapi88.com/api.php/provide/vod",
+      "name": "U酷资源",
+      "fingerprint": "7892531453bdc057",
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.8488,
+      "search": {
+        "reason": "",
+        "search_success_rate": 0.8333333333333334,
+        "keyword_hit_rate": 0.8333333333333334,
+        "matched_keywords": [
+          "庆余年",
+          "流浪地球",
+          "霸王别姬",
+          "007",
+          "狂飙"
+        ],
+        "positive_nonempty": 5,
+        "positive_total": 6,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 268,
+        "request_latency_ms": [
+          340,
+          358,
+          369,
+          301,
+          259,
+          130,
+          117
+        ],
+        "error_count": 0,
+        "hit_count": 36
+      },
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://caiji.xgzyapi.com/api.php/provide/vod",
+      "name": "西瓜资源",
+      "fingerprint": "953d4f9f00502c0c",
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.848133,
+      "search": {
+        "reason": "",
+        "search_success_rate": 0.8333333333333334,
+        "keyword_hit_rate": 0.8333333333333334,
+        "matched_keywords": [
+          "庆余年",
+          "流浪地球",
+          "霸王别姬",
+          "007",
+          "狂飙"
+        ],
+        "positive_nonempty": 5,
+        "positive_total": 6,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 278,
+        "request_latency_ms": [
+          344,
+          269,
+          209,
+          211,
+          337,
+          373,
+          204
+        ],
+        "error_count": 0,
+        "hit_count": 44
+      },
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://api.1080zyku.com/inc/api_mac10.php",
+      "name": "优质资源",
+      "fingerprint": "93efe6fc011ec663",
       "decision": "excluded",
       "exclusion_reason": "ignores_keyword",
       "score": null,
@@ -5219,191 +5399,23 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 110,
+        "latency_ms": 431,
         "request_latency_ms": [
-          94,
-          96,
-          101,
-          115,
-          111,
-          113,
-          143
+          497,
+          505,
+          350,
+          313,
+          530,
+          515,
+          305
         ],
         "error_count": 0,
         "hit_count": 0
       },
-      "unavailable_streak_days": 3
+      "unavailable_streak_days": 1
     },
     {
-      "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
-      "name": "虎牙采集",
-      "fingerprint": "5f3aa0fd17db96ca",
-      "decision": "retained",
-      "exclusion_reason": "",
-      "score": 0.8502,
-      "search": {
-        "reason": "",
-        "search_success_rate": 0.8333333333333334,
-        "keyword_hit_rate": 0.8333333333333334,
-        "matched_keywords": [
-          "庆余年",
-          "流浪地球",
-          "霸王别姬",
-          "007",
-          "狂飙"
-        ],
-        "positive_nonempty": 5,
-        "positive_total": 6,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 247,
-        "request_latency_ms": [
-          214,
-          188,
-          216,
-          227,
-          291,
-          248,
-          343
-        ],
-        "error_count": 0,
-        "hit_count": 54
-      },
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://www.mdzyapi.com/api.php/provide/vod",
-      "name": "魔都动漫",
-      "fingerprint": "8d9b3a7d876a9682",
-      "decision": "retained",
-      "exclusion_reason": "",
-      "score": 0.853467,
-      "search": {
-        "reason": "",
-        "search_success_rate": 0.8333333333333334,
-        "keyword_hit_rate": 0.8333333333333334,
-        "matched_keywords": [
-          "庆余年",
-          "流浪地球",
-          "霸王别姬",
-          "007",
-          "狂飙"
-        ],
-        "positive_nonempty": 5,
-        "positive_total": 6,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 198,
-        "request_latency_ms": [
-          378,
-          140,
-          128,
-          108,
-          98,
-          280,
-          252
-        ],
-        "error_count": 0,
-        "hit_count": 43
-      },
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://hhzyapi.com/api.php/provide/vod",
-      "name": "豪华资源",
-      "fingerprint": "faf23ab41092f47b",
-      "decision": "retained",
-      "exclusion_reason": "",
-      "score": 0.8508,
-      "search": {
-        "reason": "",
-        "search_success_rate": 0.8333333333333334,
-        "keyword_hit_rate": 0.8333333333333334,
-        "matched_keywords": [
-          "庆余年",
-          "流浪地球",
-          "霸王别姬",
-          "007",
-          "狂飙"
-        ],
-        "positive_nonempty": 5,
-        "positive_total": 6,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 238,
-        "request_latency_ms": [
-          192,
-          240,
-          214,
-          268,
-          201,
-          267,
-          282
-        ],
-        "error_count": 0,
-        "hit_count": 54
-      },
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://api.xinlangapi.com/xinlangapi.php/provide//vod",
-      "name": "新浪资源",
-      "fingerprint": "a96be8db04622435",
-      "decision": "retained",
-      "exclusion_reason": "",
-      "score": 0.837,
-      "search": {
-        "reason": "",
-        "search_success_rate": 0.8333333333333334,
-        "keyword_hit_rate": 0.8333333333333334,
-        "matched_keywords": [
-          "庆余年",
-          "流浪地球",
-          "霸王别姬",
-          "007",
-          "狂飙"
-        ],
-        "positive_nonempty": 5,
-        "positive_total": 6,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 445,
-        "request_latency_ms": [
-          527,
-          273,
-          406,
-          404,
-          616,
-          449,
-          441
-        ],
-        "error_count": 0,
-        "hit_count": 54
-      },
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://apibfzy.com/api.php/provide/vod",
+      "api": "https://bfzyapi.com/api.php/provide/vod",
       "name": "暴风资源",
       "fingerprint": "1ceb6f8f9cf96a43",
       "decision": "excluded",
@@ -5430,15 +5442,15 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 351,
+        "latency_ms": 697,
         "request_latency_ms": [
-          233,
-          243,
-          828,
-          256,
-          248,
-          361,
-          285
+          742,
+          736,
+          737,
+          794,
+          513,
+          549,
+          806
         ],
         "error_count": 0,
         "hit_count": 68
@@ -5446,93 +5458,49 @@
       "unavailable_streak_days": 1
     },
     {
-      "api": "https://taopianapi.com/cjapi/mc/vod/json.html",
-      "name": "淘片资源",
-      "fingerprint": "0133aceb1c03f43a",
+      "api": "https://jipinvip1.com/api.php/provide/vod",
+      "name": "新极品资源站",
+      "fingerprint": "fb8e5edc56fd9fb4",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.859467,
+      "score": 0.533133,
       "search": {
         "reason": "",
-        "search_success_rate": 0.8333333333333334,
-        "keyword_hit_rate": 0.8333333333333334,
+        "search_success_rate": 0.5,
+        "keyword_hit_rate": 0.5,
         "matched_keywords": [
           "庆余年",
-          "流浪地球",
-          "霸王别姬",
           "007",
           "狂飙"
         ],
-        "positive_nonempty": 5,
+        "positive_nonempty": 3,
         "positive_total": 6,
         "negative_result_count": 0,
         "unsupported_message": false,
         "adult_evidence": {
-          "marked_item_ratio": 0.0,
+          "marked_item_ratio": 0.0789,
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 108,
+        "latency_ms": 1003,
         "request_latency_ms": [
-          178,
-          143,
-          68,
-          70,
-          114,
-          86,
-          94
+          1179,
+          1103,
+          1091,
+          1056,
+          406,
+          1207,
+          976
         ],
         "error_count": 0,
-        "hit_count": 52
+        "hit_count": 35
       },
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://api.yyzy-tv.vip/inc/apijson.php",
-      "name": "优质 采集",
-      "fingerprint": "93efe6fc011ec663",
-      "decision": "retained",
-      "exclusion_reason": "",
-      "score": 0.836667,
-      "search": {
-        "reason": "",
-        "search_success_rate": 0.8333333333333334,
-        "keyword_hit_rate": 0.8333333333333334,
-        "matched_keywords": [
-          "庆余年",
-          "流浪地球",
-          "霸王别姬",
-          "007",
-          "狂飙"
-        ],
-        "positive_nonempty": 5,
-        "positive_total": 6,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 450,
-        "request_latency_ms": [
-          580,
-          404,
-          257,
-          231,
-          102,
-          1083,
-          490
-        ],
-        "error_count": 0,
-        "hit_count": 46
-      },
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://lzzyapi.com/api.php/provide/vod",
+      "api": "https://lzizy1.com/api.php/provide/vod",
       "name": "量子资源",
-      "fingerprint": "a28a86e5d11843ef",
+      "fingerprint": "2a1d0834d157e40d",
       "decision": "excluded",
       "exclusion_reason": "ignores_keyword",
       "score": null,
@@ -5557,15 +5525,15 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 318,
+        "latency_ms": 533,
         "request_latency_ms": [
-          736,
-          253,
-          249,
-          246,
-          249,
-          258,
-          235
+          551,
+          624,
+          511,
+          367,
+          380,
+          888,
+          408
         ],
         "error_count": 0,
         "hit_count": 57
@@ -5573,94 +5541,12 @@
       "unavailable_streak_days": 1
     },
     {
-      "api": "https://caiji.xgzyapi.com/api.php/provide/vod",
-      "name": "西瓜资源",
-      "fingerprint": "953d4f9f00502c0c",
-      "decision": "retained",
-      "exclusion_reason": "",
-      "score": 0.855933,
-      "search": {
-        "reason": "",
-        "search_success_rate": 0.8333333333333334,
-        "keyword_hit_rate": 0.8333333333333334,
-        "matched_keywords": [
-          "庆余年",
-          "流浪地球",
-          "霸王别姬",
-          "007",
-          "狂飙"
-        ],
-        "positive_nonempty": 5,
-        "positive_total": 6,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 161,
-        "request_latency_ms": [
-          183,
-          89,
-          180,
-          75,
-          127,
-          259,
-          217
-        ],
-        "error_count": 0,
-        "hit_count": 44
-      },
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://jipinvip1.com/api.php/provide/vod",
-      "name": "新极品资源站",
-      "fingerprint": "661f1b124e912e69",
-      "decision": "retained",
-      "exclusion_reason": "",
-      "score": 0.5384,
-      "search": {
-        "reason": "",
-        "search_success_rate": 0.5,
-        "keyword_hit_rate": 0.5,
-        "matched_keywords": [
-          "庆余年",
-          "007",
-          "狂飙"
-        ],
-        "positive_nonempty": 3,
-        "positive_total": 6,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0789,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 924,
-        "request_latency_ms": [
-          970,
-          963,
-          1005,
-          1031,
-          529,
-          968,
-          999
-        ],
-        "error_count": 0,
-        "hit_count": 35
-      },
-      "unavailable_streak_days": 0
-    },
-    {
       "api": "https://api.changzhang.tv/api.php/provide/vod",
       "name": "厂长二号",
-      "fingerprint": "cf680e6a2c0b3e0d",
+      "fingerprint": "980241cb5bf57323",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.966867,
+      "score": 0.956467,
       "search": {
         "reason": "",
         "search_success_rate": 1.0,
@@ -5682,20 +5568,92 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 497,
+        "latency_ms": 653,
         "request_latency_ms": [
-          435,
-          437,
-          437,
-          463,
-          704,
-          587,
-          416
+          569,
+          532,
+          556,
+          577,
+          925,
+          868,
+          542
         ],
         "error_count": 0,
         "hit_count": 58
       },
       "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://caiji.maotaizy.cc/api.php/provide/vod",
+      "name": "茅台资源",
+      "fingerprint": "f5f69be9039d7e76",
+      "decision": "excluded",
+      "exclusion_reason": "hard_failure",
+      "score": null,
+      "search": {
+        "reason": "hard_failure",
+        "search_success_rate": 0.0,
+        "keyword_hit_rate": 0.0,
+        "matched_keywords": [],
+        "positive_nonempty": 0,
+        "positive_total": 6,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 614,
+        "request_latency_ms": [
+          884,
+          564,
+          565,
+          554,
+          567,
+          581,
+          585
+        ],
+        "error_count": 6,
+        "hit_count": 0
+      },
+      "unavailable_streak_days": 1
+    },
+    {
+      "api": "https://api.xiaojizy.live/provide/vod",
+      "name": "小鸡资源站",
+      "fingerprint": "6a12f54aa4192859",
+      "decision": "excluded",
+      "exclusion_reason": "ignores_keyword",
+      "score": null,
+      "search": {
+        "reason": "ignores_keyword",
+        "search_success_rate": 1.0,
+        "keyword_hit_rate": 0.0,
+        "matched_keywords": [],
+        "positive_nonempty": 6,
+        "positive_total": 6,
+        "negative_result_count": 20,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.2,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 191,
+        "request_latency_ms": [
+          238,
+          176,
+          185,
+          186,
+          182,
+          188,
+          180
+        ],
+        "error_count": 0,
+        "hit_count": 0
+      },
+      "unavailable_streak_days": 1
     },
     {
       "api": "https://api.yzzy-api.com/inc/api.php",
@@ -5718,15 +5676,15 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 834,
+        "latency_ms": 645,
         "request_latency_ms": [
-          768,
-          244,
-          590,
-          1864,
-          287,
-          781,
-          1306
+          634,
+          694,
+          649,
+          724,
+          725,
+          434,
+          657
         ],
         "error_count": 6,
         "hit_count": 0
@@ -5734,12 +5692,12 @@
       "unavailable_streak_days": 1
     },
     {
-      "api": "https://www.suboziyuan.net/api.php/provide/vod",
-      "name": "速播资源站",
-      "fingerprint": "60b6b1d5c6dd05a8",
+      "api": "https://taopianapi.com/cjapi/mc/vod/json.html",
+      "name": "淘片资源",
+      "fingerprint": "0133aceb1c03f43a",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.842333,
+      "score": 0.840733,
       "search": {
         "reason": "",
         "search_success_rate": 0.8333333333333334,
@@ -5760,15 +5718,57 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 365,
+        "latency_ms": 389,
         "request_latency_ms": [
-          401,
-          247,
-          407,
-          253,
-          587,
-          415,
-          248
+          492,
+          392,
+          285,
+          441,
+          463,
+          392,
+          258
+        ],
+        "error_count": 0,
+        "hit_count": 52
+      },
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://www.suboziyuan.net/api.php/provide/vod",
+      "name": "速播资源站",
+      "fingerprint": "01456ed706c143e1",
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.8316,
+      "search": {
+        "reason": "",
+        "search_success_rate": 0.8333333333333334,
+        "keyword_hit_rate": 0.8333333333333334,
+        "matched_keywords": [
+          "庆余年",
+          "流浪地球",
+          "霸王别姬",
+          "007",
+          "狂飙"
+        ],
+        "positive_nonempty": 5,
+        "positive_total": 6,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 526,
+        "request_latency_ms": [
+          489,
+          524,
+          534,
+          297,
+          800,
+          501,
+          535
         ],
         "error_count": 0,
         "hit_count": 54
@@ -5776,12 +5776,12 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://bycj.rytvapi.com/api.php/provide/vod",
-      "name": "如意资源",
-      "fingerprint": "9e1a5b91f6015c2d",
+      "api": "https://cj.rycjapi.com/api.php/provide/vod/at/json",
+      "name": "如意｜采集",
+      "fingerprint": "fe89055eb3254ca7",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.847733,
+      "score": 0.781667,
       "search": {
         "reason": "",
         "search_success_rate": 0.8333333333333334,
@@ -5802,15 +5802,15 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 284,
+        "latency_ms": 1275,
         "request_latency_ms": [
-          300,
-          321,
-          289,
-          240,
-          259,
-          358,
-          222
+          2469,
+          1080,
+          838,
+          815,
+          1262,
+          1634,
+          829
         ],
         "error_count": 1,
         "hit_count": 50
@@ -5823,7 +5823,7 @@
       "fingerprint": "1cdd2aec1e7f9da5",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.913067,
+      "score": 0.9208,
       "search": {
         "reason": "",
         "search_success_rate": 1.0,
@@ -5845,15 +5845,15 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 1304,
+        "latency_ms": 1188,
         "request_latency_ms": [
-          1471,
-          1159,
-          734,
-          1115,
-          2101,
-          1541,
-          1008
+          781,
+          1084,
+          1205,
+          1125,
+          1609,
+          1346,
+          1164
         ],
         "error_count": 0,
         "hit_count": 40
@@ -5861,12 +5861,12 @@
       "unavailable_streak_days": 0
     },
     {
-      "api": "https://360zy.com/api.php/seaxml/vod",
-      "name": "｜360｜采集",
+      "api": "https://360zy.com/api.php/provide/vod",
+      "name": "360短剧",
       "fingerprint": "99a753abac5f0195",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.760533,
+      "score": 0.7632,
       "search": {
         "reason": "",
         "search_success_rate": 0.8333333333333334,
@@ -5887,15 +5887,57 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 1592,
+        "latency_ms": 1552,
         "request_latency_ms": [
-          1273,
-          830,
-          2825,
-          2249,
-          1119,
-          1003,
-          1843
+          1478,
+          927,
+          1702,
+          1639,
+          2252,
+          1117,
+          1746
+        ],
+        "error_count": 0,
+        "hit_count": 47
+      },
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://iqiyizyapi.com/api.php/provide/vod",
+      "name": "爱奇艺资源",
+      "fingerprint": "5cbce94bf049bb15",
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.729467,
+      "search": {
+        "reason": "",
+        "search_success_rate": 0.8333333333333334,
+        "keyword_hit_rate": 0.8333333333333334,
+        "matched_keywords": [
+          "庆余年",
+          "流浪地球",
+          "霸王别姬",
+          "007",
+          "狂飙"
+        ],
+        "positive_nonempty": 5,
+        "positive_total": 6,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 2058,
+        "request_latency_ms": [
+          2449,
+          1614,
+          2611,
+          1593,
+          2322,
+          2204,
+          1612
         ],
         "error_count": 0,
         "hit_count": 47
@@ -5905,7 +5947,7 @@
     {
       "api": "https://dd.jzcbed.xyz/api.php/provide/vod",
       "name": "DD资源",
-      "fingerprint": "57de5cf4fad6bd37",
+      "fingerprint": "0ade314fef8fd46b",
       "decision": "excluded",
       "exclusion_reason": "hard_failure",
       "score": null,
@@ -5923,129 +5965,15 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 478,
+        "latency_ms": 612,
         "request_latency_ms": [
-          481,
-          477,
-          476,
-          478,
-          481,
-          481,
-          471
-        ],
-        "error_count": 6,
-        "hit_count": 0
-      },
-      "unavailable_streak_days": 1
-    },
-    {
-      "api": "https://iqiyizyapi.com/api.php/provide/vod",
-      "name": "爱奇艺资源",
-      "fingerprint": "5cbce94bf049bb15",
-      "decision": "retained",
-      "exclusion_reason": "",
-      "score": 0.6918,
-      "search": {
-        "reason": "",
-        "search_success_rate": 0.8333333333333334,
-        "keyword_hit_rate": 0.8333333333333334,
-        "matched_keywords": [
-          "庆余年",
-          "流浪地球",
-          "霸王别姬",
-          "007",
-          "狂飙"
-        ],
-        "positive_nonempty": 5,
-        "positive_total": 6,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 2623,
-        "request_latency_ms": [
-          2851,
-          3003,
-          2436,
-          2171,
-          2860,
-          2843,
-          2197
-        ],
-        "error_count": 0,
-        "hit_count": 47
-      },
-      "unavailable_streak_days": 0
-    },
-    {
-      "api": "https://mtzy5.com/api.php/provide/vod",
-      "name": "茅台资源站",
-      "fingerprint": "f5f69be9039d7e76",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "score": null,
-      "search": {
-        "reason": "hard_failure",
-        "search_success_rate": 0.0,
-        "keyword_hit_rate": 0.0,
-        "matched_keywords": [],
-        "positive_nonempty": 0,
-        "positive_total": 6,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 1180,
-        "request_latency_ms": [
-          1067,
-          878,
-          1102,
-          909,
-          1105,
-          2016,
-          1184
-        ],
-        "error_count": 6,
-        "hit_count": 0
-      },
-      "unavailable_streak_days": 1
-    },
-    {
-      "api": "https://cj.rycjapi.com/api.php/provide/vod/at/xml",
-      "name": "如意资源网",
-      "fingerprint": "b05cc9053510eeb9",
-      "decision": "excluded",
-      "exclusion_reason": "hard_failure",
-      "score": null,
-      "search": {
-        "reason": "hard_failure",
-        "search_success_rate": 0.0,
-        "keyword_hit_rate": 0.0,
-        "matched_keywords": [],
-        "positive_nonempty": 0,
-        "positive_total": 6,
-        "negative_result_count": 0,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 1031,
-        "request_latency_ms": [
-          1502,
-          852,
-          855,
-          815,
-          981,
-          1400,
-          814
+          633,
+          602,
+          602,
+          614,
+          611,
+          599,
+          620
         ],
         "error_count": 6,
         "hit_count": 0
@@ -6055,10 +5983,10 @@
     {
       "api": "https://caiji.jjzyapi.com/api.php/provide/vod",
       "name": "吉吉资源",
-      "fingerprint": "065678b53957e487",
+      "fingerprint": "164b7830486847bb",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.872467,
+      "score": 0.868533,
       "search": {
         "reason": "",
         "search_success_rate": 1.0,
@@ -6080,15 +6008,15 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 1913,
+        "latency_ms": 1972,
         "request_latency_ms": [
-          2079,
-          2028,
-          1587,
-          1712,
-          1621,
-          1989,
-          2377
+          2605,
+          2148,
+          1671,
+          1555,
+          1987,
+          2293,
+          1544
         ],
         "error_count": 0,
         "hit_count": 56
@@ -6116,104 +6044,18 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 592,
+        "latency_ms": 131,
         "request_latency_ms": [
-          564,
-          592,
-          532,
-          801,
-          600,
-          451,
-          603
+          162,
+          127,
+          124,
+          132,
+          124,
+          124,
+          123
         ],
         "error_count": 6,
         "hit_count": 0
-      },
-      "unavailable_streak_days": 1
-    },
-    {
-      "api": "https://lzizy1.com/api.php/provide/vod",
-      "name": "量子资源",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "ignores_keyword",
-      "score": null,
-      "search": {
-        "reason": "ignores_keyword",
-        "search_success_rate": 1.0,
-        "keyword_hit_rate": 1.0,
-        "matched_keywords": [
-          "庆余年",
-          "流浪地球",
-          "霸王别姬",
-          "matrix",
-          "007",
-          "狂飙"
-        ],
-        "positive_nonempty": 6,
-        "positive_total": 6,
-        "negative_result_count": 20,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 618,
-        "request_latency_ms": [
-          701,
-          1081,
-          363,
-          420,
-          571,
-          865,
-          324
-        ],
-        "error_count": 0,
-        "hit_count": 57
-      },
-      "unavailable_streak_days": 1
-    },
-    {
-      "api": "https://bfzyapi.com/api.php/provide/vod",
-      "name": "暴风资源",
-      "fingerprint": "",
-      "decision": "excluded",
-      "exclusion_reason": "ignores_keyword",
-      "score": null,
-      "search": {
-        "reason": "ignores_keyword",
-        "search_success_rate": 1.0,
-        "keyword_hit_rate": 1.0,
-        "matched_keywords": [
-          "庆余年",
-          "流浪地球",
-          "霸王别姬",
-          "matrix",
-          "007",
-          "狂飙"
-        ],
-        "positive_nonempty": 6,
-        "positive_total": 6,
-        "negative_result_count": 20,
-        "unsupported_message": false,
-        "adult_evidence": {
-          "marked_item_ratio": 0.0,
-          "adult_only_keyword_count": 0,
-          "dual_evidence": false
-        },
-        "latency_ms": 444,
-        "request_latency_ms": [
-          544,
-          561,
-          333,
-          516,
-          385,
-          242,
-          526
-        ],
-        "error_count": 0,
-        "hit_count": 68
       },
       "unavailable_streak_days": 1
     },
@@ -6223,7 +6065,7 @@
       "fingerprint": "",
       "decision": "retained",
       "exclusion_reason": "",
-      "score": 0.8444,
+      "score": 0.832067,
       "search": {
         "reason": "",
         "search_success_rate": 0.8333333333333334,
@@ -6244,15 +6086,15 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 334,
+        "latency_ms": 519,
         "request_latency_ms": [
-          510,
-          518,
-          230,
-          313,
-          269,
-          247,
-          249
+          738,
+          665,
+          235,
+          615,
+          734,
+          411,
+          238
         ],
         "error_count": 0,
         "hit_count": 46
@@ -6280,20 +6122,104 @@
           "adult_only_keyword_count": 0,
           "dual_evidence": false
         },
-        "latency_ms": 821,
+        "latency_ms": 419,
         "request_latency_ms": [
-          787,
-          787,
-          960,
-          1012,
-          804,
-          779,
-          616
+          521,
+          402,
+          401,
+          401,
+          404,
+          403,
+          399
         ],
         "error_count": 6,
         "hit_count": 0
       },
       "unavailable_streak_days": 1
+    },
+    {
+      "api": "https://hhzyapi.com/api.php/provide/vod",
+      "name": "火狐采集",
+      "fingerprint": "",
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.840333,
+      "search": {
+        "reason": "",
+        "search_success_rate": 0.8333333333333334,
+        "keyword_hit_rate": 0.8333333333333334,
+        "matched_keywords": [
+          "庆余年",
+          "流浪地球",
+          "霸王别姬",
+          "007",
+          "狂飙"
+        ],
+        "positive_nonempty": 5,
+        "positive_total": 6,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 395,
+        "request_latency_ms": [
+          726,
+          287,
+          355,
+          352,
+          386,
+          295,
+          367
+        ],
+        "error_count": 0,
+        "hit_count": 54
+      },
+      "unavailable_streak_days": 0
+    },
+    {
+      "api": "https://www.mdzyapi.com/api.php/provide/vod",
+      "name": "魔都动漫",
+      "fingerprint": "",
+      "decision": "retained",
+      "exclusion_reason": "",
+      "score": 0.8382,
+      "search": {
+        "reason": "",
+        "search_success_rate": 0.8333333333333334,
+        "keyword_hit_rate": 0.8333333333333334,
+        "matched_keywords": [
+          "庆余年",
+          "流浪地球",
+          "霸王别姬",
+          "007",
+          "狂飙"
+        ],
+        "positive_nonempty": 5,
+        "positive_total": 6,
+        "negative_result_count": 0,
+        "unsupported_message": false,
+        "adult_evidence": {
+          "marked_item_ratio": 0.0,
+          "adult_only_keyword_count": 0,
+          "dual_evidence": false
+        },
+        "latency_ms": 427,
+        "request_latency_ms": [
+          443,
+          577,
+          358,
+          240,
+          297,
+          545,
+          530
+        ],
+        "error_count": 0,
+        "hit_count": 43
+      },
+      "unavailable_streak_days": 0
     }
   ]
 }
