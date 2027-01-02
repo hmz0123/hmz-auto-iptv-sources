@@ -1,17 +1,12 @@
 {
-  "updated_at": "2027-01-02T09:45:43.552265+08:00",
-  "site_count": 43,
+  "updated_at": "2027-01-02T17:45:41.741847+08:00",
+  "site_count": 40,
   "live_url_count": 3,
-  "keyword_hit_rate": 0.7558,
+  "keyword_hit_rate": 0.7375,
   "sites": [
     {
       "name": "厂长二号",
       "api": "https://api.changzhang.tv/api.php/provide/vod",
-      "unavailable_streak_days": 0
-    },
-    {
-      "name": "猫眼资源",
-      "api": "https://api.maoyanapi.top/api.php/provide/vod",
       "unavailable_streak_days": 0
     },
     {
@@ -20,28 +15,13 @@
       "unavailable_streak_days": 0
     },
     {
+      "name": "猫眼资源",
+      "api": "https://api.maoyanapi.top/api.php/provide/vod",
+      "unavailable_streak_days": 0
+    },
+    {
       "name": "吉吉资源",
       "api": "https://caiji.jjzyapi.com/api.php/provide/vod",
-      "unavailable_streak_days": 0
-    },
-    {
-      "name": "影视 极速[直连]",
-      "api": "https://jszyapi.com/api.php/provide/vod",
-      "unavailable_streak_days": 0
-    },
-    {
-      "name": "U酷资源",
-      "api": "https://api.ukuapi.com/api.php/provide/vod",
-      "unavailable_streak_days": 0
-    },
-    {
-      "name": "金鹰资源",
-      "api": "https://jyzyapi.com/provide/vod",
-      "unavailable_streak_days": 0
-    },
-    {
-      "name": "虎牙采集",
-      "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
       "unavailable_streak_days": 0
     },
     {
@@ -50,43 +30,38 @@
       "unavailable_streak_days": 0
     },
     {
-      "name": "红牛资源",
-      "api": "https://www.hongniuzy2.com/api.php/provide/vod",
-      "unavailable_streak_days": 0
-    },
-    {
-      "name": "魔都动漫",
-      "api": "https://www.mdzyapi.com/api.php/provide/vod",
-      "unavailable_streak_days": 0
-    },
-    {
       "name": "U酷资源",
       "api": "https://api.ukuapi88.com/api.php/provide/vod",
       "unavailable_streak_days": 0
     },
     {
-      "name": "火狐采集",
-      "api": "https://hhzyapi.com/api.php/provide/vod",
+      "name": "电影天堂",
+      "api": "https://api.dyttcj.com/api.php/provide/vod/at/json",
       "unavailable_streak_days": 0
     },
     {
-      "name": "光速资源",
-      "api": "https://api.guangsuapi.com/api.php/provide/vod",
+      "name": "金鹰点播",
+      "api": "https://jinyingzy.com/api.php/provide/vod",
       "unavailable_streak_days": 0
     },
     {
-      "name": "西瓜资源",
-      "api": "https://caiji.xgzyapi.com/api.php/provide/vod",
+      "name": "淘片资源",
+      "api": "https://taopianapi.com/cjapi/mc/vod/json.html",
       "unavailable_streak_days": 0
     },
     {
-      "name": "魔都｜采集",
-      "api": "https://caiji.moduapi.cc/api.php/provide/vod",
+      "name": "金鹰",
+      "api": "https://jyzyapi.com/api.php/provide/vod",
       "unavailable_streak_days": 0
     },
     {
-      "name": "新浪资源",
-      "api": "http://api.xinlangapi.com/xinlangapi.php/provide/vod",
+      "name": "极速资源",
+      "api": "https://jszyapi.com/api.php/provide/vod",
+      "unavailable_streak_days": 0
+    },
+    {
+      "name": "红牛资源",
+      "api": "https://www.hongniuzy2.com/api.php/provide/vod",
       "unavailable_streak_days": 0
     },
     {
@@ -100,18 +75,18 @@
       "unavailable_streak_days": 0
     },
     {
-      "name": "淘片资源",
-      "api": "https://taopianapi.com/cjapi/mc/vod/json.html",
+      "name": "光速资源",
+      "api": "https://api.guangsuapi.com/api.php/provide/vod",
       "unavailable_streak_days": 0
     },
     {
-      "name": "优质 采集",
-      "api": "https://api.yyzy-tv.vip/inc/apijson.php",
+      "name": "豪华资源",
+      "api": "https://hhzyapi.com/api.php/provide/vod",
       "unavailable_streak_days": 0
     },
     {
-      "name": "非凡资源站",
-      "api": "https://ffzy5.tv/api.php/provide/vod",
+      "name": "西瓜资源",
+      "api": "https://caiji.xgzyapi.com/api.php/provide/vod",
       "unavailable_streak_days": 0
     },
     {
@@ -120,23 +95,23 @@
       "unavailable_streak_days": 0
     },
     {
-      "name": "如意资源",
-      "api": "https://bycj.rytvapi.com/api.php/provide/vod",
-      "unavailable_streak_days": 0
-    },
-    {
-      "name": "爱坤影视",
-      "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json",
-      "unavailable_streak_days": 0
-    },
-    {
       "name": "非凡资源",
       "api": "https://cj.ffzyapi.com/api.php/provide/vod",
       "unavailable_streak_days": 0
     },
     {
-      "name": "百度资源",
-      "api": "https://api.apibdzy.com/api.php/provide/vod",
+      "name": "ikun资源",
+      "api": "https://ikunzyapi.com/api.php/provide/vod",
+      "unavailable_streak_days": 0
+    },
+    {
+      "name": "新浪资源",
+      "api": "http://api.xinlangapi.com/xinlangapi.php/provide/vod",
+      "unavailable_streak_days": 0
+    },
+    {
+      "name": "魔都动漫",
+      "api": "https://www.mdzyapi.com/api.php/provide/vod",
       "unavailable_streak_days": 0
     },
     {
@@ -145,13 +120,18 @@
       "unavailable_streak_days": 0
     },
     {
-      "name": "｜360｜采集",
-      "api": "https://360zy.com/api.php/seaxml/vod",
+      "name": "百度采集",
+      "api": "https://api.apibdzy.com/api.php/provide/vod",
       "unavailable_streak_days": 0
     },
     {
-      "name": "发现站_166",
-      "api": "https://api.zeqaht.com/api.php/provide/vod",
+      "name": "如意｜采集",
+      "api": "https://cj.rycjapi.com/api.php/provide/vod/at/json",
+      "unavailable_streak_days": 0
+    },
+    {
+      "name": "360短剧",
+      "api": "https://360zy.com/api.php/provide/vod",
       "unavailable_streak_days": 0
     },
     {
@@ -160,13 +140,8 @@
       "unavailable_streak_days": 0
     },
     {
-      "name": "滴滴资源站",
-      "api": "https://api.ddapi.cc/api.php/provide/vod",
-      "unavailable_streak_days": 0
-    },
-    {
-      "name": "豆豆资源站",
-      "api": "https://api.douapi.cc/api.php/provide/vod",
+      "name": "发现站_166",
+      "api": "https://api.zeqaht.com/api.php/provide/vod",
       "unavailable_streak_days": 0
     },
     {
@@ -190,6 +165,11 @@
       "unavailable_streak_days": 0
     },
     {
+      "name": "滴滴资源站",
+      "api": "https://api.ddapi.cc/api.php/provide/vod",
+      "unavailable_streak_days": 0
+    },
+    {
       "name": "精品X资源站",
       "api": "https://www.jingpinx.com/api.php/provide/vod",
       "unavailable_streak_days": 0
@@ -207,6 +187,11 @@
     {
       "name": "JKUN资源站",
       "api": "https://jkunzyapi.com/api.php/provide/vod",
+      "unavailable_streak_days": 0
+    },
+    {
+      "name": "豆豆资源站",
+      "api": "https://api.douapi.cc/api.php/provide/vod",
       "unavailable_streak_days": 0
     },
     {
